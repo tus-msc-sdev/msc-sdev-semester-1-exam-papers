@@ -75,6 +75,8 @@ def main():
     text += ' |\n\n'
     text += '## Finding your way around\n\nOpen a module, choose the year and sitting, then open the paper or its solution. The file icons offer Markdown text, the original PDF and full-page PNG images where those versions exist.\n\n'
     text += 'Study solutions and personal quiz reviews are labelled separately from supplied examiner solutions. Each imported practice file records its original Moodle page and source copy.\n\n[📝 Formatting and file rules](EXAM-PAPER-RULES.md)\n'
+    if (ROOT / 'MORE-EXAM-PAPERS.md').exists():
+        text += '\n## More exam papers\n\n[🔎 Online archive search and additional candidates](MORE-EXAM-PAPERS.md) — lecturer checks and download status are recorded separately from the verified papers above.\n'
     text = text.replace('[Exams and solutions](', '[![md] Exams and solutions](').replace('[Quizzes and exercises](', '[![md] Quizzes and exercises](').replace('[Labs and exercises](', '[![md] Labs and exercises](')
     text += '\n' + DEFINITIONS
     save(ROOT / 'README.md', format_markdown(text))

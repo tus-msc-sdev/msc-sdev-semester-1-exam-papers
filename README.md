@@ -15,6 +15,10 @@ Study solutions and personal quiz reviews are labelled separately from supplied 
 
 [📝 Formatting and file rules](EXAM-PAPER-RULES.md)
 
+## More exam papers
+
+[🔎 Online archive search and additional candidates](MORE-EXAM-PAPERS.md) — lecturer checks and download status are recorded separately from the verified papers above.
+
 [md]: https://the-moodler.github.io/assets/v/latest/file-icons/m/md-16.png
 [pdf]: https://the-moodler.github.io/assets/v/latest/file-icons/p/pdf-16.png
 [png]: https://the-moodler.github.io/assets/v/latest/file-icons/p/png-16.png

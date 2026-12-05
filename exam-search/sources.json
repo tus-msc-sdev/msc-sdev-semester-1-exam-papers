@@ -1,0 +1,13 @@
+{
+  "source_file": "_index/site-index.json",
+  "source_sha256": "b0e9596985367a893ebec915998e4b3c1389852d4909bd8cfb093551c00212f4",
+  "archive_url": "https://exat-tus-ie.ezproxy.tus.ie",
+  "index_finished_utc": "2026-12-04T20:36:02.261000+00:00",
+  "live_search_date": "2026-12-05",
+  "live_query": "Applied Scripting",
+  "live_result_count": 12,
+  "exclusions": [
+    "Object Oriented Programming II / SFTW09057"
+  ],
+  "verification": "Browser search completed through existing student SSO. Browser download/export failed. Public direct file request returned HTTP 403. No new examiner match claimed."
+}
