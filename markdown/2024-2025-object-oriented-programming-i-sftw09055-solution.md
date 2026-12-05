@@ -1,4 +1,7 @@
-# SFTW09055-29468 Object Oriented Programming I: Winter Examinations 2024/2025
+# SFTW09055-29468 Object Oriented Programming I: Winter Examinations 2024/2025: Solution
+
+> [!NOTE]
+> Study answers written for revision, not official solutions from the examiners.
 
 ## Exam Paper Details
 
@@ -152,6 +155,153 @@ Notes on the diagram:
 - The note on *Ape* reads: "Ape is abstract. This one version of toString() returns the class name polymorphically i.e. it works for all subclasses as well."
 - The note on *Cat* reads: "Cat is abstract. This one version of toString() returns the class name polymorphically i.e. it works for all subclasses as well."
 
+## Answer 1
+
+Each class goes in its own `.java` file in the package `zoo_animals`; they're shown together here.
+
+```java
+// WildAnimal.java
+package zoo_animals;
+
+public interface WildAnimal {
+    String getName();
+}
+```
+
+```java
+// ProtectedSpecies.java
+package zoo_animals;
+
+// A marker interface: no methods, it only tags a species as protected.
+interface ProtectedSpecies {
+}
+```
+
+```java
+// Ape.java
+package zoo_animals;
+
+public abstract class Ape implements WildAnimal {
+    private String theName;
+
+    public Ape(String aName) {
+        this.theName = aName;
+    }
+
+    @Override
+    public String getName() {
+        return theName;
+    }
+
+    @Override
+    public String toString() {
+        // one version for every subclass: prints Gorilla or Chimpanzee polymorphically
+        return getClass().getSimpleName();
+    }
+}
+```
+
+```java
+// Cat.java
+package zoo_animals;
+
+public abstract class Cat implements WildAnimal {
+    private String theName;
+
+    public Cat(String aName) {
+        this.theName = aName;
+    }
+
+    @Override
+    public String getName() {
+        return theName;
+    }
+
+    @Override
+    public String toString() {
+        // one version for every subclass: prints Lion or Tiger polymorphically
+        return getClass().getSimpleName();
+    }
+}
+```
+
+```java
+// Gorilla.java
+package zoo_animals;
+
+class Gorilla extends Ape implements ProtectedSpecies {
+    Gorilla(String aName) {
+        super(aName);
+    }
+}
+```
+
+```java
+// Chimpanzee.java
+package zoo_animals;
+
+class Chimpanzee extends Ape {
+    Chimpanzee(String aName) {
+        super(aName);
+    }
+}
+```
+
+```java
+// Lion.java
+package zoo_animals;
+
+class Lion extends Cat {
+    Lion(String aName) {
+        super(aName);
+    }
+}
+```
+
+```java
+// Tiger.java
+package zoo_animals;
+
+class Tiger extends Cat implements ProtectedSpecies {
+    Tiger(String aName) {
+        super(aName);
+    }
+}
+```
+
+```java
+// Zoo.java
+package zoo_animals;
+
+import java.util.ArrayList;
+
+public class Zoo {
+    public static void main(String[] args) {
+        ArrayList<WildAnimal> wildAnimals = new ArrayList<>();
+        wildAnimals.add(new Lion("Simba"));
+        wildAnimals.add(new Gorilla("Koko"));
+        processAnimals(wildAnimals);
+    }
+
+    public static void processAnimals(ArrayList<WildAnimal> wildAnimals) {
+        for (WildAnimal animal : wildAnimals) {
+            System.out.print("Name is \t" + animal.getName());
+            if (animal instanceof ProtectedSpecies) {
+                System.out.print(" - is a protected species");
+            }
+            System.out.println();
+            System.out.println();
+        }
+    }
+}
+```
+
+Points the marks are looking for:
+
+- *Ape* and *Cat* are `abstract`, implement *WildAnimal*, and hold the name; the four concrete classes only need a package-private constructor that calls `super(aName)`.
+- The UML note says `toString()` "returns the class name polymorphically", so one `getClass().getSimpleName()` in each abstract class works for all its subclasses. The sample output shows only the name, so *processAnimals()* prints `getName()`.
+- *ProtectedSpecies* is a marker interface on *Gorilla* and *Tiger*, so `instanceof ProtectedSpecies` decides whether to print "- is a protected species".
+
 ## Question 2
 
 **[Total Marks: 25]**
@@ -242,6 +392,107 @@ Notes on the diagram:
 - The note on *HouseType* reads: "Enumerated types: BUNGALOW,TWO_STOREY, VILLA,MANSION,CASTLE;"
 - Both methods of *Test* are static (underlined in the UML).
 
+## Answer 2
+
+```java
+// MemoryI.java
+package misc;
+
+public interface MemoryI {
+    String getMemoryCapacity();
+}
+```
+
+```java
+// Laptop.java
+package misc;
+
+public class Laptop {
+    public Integer newAttr;
+
+    // Private inner class with a private constructor: no set or get methods of its own.
+    // getMemoryCapacity() is only here because the MemoryI interface requires it.
+    private class MemoryImpl implements MemoryI {
+        private String memoryCapacity;
+
+        private MemoryImpl(String memoryCapacity) {
+            this.memoryCapacity = memoryCapacity;
+        }
+
+        @Override
+        public String getMemoryCapacity() {
+            return memoryCapacity;
+        }
+    }
+
+    public MemoryI setMemoryCapacity(String memoryCapacity) {
+        return new MemoryImpl(memoryCapacity);   // handed back as the interface only
+    }
+}
+```
+
+```java
+// HouseType.java
+package misc;
+
+public enum HouseType {
+    BUNGALOW, TWO_STOREY, VILLA, MANSION, CASTLE;
+
+    @Override
+    public String toString() {
+        switch (this) {
+            case BUNGALOW:
+            case TWO_STOREY:
+                return "The type of house owned by many people.";
+            case VILLA:
+            case MANSION:
+                return "The type of house owned by premiership footballers. ";
+            default:
+                return "The type of house owned by rock stars.";
+        }
+    }
+}
+```
+
+```java
+// Test.java
+package misc;
+
+public class Test {
+    public static void main(String[] args) {
+        // nothing to code
+    }
+
+    public static void innerClasses() {
+        System.out.println("Output for inner classes:");
+        Laptop laptop = new Laptop();                          // default constructor
+        MemoryI memory = laptop.setMemoryCapacity("4MB");      // MemoryImpl stays hidden
+        System.out.println(memory.getMemoryCapacity());
+    }
+
+    public static void enums() {
+        System.out.println("Output for enumerations:");
+        HouseType house = HouseType.MANSION;
+        System.out.println(house);                             // calls toString()
+    }
+}
+```
+
+Running `innerClasses()` then `enums()` prints:
+
+```text
+Output for inner classes:
+4MB
+Output for enumerations:
+The type of house owned by premiership footballers. 
+```
+
+Points the marks are looking for:
+
+- *MemoryImpl* is a `private` inner class with a `private` constructor; *setMemoryCapacity()* returns it typed as *MemoryI*, so the client can't name or create a *MemoryImpl* itself.
+- *Laptop* has no constructor of its own, so the compiler supplies the default one used in *innerClasses()*.
+- *HouseType* lists the five constants in order and overrides `toString()` once, switching on `this`; `System.out.println(house)` calls it.
+
 ## Question 3
 
 **[Total Marks: 25]**
@@ -287,17 +538,69 @@ public class AdvancedEncapsulation {
 
 What is the output from the program?
 
+### Answer 3.a
+
+```text
+2
+30, 40
+```
+
+- `num` in *main()* is a local copy of the `int` that `getNum()` returned (primitives are passed by value), so setting it to -100 doesn't touch the object. Asking again gives 2.
+- `getAges()` returns a copy of the array, so changing `copyAges` to -9 and -19 changes only the copy. `copyAges2` is a fresh copy of the untouched original: 30, 40.
+
 ### Question 3.b
 
 **[10 Marks]**
 
 Is the class *Seniors* properly encapsulated (also known as "advanced encapsulation")? Why or why not? Explain your answer.
 
+### Answer 3.b
+
+Yes, *Seniors* is properly encapsulated.
+
+- **Its fields are `private`.** Nothing outside the class can read or write `ages` or `num` directly.
+- **There are no setters.** The only way to set the state is the constructor.
+- **`getNum()` is safe by nature.** It returns an `int`, a primitive, so the caller gets a copy of the value. Whatever the caller does to that copy (`num = -100`) can't reach the field, which is why line 25 prints 2.
+- **`getAges()` makes a defensive copy.** An array is an object, so returning `ages` itself would hand the caller a reference to the object's own internal array. The caller could then change the object's state without going through the class (`seniors.getAges()[0] = -9` would really change the senior's age). That breaks encapsulation even though the field is `private`. `Arrays.copyOf(ages, 2)` returns a new array instead, so the caller can do what it likes with it; lines 28-29 change only the copy, which is why lines 31/32 print 30, 40.
+
+This is what "advanced encapsulation" means: a `private` field isn't enough on its own when the field refers to a mutable object; the class must never let a reference to that object escape. The same rule applies on the way in: if the constructor took an array from outside, it should copy it too, or the caller would keep a reference to the internal array.
+
 ### Question 3.c
 
 **[10 Marks]**
 
 Use a diagram in support of your answer from (b). This diagram should show the situation in the stack and the heap as we execute lines 31/32.
+
+### Answer 3.c
+
+At lines 31/32, `main()`'s stack frame holds the local variables. `seniors` refers to the *Seniors* object on the heap, which owns the original array. `copyAges` and `copyAges2` refer to two separate copies, so the change through `copyAges` never reached the original or `copyAges2`.
+
+```mermaid
+flowchart LR
+    subgraph Stack["Stack: main() frame at lines 31/32"]
+        args["args"]
+        seniors["seniors"]
+        num["num = 2"]
+        copyAges["copyAges"]
+        copyAges2["copyAges2"]
+    end
+    subgraph Heap
+        obj["Seniors object<br/>num = 2<br/>ages"]
+        orig["int[] (original)<br/>[0] = 30, [1] = 40"]
+        copy1["int[] (copy from 1st getAges())<br/>[0] = -9, [1] = -19"]
+        copy2["int[] (copy from 2nd getAges())<br/>[0] = 30, [1] = 40"]
+        argsArr["String[] (args)"]
+    end
+    args --> argsArr
+    seniors --> obj
+    obj -->|ages| orig
+    copyAges --> copy1
+    copyAges2 --> copy2
+```
+
+- `num` is a primitive, so its value (2) lives in the stack frame itself, not on the heap.
+- Three different `int[]` objects exist: the private original and two copies. Only `seniors` can reach the original, and only through the class's own code.
+- Without the defensive copy, `copyAges` and `copyAges2` would both point at the original array, and lines 31/32 would print -9, -19.
 
 ## Question 4
 
@@ -309,8 +612,95 @@ Use a diagram in support of your answer from (b). This diagram should show the s
 
 Design, in code, a functional interface and a lambda expression that implements it. In your answer, explain what a functional interface is.
 
+### Answer 4.a
+
+A **functional interface** is an interface with exactly one abstract method (a single abstract method, or SAM, type). It may also have `default` and `static` methods, and methods inherited from `Object` such as `equals()` don't count. The `@FunctionalInterface` annotation is optional, but it makes the compiler reject the interface if a second abstract method is added. Because there's only one abstract method, a functional interface can be the target type of a lambda expression: the lambda's body becomes the implementation of that one method.
+
+```java
+@FunctionalInterface
+interface Greeter {
+    String greet(String name);              // the single abstract method
+
+    static Greeter polite() {               // static methods are allowed
+        return name -> "Good morning, " + name;
+    }
+}
+
+public class FunctionalDemo {
+    public static void main(String[] args) {
+        Greeter casual = name -> "Hi " + name;          // lambda implements greet()
+        Greeter shout = name -> {                       // block body needs return
+            return "HELLO " + name.toUpperCase() + "!";
+        };
+
+        System.out.println(casual.greet("Ann"));            // Hi Ann
+        System.out.println(shout.greet("Ann"));             // HELLO ANN!
+        System.out.println(Greeter.polite().greet("Ann"));  // Good morning, Ann
+    }
+}
+```
+
 ### Question 4.b
 
 **[15 Marks]**
 
 Compare and contrast, using code examples, method references and lambda expressions. In your answer, compare and contrast bound with unbound method references.
+
+### Answer 4.b
+
+A **method reference** (`ClassName::method` or `object::method`) is a shorthand for a lambda whose body does nothing but call one existing method. Both produce an implementation of a functional interface; the method reference just names the method instead of writing out the call.
+
+```java
+import java.util.List;
+import java.util.function.*;
+
+public class MethodRefDemo {
+    public static void main(String[] args) {
+        // static method
+        Function<String, Integer> parseL = s -> Integer.parseInt(s);
+        Function<String, Integer> parseR = Integer::parseInt;
+
+        // bound instance method: the receiver (System.out) is fixed now
+        Consumer<String> printL = s -> System.out.println(s);
+        Consumer<String> printR = System.out::println;
+
+        // unbound instance method: the receiver is the first argument, supplied later
+        Function<String, String> upperL = s -> s.toUpperCase();
+        Function<String, String> upperR = String::toUpperCase;
+
+        // constructor
+        Supplier<List<String>> newListL = () -> new java.util.ArrayList<>();
+        Supplier<List<String>> newListR = java.util.ArrayList::new;
+
+        System.out.println(parseR.apply("42") + 1);      // 43
+        printR.accept(upperR.apply("hello"));            // HELLO
+    }
+}
+```
+
+**Lambdas compared with method references:**
+
+| | Lambda expression | Method reference |
+| --- | --- | --- |
+| Form | `(params) -> body` | `Target::method` |
+| Can contain | any logic: several statements, conditions, extra arguments | exactly one call to an existing method, with the parameters passed straight through |
+| Readability | clear for short custom logic | clearer when a well-named method already does the job |
+| Example | `s -> s.length() > 3` (no method does this alone) | `String::isEmpty` |
+
+Every method reference can be written as a lambda, but not every lambda can be written as a method reference: `s -> s.substring(1)` has an extra argument (1), so it has no method reference form.
+
+**Bound compared with unbound method references:**
+
+- A **bound** reference names a particular object, so its receiver is fixed when the reference is created. `String prefix = "Mr"; Predicate<String> p = prefix::equals;` always calls `equals()` on that one string: `p.test("Mr")` is true. The functional interface's parameters are all passed to the method.
+- An **unbound** reference names a class, and the object to call the method on is supplied when the interface method runs, as its first parameter. `BiPredicate<String, String> q = String::equals;` means `(a, b) -> a.equals(b)`, so `q.test("Mr", "Mr")` is true. That's why the unbound version needs one more parameter than the method itself takes.
+
+```java
+String text = "Hello";
+Supplier<Integer> boundLength = text::length;                // () -> text.length()
+Function<String, Integer> unboundLength = String::length;    // s -> s.length()
+
+System.out.println(boundLength.get());                // 5, always about "Hello"
+System.out.println(unboundLength.apply("Goodbye"));   // 7, any string passed in
+```
+
+With a bound reference, the target object is captured when the reference is created (if `text` were reassigned afterwards, the reference would still use the old object). With an unbound one, it can work on a different object every call, which is what makes `list.stream().map(String::toUpperCase)` work.
