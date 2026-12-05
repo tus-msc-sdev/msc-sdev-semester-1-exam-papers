@@ -1,73 +1,42 @@
 # SFTW09055-29468 Object Oriented Programming I: Winter Examinations 2023/2024: Solution
 
-> [!NOTE]
-> Study answers written for revision, not official solutions from the examiners.
+| File             | [![pdf] Exam paper][p-link]    | [![url] Exam papers site][e-link] |
+|------------------|--------------------------------|-----------------------------------|
+|                  | [![md] Questions only][q-link] |                                   |
+| **Modification** | Jul 10, 2024 - 12:17           |                                   |
+|                  |                                |                                   |
 
-## Exam Paper Details
+<!-- Reusable icon and file link references -->
 
-**Technological University of the Shannon: Midlands Midwest**
+[md]: https://the-moodler.github.io/assets/v/latest/file-icons/m/md-16.png
+[pdf]: https://the-moodler.github.io/assets/v/latest/file-icons/p/pdf-16.png
+[url]: https://the-moodler.github.io/assets/v/latest/link-icons/url-16.png
 
-**Winter Examinations 2023/2024**
-
-**Module:** SFTW09055-29468 - Object Oriented Programming I
-
-**Programme(s):**
-
-| Code       | Programme                                                                       |
-|------------|---------------------------------------------------------------------------------|
-| AL_KPGSD_9 | Special Purpose Award - Postgraduate Certificate in Software Design             |
-| AL_KSAIM_9 | Master of Science in Software Design with Artificial Intelligence               |
-| AL_KCNCP_9 | Postgraduate Diploma in Science in Software Design with Cloud Native Computing  |
-| AL_KSVRM_9 | Master of Science in Software Design with Augmented and Virtual Reality         |
-| AL_KCYBM_9 | Master of Science in Software Design with Cyber Security                        |
-| AL_KCNCF_9 | Master of Science in Software Design with Cloud Native Computing                |
-| AL_KSVRP_9 | Postgraduate Diploma in Software Design with Augmented and Virtual Reality      |
-| AL_KCYBR_9 | Postgraduate Diploma in Science in Software Design with Cyber Security          |
-| AL_KSAIP_9 | Postgraduate Diploma in Science in Software Design with Artificial Intelligence |
-| AL_KCYBF_9 | Master of Science in Software Design with Cyber Security                        |
-| AL_KAIMF_9 | Master of Science in Software Design with Artificial Intelligence               |
-| AL_KCNCM_9 | Master of Science in Software Design with Cloud Native Computing                |
-
-**Year of Study:** 1
-
-**Examiner(s):**
-
-| Name                | Role     |
-|---------------------|----------|
-| Dr. Sean Kennedy    | Internal |
-| Dr. Thiago Rodrigues | Internal |
-| Dr. Nadia Kanwal    | External |
-
-**Time Allowed:** 2 Hours
-
-**Instructions:** **Answer any 3 questions. All questions carry equal marks.**
-
-**MAKE SURE YOU HAVE RECEIVED THE CORRECT EXAM PAPER. PLEASE DO NOT TURN OVER THIS PAGE UNTIL YOU ARE INSTRUCTED TO DO SO.**
-
-The use of programmable or text storing calculators is expressly forbidden.
-
-Please note that where a candidate answers more than the required number of questions, the examiner will mark all questions attempted and then select the highest scoring ones.
-
-*There are no additional requirements for this paper.*
-
-Source: [2023-2024-object-oriented-programming-i-sftw09055-paper.pdf](../pdf/2023-2024-object-oriented-programming-i-sftw09055-paper.pdf)
+[e-link]: <https://exat-tus-ie.ezproxy.tus.ie/exam_papers/Exam%20Papers/Engineering/MSc%20Software%20Design%20with%20Cloud%20Native%20Computing/MSc%20in%20Software%20Design%20with%20Cloud%20Native%20Computing%202023-2024%20Sem%201/Winter/SFTW09055-29468%20-%20Object%20Oriented%20Programming%20I.pdf>
+[p-link]: <../pdf/2023-2024-object-oriented-programming-i-sftw09055-paper.pdf>
+[q-link]: <2023-2024-object-oriented-programming-i-sftw09055-paper.md>
 
 ---
 
-## Question 1
+> [!NOTE]
+> Study answers written for revision, not official solutions from the examiners.
 
-**[Total Marks: 25]**
+**Time Allowed:** 2 Hours
+
+**Instructions:** Answer any 3 questions. All questions carry equal marks.
+
+## Question 1 [25 Marks]
 
 Code the UML diagram below.
 
 **Extra instructions:**
 
-- Note that the classes *Print* and *Online* are in italics in the UML (they are *abstract* classes).
-- In *main()* do the following:
-  - Using an *ArrayList* typed for *NewsMedia*, add a *Tabloid*: name is "The Irish Daily Star" and its editor is "Des Gibson".
-  - Using the same *ArrayList*, add a *SubscriptionService*: name is "The Huffington Post" and its editor is "Tara Lee".
-  - Process the *ArrayList* in *processNewsMedia()*.
-- In *processNewsMedia()* do the following:
+- Note that the classes `Print` and `Online` are in italics in the UML (they are `abstract` classes).
+- In `main()` do the following:
+  - Using an `ArrayList` typed for `NewsMedia`, add a `Tabloid`: name is `"The Irish Daily Star"` and its editor is `"Des Gibson"`.
+  - Using the same `ArrayList`, add a `SubscriptionService`: name is `"The Huffington Post"` and its editor is `"Tara Lee"`.
+  - Process the `ArrayList` in `processNewsMedia()`.
+- In `processNewsMedia()` do the following:
   - Iterate over the array list.
   - Output the details of each entry.
   - Is the entry considered "quality journalism"? If so, output this fact.
@@ -81,18 +50,19 @@ Name is The Huffington Post whose editor is Tara Lee - Quality Journalism
 
 **Marking Scheme:**
 
-| Part                                        | Marks                  |
-|---------------------------------------------|------------------------|
-| *NewsMedia* and *QualityJorrnalism* (sic) interfaces | 2 (1 mark each) |
-| *Online* class                              | 3                      |
-| *Blog* class                                | 3                      |
-| *SubscriptionService* class                 | 3                      |
-| *Print* class                               | 3                      |
-| *Broadsheet* class                          | 3                      |
-| *Tabloid* class                             | 3                      |
-| *NewsPortal* class                          | 5                      |
-| - *main()* method                           | (2)                    |
-| - *processNewsMedia(ArrayList)*             | (3)                    |
+| Part                                       | Marks |
+|:-------------------------------------------|------:|
+| **`NewsMedia` interface**                  | **1** |
+| **`QualityJournalism` interface**          | **1** |
+| **`Online` class**                         | **3** |
+| **`Blog` class**                           | **3** |
+| **`SubscriptionService` class**            | **3** |
+| **`Print` class**                          | **3** |
+| **`Broadsheet` class**                     | **3** |
+| **`Tabloid` class**                        | **3** |
+| **`NewsPortal` class**                     | **5** |
+| *`main()` method*                          | *2*   |
+| *`processNewsMedia(ArrayList)` method*     | *3*   |
 
 **UML diagram** (package `postgrad.oop1`):
 
@@ -159,11 +129,11 @@ classDiagram
     SubscriptionService ..|> QualityJournalism : realize
 ```
 
-Class visibility, as the diagram shows it: *NewsPortal*, *NewsMedia*, *Print* and *Online* are public (`+`); *QualityJournalism*, *Broadsheet*, *Tabloid*, *Blog* and *SubscriptionService* are package-private (`~`).
+Class visibility, as the diagram shows it: `NewsPortal`, `NewsMedia`, `Print` and `Online` are `public` (`+`); `QualityJournalism`, `Broadsheet`, `Tabloid`, `Blog` and `SubscriptionService` are package-private (`~`). Both methods of `NewsPortal` are `static` (underlined in the UML).
 
 ## Answer 1
 
-Each class goes in its own `.java` file in the package `postgrad.oop1`; they're shown together here. Only the public classes need a file of their own name, but one class per file is the norm.
+Each class goes in its own `.java` file in the package `postgrad.oop1`; they're shown together here. Only the `public` classes need a file of their own name, but one class per file is the norm.
 
 ```java
 // NewsMedia.java
@@ -354,41 +324,39 @@ public class NewsPortal {
 
 Points the marks are looking for:
 
-- *Print* and *Online* are `abstract` and declare `implements NewsMedia`, but don't implement `getEditor()`; each concrete subclass does.
+- `Print` and `Online` are `abstract` and declare `implements NewsMedia`, but don't implement `getEditor()`; each concrete subclass does.
 - The constructors of the four concrete classes are package-private (`~`), and they pass the name up with `super(name)`.
-- *QualityJournalism* is a marker interface, so `instanceof QualityJournalism` is how *processNewsMedia()* spots quality journalism.
+- `QualityJournalism` is a marker interface, so `instanceof QualityJournalism` is how `processNewsMedia()` spots quality journalism.
 - The list is typed for the interface (`ArrayList<NewsMedia>`), so it holds both kinds of media.
 
-## Question 2
-
-**[Total Marks: 25]**
+## Question 2 [25 Marks]
 
 Code the UML diagram below.
 
 **Extra instructions:**
 
-- *Planet* enum. We are coding only the following planets:
-  - Venus is 108 million kms from the Sun
-  - Earth is 149 million kms from the Sun
-  - Mars is 227 million kms from the Sun
-  - see Sample Output for what to output from *toString()*
-- *MatchStickImpl* class:
-  - Both the class and constructor are private.
-  - There are no *set*, *get* or *toString()* methods in the class.
-  - The ingredients for a match stick head are: Potassium, Sulphur and Powder.
-- No code required for *main()* in this question.
-- In *innerClasses()* do the following:
-  - Create a *BoxOfMatches* (reference and) object.
-  - Invoke the *buyBox()* method to get a *MatchStick* reference (as per UML).
-    - The manufacturer is "Maguire&Paterson".
-    - The number of matches is 40.
-  - Using the *MatchStick* reference, output the match head ingredients to the screen. See Sample Output.
-- In *enums()* do the following:
-  - Iterate over the *Planet*'s. For each planet:
-    - Invoke *habitable()* to determine if the planet is habitable.
+- `Planet` enum. We are coding only the following planets:
+  - `VENUS` is 108 million kms from the Sun
+  - `EARTH` is 149 million kms from the Sun
+  - `MARS` is 227 million kms from the Sun
+  - see Sample Output for what to output from `toString()`
+- `MatchStickImpl` class:
+  - Both the class and constructor are `private`.
+  - There are no `set`, `get` or `toString()` methods in the class.
+  - The ingredients for a match stick head are: `"Potassium, Sulphur and Powder"`.
+- No code required for `main()` in this question.
+- In `innerClasses()` do the following:
+  - Create a `BoxOfMatches` (reference and) object.
+  - Invoke the `buyBox()` method to get a `MatchStick` reference (as per UML).
+    - The manufacturer is `"Maguire&Paterson"`.
+    - The number of matches is `40`.
+  - Using the `MatchStick` reference, output the match head ingredients to the screen. See Sample Output.
+- In `enums()` do the following:
+  - Iterate over the `Planet`'s. For each planet:
+    - Invoke `habitable()` to determine if the planet is habitable.
       - If the planet is habitable, output the planets details. Otherwise, output nothing.
-- In *habitable()* do the following:
-  - The planet must be > 140 million kms and < 200 million kms from the Sun to be considered habitable. Return *true* or *false* accordingly.
+- In `habitable()` do the following:
+  - The planet must be > 140 million kms and < 200 million kms from the Sun to be considered habitable. Return `true` or `false` accordingly.
   - See Sample Output.
 
 **Sample Output:**
@@ -399,7 +367,7 @@ Potassium, Sulphur and Powder - from MatchStickImpl::matchHeadIngredients()
 EARTH is 1.49E8 kms from the Sun  - output from Planet::toString()
 ```
 
-The paper prints "Potassium, Sulphur and Powder" and "EARTH is 1.49E8 kms from the Sun" in bold: they are the program's output, and the "- from ..." parts say where each line comes from.
+The paper prints `Potassium, Sulphur and Powder` and `EARTH is 1.49E8 kms from the Sun` in bold: they are the program's output, and the "- from ..." parts say where each line comes from.
 
 **UML diagram** (package `postgrad.oop1`):
 
@@ -441,26 +409,26 @@ classDiagram
 
 Notes on the diagram:
 
-- *MatchStickImpl* is private (`-`) and nested inside *BoxOfMatches* (the UML's ⊕ nesting symbol); the other classes are public (`+`).
-- The note on *Planet* reads: "Enumerated types: VENUS, EARTH, MARS."
-- Every method of *Question2* is static (underlined in the UML).
+- `MatchStickImpl` is `private` (`-`) and nested inside `BoxOfMatches` (the UML's ⊕ nesting symbol); the other classes are `public` (`+`).
+- The note on `Planet` reads: "Enumerated types: `VENUS`, `EARTH`, `MARS`."
+- Every method of `Question2` is `static` (underlined in the UML).
 
 **Marking Scheme:**
 
-| Part                                | Marks |
-|-------------------------------------|-------|
-| *MatchStick* interface              | 1     |
-| *BoxOfMatches* class                | 8     |
-| - *MatchStickImpl* class            | (6)   |
-| - *buyBox()* method                 | (2)   |
-| *Planet* enum                       | 8     |
-| - Declaration of constants          | (3)   |
-| - Constructor + methods             | (5)   |
-| *Question2* class                   | 8     |
-| - *enums()* method                  | (2)   |
-| - *habitable(Planet)* method        | (3)   |
-| - *innerClasses()* method           | (3)   |
-| - note: no marks for *main()* method |      |
+| Part                                  | Marks |
+|:--------------------------------------|------:|
+| **`MatchStick` interface**            | **1** |
+| **`BoxOfMatches` class**              | **8** |
+| *`MatchStickImpl` class*              | *6*   |
+| *`buyBox()` method*                   | *2*   |
+| **`Planet` enum**                     | **8** |
+| *Declaration of constants*            | *3*   |
+| *Constructor + methods*               | *5*   |
+| **`Question2` class**                 | **8** |
+| *`enums()` method*                    | *2*   |
+| *`habitable(Planet)` method*          | *3*   |
+| *`innerClasses()` method*             | *3*   |
+| *note: no marks for `main()` method*  |       |
 
 ## Answer 2
 
@@ -565,17 +533,13 @@ EARTH is 1.49E8 kms from the Sun
 
 Points the marks are looking for:
 
-- *MatchStickImpl* is a `private` inner class with a `private` constructor and no set, get or `toString()` methods; *buyBox()* hands it back as a *MatchStick*, so the client never knows the class exists.
-- The enum constants pass their distance to a `private` constructor, and the enum overrides `toString()`.
+- `MatchStickImpl` is a `private` inner class with a `private` constructor and no set, get or `toString()` methods; `buyBox()` hands it back as a `MatchStick`, so the client never knows the class exists.
+- The `enum` constants pass their distance to a `private` constructor, and the `enum` overrides `toString()`.
 - Only Earth (149 million km) falls between 140 and 200 million km, so only Earth is printed.
 
-## Question 3
+## Question 3 [25 Marks]
 
-**[Total Marks: 25]**
-
-### Question 3.a
-
-**[5 Marks]**
+### Question 3.a [5 Marks]
 
 Compare and contrast mutable and immutable types.
 
@@ -592,13 +556,11 @@ A **mutable** type is one whose state can change after the object is created. An
 | As a `HashMap` key or in a `HashSet` | risky: its hash code can change after it's stored | safe: its hash code never changes |
 | Cost | cheap to change in place | each change creates a new object (more garbage) |
 
-To make a class immutable: make the class `final` (or its constructor private), make every field `private final`, provide no setters, and make defensive copies of any mutable objects passed in or handed out.
+To make a class immutable: make the class `final` (or its constructor `private`), make every field `private final`, provide no setters, and make defensive copies of any mutable objects passed in or handed out.
 
-### Question 3.b
+### Question 3.b [20 Marks]
 
-**[20 Marks]**
-
-With respect to mutability/immutability, compare and contrast *String* and *StringBuilder*. Use both diagrams and code to support your answer.
+With respect to mutability/immutability, compare and contrast `String` and `StringBuilder`. Use both diagrams and code to support your answer.
 
 ### Answer 3.b
 
@@ -623,7 +585,7 @@ System.out.println(sb2);         // Hello World (sb2 sees the change)
 System.out.println(sb == sb2);   // true       (still one object)
 ```
 
-**String:** `s = s + " World"` leaves "Hello" untouched in the heap (in the string pool, since it's a literal) and points `s` at a brand new object.
+**`String`:** `s = s + " World"` leaves `Hello` untouched in the heap (in the string pool, since it's a literal) and points `s` at a brand new object.
 
 ```mermaid
 flowchart LR
@@ -640,7 +602,7 @@ flowchart LR
     s -.->|"before s = s + ' World'"| h
 ```
 
-**StringBuilder:** `append()` changes the one object, so every reference to it sees the new value.
+**`StringBuilder`:** `append()` changes the one object, so every reference to it sees the new value.
 
 ```mermaid
 flowchart LR
@@ -671,19 +633,15 @@ Why it matters:
 - **Safety:** a `String` can be shared freely, cached in the string pool, used as a `HashMap` key and passed between threads without copying. A `StringBuilder` can't: anyone holding a reference can change it, and it isn't thread-safe (`StringBuffer` is the synchronised version).
 - **Equality:** `String` overrides `equals()` to compare characters; `StringBuilder` doesn't, so compare `sb.toString()` values instead.
 
-## Question 4
+## Question 4 [25 Marks]
 
-**[Total Marks: 25]**
-
-### Question 4.a
-
-**[10 Marks]**
+### Question 4.a [10 Marks]
 
 Design, in code, a functional interface and a class that implements it. In your answer, explain what a functional interface is.
 
 ### Answer 4.a
 
-A **functional interface** is an interface with exactly one abstract method (a single abstract method, or SAM, type). It may also have `default` and `static` methods, and methods inherited from `Object` such as `equals()` don't count. The `@FunctionalInterface` annotation is optional, but it makes the compiler reject the interface if a second abstract method is added. Because there's only one abstract method, a functional interface can be the target type of a lambda expression or a method reference. Examples from the JDK: `Runnable`, `Comparator<T>`, `Predicate<T>`, `Function<T, R>`.
+A **functional interface** is an interface with exactly one `abstract` method (a single `abstract` method, or SAM, type). It may also have `default` and `static` methods, and methods inherited from `Object` such as `equals()` don't count. The `@FunctionalInterface` annotation is optional, but it makes the compiler reject the interface if a second `abstract` method is added. Because there's only one `abstract` method, a functional interface can be the target type of a lambda expression or a method reference. Examples from the JDK: `Runnable`, `Comparator<T>`, `Predicate<T>`, `Function<T, R>`.
 
 ```java
 @FunctionalInterface
@@ -710,17 +668,15 @@ public class FunctionalDemo {
 }
 ```
 
-### Question 4.b
-
-**[15 Marks]**
+### Question 4.b [15 Marks]
 
 Using the same functional interface from (a), design an equivalent solution in code using a lambda expression implementation. In your answer, define what a lambda expression is; and the relationship between lambda expressions and functional interfaces. When explaining your code, compare and contrast the lambda implementation with the implementation from (a).
 
 ### Answer 4.b
 
-A **lambda expression** is an anonymous function: a block of code with parameters that can be passed around as a value. Its form is `(parameters) -> expression` or `(parameters) -> { statements; }`. A lambda has no type of its own: its type comes from the context it's used in (its *target type*), which must be a functional interface. The lambda's body becomes the implementation of that interface's single abstract method, which is why lambdas and functional interfaces always go together.
+A **lambda expression** is an anonymous function: a block of code with parameters that can be passed around as a value. Its form is `(parameters) -> expression` or `(parameters) -> { statements; }`. A lambda has no type of its own: its type comes from the context it's used in (its *target type*), which must be a functional interface. The lambda's body becomes the implementation of that interface's single `abstract` method, which is why lambdas and functional interfaces always go together.
 
-The same *Calculator* from (a), implemented with lambdas:
+The same `Calculator` from (a), implemented with lambdas:
 
 ```java
 public class LambdaDemo {
@@ -746,8 +702,16 @@ Comparing the two implementations:
 | Parameter types | written out | inferred from the interface |
 | Name and reuse | a named class, reusable anywhere | anonymous; reused by keeping the reference |
 | State | can have fields and constructors | no fields; can only read *effectively final* local variables |
-| Extra methods | can add more methods and implement several interfaces | implements exactly the one abstract method |
+| Extra methods | can add more methods and implement several interfaces | implements exactly the one `abstract` method |
 | `this` | the `Adder` object | the enclosing object (a lambda isn't an object of its own class) |
 | Compiled as | its own `.class` file | no separate class file (created at run time with `invokedynamic`) |
 
 Both give a `Calculator` that's used in exactly the same way (`calc.calculate(2, 3)`). The class is the better choice when the behaviour needs state, a name, or more than one method; the lambda is the better choice for short, one-off behaviour passed to another method, such as `list.sort((x, y) -> x - y)`.
+
+## Exam Notices
+
+**MAKE SURE YOU HAVE RECEIVED THE CORRECT EXAM PAPER. PLEASE DO NOT TURN OVER THIS PAGE UNTIL YOU ARE INSTRUCTED TO DO SO.**
+
+The use of programmable or text storing calculators is expressly forbidden.
+
+Please note that where a candidate answers more than the required number of questions, the examiner will mark all questions attempted and then select the highest scoring ones.

@@ -29,18 +29,18 @@ Two folders only, no deeper levels: `pdf/` and `markdown/`.
 | On the paper | In the paper and the solution | Added in the solution | Level |
 | --- | --- | --- | --- |
 | Title | `# <CODE> <Module>: <Sitting> Examinations <Year>` | `# <CODE> <Module>: <Sitting> Examinations <Year>: Solution` (replaces the H1) | H1 |
-| Front page | `## Exam Paper Details` | nothing | H2 |
-| QUESTION 1 | `## Question 1` | `## Answer 1` | H2 |
-| Q 1(a) | `### Question 1.a` | `### Answer 1.a` | H3 |
-| Q 1(a)(i) or 1(a)1 | `#### Question 1.a.1` | `#### Answer 1.a.1` | H4 |
+| Notices from the front page | `## Exam Notices`, at the bottom | nothing | H2 |
+| QUESTION 1 | `## Question 1 [25 Marks]` | `## Answer 1` | H2 |
+| Q 1(a) | `### Question 1.a [10 Marks]` | `### Answer 1.a` | H3 |
+| Q 1(a)(i) or 1(a)1 | `#### Question 1.a.1 [4 Marks]` | `#### Answer 1.a.1` | H4 |
 | MCQ 5 inside Question 1 | `### Question 1.5` | `### Answer 1.5` | H3 |
 
 - Roman numerals become Arabic numbers: (i) → 1, (ii) → 2, (iv) → 4.
 - Part letters are lower case and joined with dots: `1.a`, never `1(a)`, `1A` or `1 a`.
 - A question numbered on the paper (an MCQ, a numbered sub-question) keeps the paper's own number at the next level down: `1.5`.
 - Only one H1 per file, and every heading is unique (that's why each repeats its full number).
-- Marks go on their own bold line straight under the heading: `**[Total Marks: 25]**` under a question, `**[10 Marks]**` under a part.
-- A `---` line separates the front page from Question 1.
+- Marks go on the heading itself, in square brackets: `## Question 1 [25 Marks]`, `### Question 3.a [5 Marks]`. Answer headings carry no marks.
+- MCQs inside a question carry no marks of their own unless the paper gives them.
 
 ## 🧹 What to drop
 
@@ -56,20 +56,46 @@ Two folders only, no deeper levels: `pdf/` and `markdown/`.
 
 ## ✍️ Content
 
-- **Front page:** `## Exam Paper Details` with the university, sitting, module, a Programme(s) table (add a Lecturer column if the paper names one), Year of Study, an Examiner(s) table, Time Allowed, Instructions, the standard notices and the requirements. End with `Source: [<pdf name>](<pdf name>)`.
-- **Text is the paper's:** copy the wording exactly. Keep the paper's typos and mark them `(sic)`, e.g. *QualityJorrnalism* (sic). Keep italics and bold where the paper uses them.
+- **Header (top of the file):** under the H1, a Moodler-style link table, then its icon and link definitions, then `---`:
+
+  ```markdown
+  | File             | [![pdf] Exam paper][p-link] | [![url] Exam papers site][e-link] |
+  |------------------|-----------------------------|-----------------------------------|
+  |                  | [![md] Solution][s-link]    |                                   |
+  | **Modification** | Jul 10, 2024 - 12:17        |                                   |
+  |                  |                             |                                   |
+  ```
+
+  - `p-link`: the PDF in `../pdf/`. `e-link`: the paper's own address on the exam papers site (from `_index/site-index.json`). `s-link`: the solution (in a solution file, `q-link`: "Questions only", back to the paper).
+  - **Modification** is the date the site lists for the PDF.
+  - Icons come from `https://the-moodler.github.io/assets/v/latest/` (`file-icons/p/pdf-16.png`, `file-icons/m/md-16.png`, `link-icons/url-16.png`).
+- **Front page:** only `**Time Allowed:**` and `**Instructions:**` go under the header. Drop the university, sitting, module, programmes, year of study and examiners. Move the standard notices ("MAKE SURE YOU HAVE RECEIVED...", calculators, extra questions, requirements) to `## Exam Notices` at the bottom. Drop "There are no additional requirements for this paper."
+- **Code goes in backticks, never italics:** Java keywords (`abstract`, `private`, `static`, `true`), class, interface and method names (`MatchStickImpl`, `main()`), enum constants (`VENUS`, `MANSION`), packages (`java.lang`), and string values the question gives (`"Des Gibson"`, `"4MB"`). Use the class's real name from the UML even when the marking scheme misspells it (`QualityJournalism`, not *QualityJorrnalism*).
+- **Text is the paper's:** copy the wording exactly, apart from the backticks.
 - **Lists:** "Extra instructions" become nested lists; numbered steps stay numbered (Arabic).
 - **Sample output:** a `text` code block, spacing as printed.
 - **Code shown as a picture:** transcribe it into a `java` (or the right language) code block. If the question refers to line numbers, say which line the listing starts at, or keep the numbers when they're part of the question.
 - **UML diagrams:** a `mermaid` `classDiagram`, with the package named above it. What Mermaid can't draw goes in a short "Notes on the diagram" list under it: class visibility (`+`, `~`, `-`), nested (inner) classes, static members, and the diagram's own notes, quoted.
-- **Marking schemes:** a table of part and marks; sub-marks in brackets on `-` rows under their part.
+- **Marking schemes:** a table with `Part` and `Marks`, the marks column right-aligned (`|:---|---:|`).
+  - A part that stands alone, or that's a total for the rows under it, is **bold** in both columns.
+  - The rows that make up a total are *italic* in both columns, straight under it.
+  - "X and Y interfaces [2 marks = 1 mark each]" becomes two rows, one per interface, 1 mark each.
+
+  ```markdown
+  | Part                       | Marks |
+  |:---------------------------|------:|
+  | **`MatchStick` interface** | **1** |
+  | **`BoxOfMatches` class**   | **8** |
+  | *`MatchStickImpl` class*   | *6*   |
+  | *`buyBox()` method*        | *2*   |
+  ```
 - **MCQs:** the question text, any code, then `*Please select N option(s)*`, then the options as a list lettered `(a)`, `(b)`, `(c)`… from the top. Code options go in backticks.
 
 ## 🧾 Solution files
 
 - The solution starts as a complete copy of the paper's markdown, renamed `-paper` → `-solution`.
 - H1 is the paper's title with `: Solution` on the end.
-- Straight under it, a note that these are study answers, not the examiner's:
+- Under the header's `---`, a note that these are study answers, not the examiner's:
 
   ```markdown
   > [!NOTE]
@@ -78,6 +104,7 @@ Two folders only, no deeper levels: `pdf/` and `markdown/`.
 
 - Each question keeps its heading and text, and its answer goes straight under it at the same level: `### Question 1.a` is followed by `### Answer 1.a`. A question with no parts gets `## Answer 1` after its text.
 - MCQ answers give the letter(s) first, then the reason: `**(c)** It must have exactly one abstract method...`.
+- Answers follow the same backtick rule as the paper: no code in italics.
 - Code answers go in fenced blocks with a language tag.
 
 ## 🔁 Workflow

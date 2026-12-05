@@ -1,62 +1,30 @@
 # SFTW09055-29468 Object Oriented Programming I: Winter Examinations 2025/2026
 
-## Exam Paper Details
+| File             | [![pdf] Exam paper][p-link] | [![url] Exam papers site][e-link] |
+|------------------|-----------------------------|-----------------------------------|
+|                  | [![md] Solution][s-link]    |                                   |
+| **Modification** | Apr 22, 2026 - 11:01        |                                   |
+|                  |                             |                                   |
 
-**Technological University of the Shannon - Midlands Midwest**
+<!-- Reusable icon and file link references -->
 
-**Winter Examinations 2025/2026**
+[md]: https://the-moodler.github.io/assets/v/latest/file-icons/m/md-16.png
+[pdf]: https://the-moodler.github.io/assets/v/latest/file-icons/p/pdf-16.png
+[url]: https://the-moodler.github.io/assets/v/latest/link-icons/url-16.png
 
-**Module:** SFTW09055-29468 - Object Oriented Programming I
-
-**Programme(s):**
-
-| Code       | Programme                                                 | Lecturer        |
-|------------|-----------------------------------------------------------|-----------------|
-| AL_KSAIM_9 | MSc in Software Design with Artificial Intelligence       | Seán Kennedy    |
-| AL_KAIMF_9 | MSc in Software Design with Artificial Intelligence       | John Barrett    |
-| AL_KCNCM_9 | MSc in Software Design with Cloud Native Computing        | Thiago Braga    |
-| AL_KCNCF_9 | MSc in Software Design with Cloud Native Computing        | Adrielle Moraes |
-| AL_KCYBF_9 | MSc in Software Design with Cyber Security                | Adrielle Moraes |
-| AL_KCYBM_9 | MSc in Software Design with Cyber Security                | Thiago Braga    |
-| AL_KSDIP_9 | PgDip in Science in Software Design with Digitalisation   | Seán Kennedy    |
-
-**Year of Study:** 1
-
-**Examiner(s):**
-
-| Name                      | Role     |
-|---------------------------|----------|
-| Dr. Sean Kennedy          | Internal |
-| Mr. John Barrett          | Internal |
-| Dr. Thiago Rodrigues      | Internal |
-| Dr. Adrielle Nazar Moraes | Internal |
-| Dr. Nadia Kanwal          | External |
-
-**Time Allowed:** 2 Hours
-
-**Instructions:** **All questions carry equal marks. Question 1 (MCQ) is Compulsory. Answer any 2 other questions.**
-
-**Regarding the MCQ questions, the top/first option is (a), the second option is (b), the third option is (c) and as forth…**
-
-**SEPARATE BY PROGRAMME AS NOTED ABOVE**
-
-**MAKE SURE YOU HAVE RECEIVED THE CORRECT EXAM PAPER. PLEASE DO NOT TURN OVER THIS PAGE UNTIL YOU ARE INSTRUCTED TO DO SO.**
-
-The use of programmable or text storing calculators is expressly forbidden.
-
-Please note that where a candidate answers more than the required number of questions, the examiner will mark all questions attempted and then select the highest scoring ones.
-
-**Requirements for this paper:**
-
-1. Question 1 Answers to be written on Exam Paper and handed to Invigilator
-
-Source: [2025-2026-object-oriented-programming-i-sftw09055-paper.pdf](../pdf/2025-2026-object-oriented-programming-i-sftw09055-paper.pdf)
+[e-link]: <https://exat-tus-ie.ezproxy.tus.ie/exam_papers/Exam%20Papers/Engineering/MSc%20Software%20Design%20with%20Cloud%20Native%20Computing/MSc%20in%20Software%20Design%20with%20Cloud%20Native%20Computing%202025-2026%20Sem%201/Winter/SFTW09055-29468%20-%20Object%20Oriented%20Programming%20I-1chTAm_.pdf>
+[p-link]: <../pdf/2025-2026-object-oriented-programming-i-sftw09055-paper.pdf>
+[s-link]: <2025-2026-object-oriented-programming-i-sftw09055-solution.md>
 
 ---
 
-## Question 1
+**Time Allowed:** 2 Hours
 
-**[Total Marks: 25]**
+**Instructions:** All questions carry equal marks. Question 1 (MCQ) is Compulsory. Answer any 2 other questions.
+
+Regarding the MCQ questions, the top/first option is (a), the second option is (b), the third option is (c) and as forth…
+
+## Question 1 [25 Marks]
 
 Answer each question and fill out the answer sheet below.
 
@@ -68,10 +36,10 @@ Which of the following statements are correct regarding a functional interface?
 
 *Please select 1 option*
 
-- (a) It has exactly one method and it must be abstract.
-- (b) It has exactly one method and it may or may not be abstract.
-- (c) It must have exactly one abstract method and may have other default or static methods.
-- (d) It must have exactly one static method and may have other default or abstract methods.
+- (a) It has exactly one method and it must be `abstract`.
+- (b) It has exactly one method and it may or may not be `abstract`.
+- (c) It must have exactly one `abstract` method and may have other `default` or `static` methods.
+- (d) It must have exactly one `static` method and may have other `default` or `abstract` methods.
 
 ### Question 1.2
 
@@ -100,10 +68,10 @@ Which of the following are correct about `java.util.function.Predicate`?
 
 *Please select 1 option*
 
-- (a) It is an interface that has only one abstract method (among other non-abstract methods) with the signature - `public void test(T t);`
-- (b) It is an interface that has only one abstract method (among other non-abstract methods) with the signature - `public boolean test(T t);`
-- (c) It is an abstract class that has only one abstract method (among other non-abstract methods) with the signature - `public abstract void test(T t);`
-- (d) It is an abstract class that has only one abstract method (among other non-abstract methods) with the signature - `public abstract boolean test(T t);`
+- (a) It is an `interface` that has only one `abstract` method (among other non-`abstract` methods) with the signature - `public void test(T t);`
+- (b) It is an `interface` that has only one `abstract` method (among other non-`abstract` methods) with the signature - `public boolean test(T t);`
+- (c) It is an `abstract class` that has only one `abstract` method (among other non-`abstract` methods) with the signature - `public abstract void test(T t);`
+- (d) It is an `abstract class` that has only one `abstract` method (among other non-`abstract` methods) with the signature - `public abstract boolean test(T t);`
 
 ### Question 1.4
 
@@ -163,12 +131,12 @@ public class B extends A{
 }
 ```
 
-What will be printed when you try to compile and run class B?
+What will be printed when you try to compile and run class `B`?
 
 *Please select 1 option*
 
-- (a) It will print A.
-- (b) It will print B.
+- (a) It will print `A`.
+- (b) It will print `B`.
 - (c) It will not compile.
 - (d) It will compile but will not run.
 - (e) None of the above.
@@ -201,12 +169,12 @@ public class ChangeTest {
 
 *Please select 1 option*
 
-- (a) 0 followed by 100.
-- (b) 100 followed by 100.
-- (c) 0 followed by 200.
-- (d) 100 followed by 200.
-- (e) 200 followed by 200.
-- (f) 200 followed by 100
+- (a) `0` followed by `100`.
+- (b) `100` followed by `100`.
+- (c) `0` followed by `200`.
+- (d) `100` followed by `200`.
+- (e) `200` followed by `200`.
+- (f) `200` followed by `100`
 
 ### Question 1.7
 
@@ -226,7 +194,7 @@ class Y extends X{
 }
 ```
 
-Which of the following methods can be inserted in class Y?
+Which of the following methods can be inserted in class `Y`?
 
 *Please select 2 options*
 
@@ -253,11 +221,11 @@ class InitTest{
 
 *Please select 1 option*
 
-- (a) It will print 8, 25
-- (b) It will print 4, 5
-- (c) It will print 14, 5
-- (d) It will print 4, 25
-- (e) It will print 14, 25
+- (a) It will print `8, 25`
+- (b) It will print `4, 5`
+- (c) It will print `14, 5`
+- (d) It will print `4, 25`
+- (e) It will print `14, 25`
 
 ### Question 1.9
 
@@ -281,7 +249,7 @@ public void switchTest(byte x){
 
 ### Question 1.10
 
-Given the following code, which of the constructors shown in the options can be added to class B without causing a compilation to fail?
+Given the following code, which of the constructors shown in the options can be added to class `B` without causing a compilation to fail?
 
 ```java
 class A{
@@ -304,15 +272,15 @@ class B extends A{
 
 ### Question 1.11
 
-Which of the following are true about the "default" constructor?
+Which of the following are true about the "`default`" constructor?
 
 *Please select 1 option*
 
 - (a) It is provided by the compiler only if the class and any of its super classes does not define any constructor.
 - (b) It takes no arguments.
 - (c) A default constructor is used to return a default value.
-- (d) To define a default constructor, you must use the default keyword.
-- (e) It is always public.
+- (d) To define a default constructor, you must use the `default` keyword.
+- (e) It is always `public`.
 
 ### Question 1.12
 
@@ -341,7 +309,7 @@ public class TestClass {
 }
 ```
 
-Which of the given options can be inserted at //1 and //2?
+Which of the given options can be inserted at `//1` and `//2`?
 
 *Please select 2 options*
 
@@ -353,7 +321,7 @@ Which of the given options can be inserted at //1 and //2?
 
 ### Question 1.13
 
-Given the following code, which method declarations can be inserted at line 1 without any problems?
+Given the following code, which method declarations can be inserted at line `1` without any problems?
 
 ```java
 public class OverloadTest{
@@ -372,7 +340,7 @@ public class OverloadTest{
 
 ### Question 1.14
 
-Consider the following classes in one file named A.java...
+Consider the following classes in one file named `A.java`...
 
 ```java
 abstract class A{
@@ -388,9 +356,9 @@ Which of the following statements are correct...
 *Please select 1 option*
 
 - (a) The code will not compile as you cannot have more than 1 class in 1 file.
-- (b) The code will not compile because class B does not override the method m1() correctly.
-- (c) The code will not compile as A is an abstract class.
-- (d) The code will not compile as A does not have any abstract method.
+- (b) The code will not compile because class `B` does not override the method `m1()` correctly.
+- (c) The code will not compile as `A` is an `abstract` class.
+- (d) The code will not compile as `A` does not have any `abstract` method.
 - (e) The code will compile fine.
 
 ### Question 1.15
@@ -412,14 +380,14 @@ class SportsCar extends Car{
 }
 ```
 
-What will be printed when SportsCar is run?
+What will be printed when `SportsCar` is run?
 
 *Please select 1 option*
 
-- (a) 8  Accelerate : Car
-- (b) 9  Accelerate : Car
-- (c) 8  Accelerate : SportsCar
-- (d) 9  Accelerate : SportsCar
+- (a) `8  Accelerate : Car`
+- (b) `9  Accelerate : Car`
+- (c) `8  Accelerate : SportsCar`
+- (d) `9  Accelerate : SportsCar`
 - (e) None of the above.
 
 ### Question 1.16
@@ -428,15 +396,15 @@ Which of these statements are true?
 
 *Please select 2 options*
 
-- (a) A static method can call other non-static methods in the same class by using the 'this' keyword.
-- (b) A class may contain both static and non-static variables and both static and non-static methods.
-- (c) Each object of a class has its own copy of each non-static member variable.
-- (d) Instance methods may access local variables of static methods.
-- (e) All methods in a class are implicitly passed a 'this' parameter when called.
+- (a) A `static` method can call other non-`static` methods in the same class by using the `this` keyword.
+- (b) A class may contain both `static` and non-`static` variables and both `static` and non-`static` methods.
+- (c) Each object of a class has its own copy of each non-`static` member variable.
+- (d) Instance methods may access local variables of `static` methods.
+- (e) All methods in a class are implicitly passed a `this` parameter when called.
 
 ### Question 1.17
 
-In the following code, after which statement (earliest), the object originally held in s, may be garbage collected ?
+In the following code, after which statement (earliest), the object originally held in `s`, may be garbage collected ?
 
 ```java
 1. public class TestClass{
@@ -480,7 +448,7 @@ The line numbers (and the missing "." after 10) are part of the question as prin
 
 ### Question 1.18
 
-The following are the complete contents of TestClass.java file. Which packages are automatically imported?
+The following are the complete contents of `TestClass.java` file. Which packages are automatically imported?
 
 ```java
 class TestClass{
@@ -492,11 +460,11 @@ class TestClass{
 
 *Please select 2 options*
 
-- (a) java.util
-- (b) System
-- (c) java.lang
-- (d) java.io
-- (e) String
+- (a) `java.util`
+- (b) `System`
+- (c) `java.lang`
+- (d) `java.io`
+- (e) `String`
 - (f) The package with no name.
 
 ### Question 1.19
@@ -505,11 +473,11 @@ In which of these variable declarations, will the variable remain uninitialized 
 
 *Please select 1 option*
 
-- (a) Declaration of an instance variable of type int.
-- (b) Declaration of a static class variable of type float.
-- (c) Declaration of a local variable of type float.
-- (d) Declaration of a static class variable of class Object
-- (e) Declaration of an instance variable of class Object.
+- (a) Declaration of an instance variable of type `int`.
+- (b) Declaration of a `static` class variable of type `float`.
+- (c) Declaration of a local variable of type `float`.
+- (d) Declaration of a `static` class variable of class `Object`
+- (e) Declaration of an instance variable of class `Object`.
 
 ### Question 1.20
 
@@ -534,30 +502,28 @@ public class FinallyTest{
 
 *Please select 2 options*
 
-- (a) If run with no arguments, the program will only print 'The end'.
-- (b) If run with one argument, the program will only print 'The end'.
-- (c) If run with one argument, the program will print 'Exception in Main' and 'The end'.
-- (d) If run with one argument, the program will only print 'Exception in Main'.
+- (a) If run with no arguments, the program will only print `The end`.
+- (b) If run with one argument, the program will only print `The end`.
+- (c) If run with one argument, the program will print `Exception in Main` and `The end`.
+- (d) If run with one argument, the program will only print `Exception in Main`.
 - (e) If run with no arguments, the program will not print anything.
 - (f) If run with no arguments, the program will generate a stack trace on the console.
 
-## Question 2
-
-**[Total Marks: 25]**
+## Question 2 [25 Marks]
 
 Code the UML diagram below.
 
 **Extra instructions:**
 
-- Note that the classes *Cutlery* and *Delph* are in italics in the UML (they are *abstract* classes).
-- In *main()* do the following:
-  - Using an *ArrayList* typed for *TableItem*, add a *Cup*: brand is "Dunlevy".
-  - Using the same *ArrayList*, add a *Fork*: brand is "Nova".
-  - Process the *ArrayList* in *processItems()*.
-- In *processItems()* do the following:
+- Note that the classes `Cutlery` and `Delph` are in italics in the UML (they are `abstract` classes).
+- In `main()` do the following:
+  - Using an `ArrayList` typed for `TableItem`, add a `Cup`: brand is `"Dunlevy"`.
+  - Using the same `ArrayList`, add a `Fork`: brand is `"Nova"`.
+  - Process the `ArrayList` in `processItems()`.
+- In `processItems()` do the following:
   - Iterate over the array list.
   - Output the details of each entry.
-  - Can you drink from this item ? In other words, "is it Drinkable"? If so, output that "We can drink from this item!".
+  - Can you drink from this item ? In other words, "is it `Drinkable`"? If so, output that `"We can drink from this item!"`.
 
 **Sample Output:**
 
@@ -568,18 +534,19 @@ Brand is Nova.
 
 **Marking Scheme:**
 
-| Part                                 | Marks           |
-|--------------------------------------|-----------------|
-| *TableItem* and *Drinkable* interfaces | 2 (1 mark each) |
-| *Cutlery* class                      | 3               |
-| *Knife* class                        | 2               |
-| *Fork* class                         | 2               |
-| *Delph* class                        | 3               |
-| *Saucer* class                       | 2               |
-| *Cup* class                          | 2               |
-| *DiningRoom* class                   | 9               |
-| - *main()* method                    | (4)             |
-| - *processItems(ArrayList)*          | (5)             |
+| Part                                 | Marks |
+|:-------------------------------------|------:|
+| **`TableItem` interface**            | **1** |
+| **`Drinkable` interface**            | **1** |
+| **`Cutlery` class**                  | **3** |
+| **`Knife` class**                    | **2** |
+| **`Fork` class**                     | **2** |
+| **`Delph` class**                    | **3** |
+| **`Saucer` class**                   | **2** |
+| **`Cup` class**                      | **2** |
+| **`DiningRoom` class**               | **9** |
+| *`main()` method*                    | *4*   |
+| *`processItems(ArrayList)` method*   | *5*   |
 
 **UML diagram** (package `dining_room`):
 
@@ -634,40 +601,42 @@ classDiagram
 
 Notes on the diagram:
 
-- *DiningRoom*, *TableItem*, *Cutlery* and *Delph* are public (`+`); *Drinkable*, *Knife*, *Fork*, *Saucer* and *Cup* are package-private (`~`).
-- Both methods of *DiningRoom* are static (underlined in the UML).
-- The note on *DiningRoom* reads: "See instructions for what to do in these two methods."
-- The note on *Cutlery* reads: "Cutlery is abstract. toString() returns "Brand is " + theBrand;"
-- The note on *Delph* reads: "Delph is abstract. toString() returns "Brand is " + theBrand;"
+- `DiningRoom`, `TableItem`, `Cutlery` and `Delph` are `public` (`+`); `Drinkable`, `Knife`, `Fork`, `Saucer` and `Cup` are package-private (`~`).
+- Both methods of `DiningRoom` are `static` (underlined in the UML).
+- The note on `DiningRoom` reads: "See instructions for what to do in these two methods."
+- The note on `Cutlery` reads: "`Cutlery` is `abstract`. `toString()` returns `"Brand is " + theBrand;`"
+- The note on `Delph` reads: "`Delph` is `abstract`. `toString()` returns `"Brand is " + theBrand;`"
 
-## Question 3
+## Question 3 [25 Marks]
 
-**[Total Marks: 25]**
-
-### Question 3.a
-
-**[5 Marks]**
+### Question 3.a [5 Marks]
 
 Compare and contrast mutable and immutable types.
 
-### Question 3.b
+### Question 3.b [20 Marks]
 
-**[20 Marks]**
+With respect to mutability/immutability, compare and contrast `String` and `StringBuilder`. Use both diagrams and code to support your answer.
 
-With respect to mutability/immutability, compare and contrast *String* and *StringBuilder*. Use both diagrams and code to support your answer.
+## Question 4 [25 Marks]
 
-## Question 4
-
-**[Total Marks: 25]**
-
-### Question 4.a
-
-**[10 Marks]**
+### Question 4.a [10 Marks]
 
 Design, in code, a functional interface and a lambda expression that implements it. In your answer, explain what a functional interface is.
 
-### Question 4.b
-
-**[15 Marks]**
+### Question 4.b [15 Marks]
 
 Compare and contrast, using code examples, method references and lambda expressions. In your answer, compare and contrast bound with unbound method references.
+
+## Exam Notices
+
+**SEPARATE BY PROGRAMME AS NOTED ABOVE**
+
+**MAKE SURE YOU HAVE RECEIVED THE CORRECT EXAM PAPER. PLEASE DO NOT TURN OVER THIS PAGE UNTIL YOU ARE INSTRUCTED TO DO SO.**
+
+The use of programmable or text storing calculators is expressly forbidden.
+
+Please note that where a candidate answers more than the required number of questions, the examiner will mark all questions attempted and then select the highest scoring ones.
+
+**Requirements for this paper:**
+
+1. Question 1 Answers to be written on Exam Paper and handed to Invigilator

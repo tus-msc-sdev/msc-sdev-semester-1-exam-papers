@@ -1,73 +1,42 @@
 # SFTW09055-29468 Object Oriented Programming I: Winter Examinations 2024/2025: Solution
 
-> [!NOTE]
-> Study answers written for revision, not official solutions from the examiners.
+| File             | [![pdf] Exam paper][p-link]    | [![url] Exam papers site][e-link] |
+|------------------|--------------------------------|-----------------------------------|
+|                  | [![md] Questions only][q-link] |                                   |
+| **Modification** | Jul 3, 2025 - 10:36            |                                   |
+|                  |                                |                                   |
 
-## Exam Paper Details
+<!-- Reusable icon and file link references -->
 
-**Technological University of the Shannon: Midlands Midwest**
+[md]: https://the-moodler.github.io/assets/v/latest/file-icons/m/md-16.png
+[pdf]: https://the-moodler.github.io/assets/v/latest/file-icons/p/pdf-16.png
+[url]: https://the-moodler.github.io/assets/v/latest/link-icons/url-16.png
 
-**Winter Examinations 2024/2025**
-
-**Module:** SFTW09055-29468 - Object Oriented Programming I
-
-**Programme(s):**
-
-| Code         | Programme                                                              |
-|--------------|------------------------------------------------------------------------|
-| AL_KSDIM_9JN | Master of Science in Software Design with Digitalisation               |
-| AL_KCNCM_9   | Master of Science in Software Design with Cloud Native Computing       |
-| AL_KSDIP_9   | Postgraduate Diploma in Science in Software Design with Digitalisation |
-| AL_KCNCF_9   | Master of Science in Software Design with Cloud Native Computing       |
-| AL_KCYBM_9   | Master of Science in Software Design with Cyber Security               |
-| AL_KAIMF_9   | Master of Science in Software Design with Artificial Intelligence      |
-| AL_KSAIM_9   | Master of Science in Software Design with Artificial Intelligence      |
-| AL_KSDIF_9   | Master of Science in Software Design with Digitalisation               |
-| AL_KSDIM_9   | Master of Science in Software Design with Digitalisation               |
-| AL_KCYBF_9   | Master of Science in Software Design with Cyber Security               |
-
-**Year of Study:** 1
-
-**Examiner(s):**
-
-| Name                      | Role     |
-|---------------------------|----------|
-| Dr. Sean Kennedy          | Internal |
-| Mr. John Barrett          | Internal |
-| Dr. Thiago Rodrigues      | Internal |
-| Dr. Adrielle Nazar Moraes | Internal |
-| Dr. Nadia Kanwal          | External |
-
-**Time Allowed:** 2 Hours
-
-**Instructions:** **Answer 3 questions. All questions carry equal marks.**
-
-**MAKE SURE YOU HAVE RECEIVED THE CORRECT EXAM PAPER. PLEASE DO NOT TURN OVER THIS PAGE UNTIL YOU ARE INSTRUCTED TO DO SO.**
-
-The use of programmable or text storing calculators is expressly forbidden.
-
-Please note that where a candidate answers more than the required number of questions, the examiner will mark all questions attempted and then select the highest scoring ones.
-
-*There are no additional requirements for this paper.*
-
-Source: [2024-2025-object-oriented-programming-i-sftw09055-paper.pdf](../pdf/2024-2025-object-oriented-programming-i-sftw09055-paper.pdf)
+[e-link]: <https://exat-tus-ie.ezproxy.tus.ie/exam_papers/Exam%20Papers/Engineering/MSc%20Software%20Design%20with%20Cloud%20Native%20Computing/MSc%20in%20Software%20Design%20with%20Cloud%20Native%20Computing%202024-2025%20Sem%201/Winter/SFTW09055-29468%20-%20Object%20Oriented%20Programming%20I.pdf>
+[p-link]: <../pdf/2024-2025-object-oriented-programming-i-sftw09055-paper.pdf>
+[q-link]: <2024-2025-object-oriented-programming-i-sftw09055-paper.md>
 
 ---
 
-## Question 1
+> [!NOTE]
+> Study answers written for revision, not official solutions from the examiners.
 
-**[Total Marks: 25]**
+**Time Allowed:** 2 Hours
+
+**Instructions:** Answer 3 questions. All questions carry equal marks.
+
+## Question 1 [25 Marks]
 
 Code the UML diagram below.
 
 **Extra instructions:**
 
-- Note that the classes *Ape* and *Cat* are in italics in the UML (they are *abstract* classes).
-- In *main()* do the following:
-  - Using an *ArrayList* typed for *WildAnimal*, add a *Lion* whose name is "Simba".
-  - Using the same *ArrayList*, add a *Gorilla* whose name is "Koko".
-  - Process the *ArrayList* in *processAnimals()*.
-- In *processAnimals()* do the following:
+- Note that the classes `Ape` and `Cat` are in italics in the UML (they are `abstract` classes).
+- In `main()` do the following:
+  - Using an `ArrayList` typed for `WildAnimal`, add a `Lion` whose name is `"Simba"`.
+  - Using the same `ArrayList`, add a `Gorilla` whose name is `"Koko"`.
+  - Process the `ArrayList` in `processAnimals()`.
+- In `processAnimals()` do the following:
   - Iterate over the array list.
   - Output the details of each wild animal.
   - Is the wild animal considered an endangered species? If so, output this fact.
@@ -82,18 +51,19 @@ Name is     Koko - is a protected species
 
 **Marking Scheme:**
 
-| Part                                           | Marks           |
-|------------------------------------------------|-----------------|
-| *WildAnimal* and *ProtectedSpecies* interfaces | 2 (1 mark each) |
-| *Ape* class                                    | 3               |
-| *Gorilla* class                                | 2               |
-| *Chimpanzee* class                             | 2               |
-| *Cat* class                                    | 3               |
-| *Lion* class                                   | 2               |
-| *Tiger* class                                  | 2               |
-| *Zoo* class                                    | 9               |
-| - *main()* method                              | (4)             |
-| - *processAnimals(ArrayList)*                  | (5)             |
+| Part                                   | Marks |
+|:---------------------------------------|------:|
+| **`WildAnimal` interface**             | **1** |
+| **`ProtectedSpecies` interface**       | **1** |
+| **`Ape` class**                        | **3** |
+| **`Gorilla` class**                    | **2** |
+| **`Chimpanzee` class**                 | **2** |
+| **`Cat` class**                        | **3** |
+| **`Lion` class**                       | **2** |
+| **`Tiger` class**                      | **2** |
+| **`Zoo` class**                        | **9** |
+| *`main()` method*                      | *4*   |
+| *`processAnimals(ArrayList)` method*   | *5*   |
 
 **UML diagram** (package `zoo_animals`):
 
@@ -149,11 +119,11 @@ classDiagram
 
 Notes on the diagram:
 
-- *Zoo*, *WildAnimal*, *Ape* and *Cat* are public (`+`); *ProtectedSpecies*, *Gorilla*, *Chimpanzee*, *Lion* and *Tiger* are package-private (`~`).
-- Both methods of *Zoo* are static (underlined in the UML).
-- The note on *Zoo* reads: "See instructions for what to do in these two methods."
-- The note on *Ape* reads: "Ape is abstract. This one version of toString() returns the class name polymorphically i.e. it works for all subclasses as well."
-- The note on *Cat* reads: "Cat is abstract. This one version of toString() returns the class name polymorphically i.e. it works for all subclasses as well."
+- `Zoo`, `WildAnimal`, `Ape` and `Cat` are `public` (`+`); `ProtectedSpecies`, `Gorilla`, `Chimpanzee`, `Lion` and `Tiger` are package-private (`~`).
+- Both methods of `Zoo` are `static` (underlined in the UML).
+- The note on `Zoo` reads: "See instructions for what to do in these two methods."
+- The note on `Ape` reads: "`Ape` is `abstract`. This one version of `toString()` returns the class name polymorphically i.e. it works for all subclasses as well."
+- The note on `Cat` reads: "`Cat` is `abstract`. This one version of `toString()` returns the class name polymorphically i.e. it works for all subclasses as well."
 
 ## Answer 1
 
@@ -298,33 +268,31 @@ public class Zoo {
 
 Points the marks are looking for:
 
-- *Ape* and *Cat* are `abstract`, implement *WildAnimal*, and hold the name; the four concrete classes only need a package-private constructor that calls `super(aName)`.
-- The UML note says `toString()` "returns the class name polymorphically", so one `getClass().getSimpleName()` in each abstract class works for all its subclasses. The sample output shows only the name, so *processAnimals()* prints `getName()`.
-- *ProtectedSpecies* is a marker interface on *Gorilla* and *Tiger*, so `instanceof ProtectedSpecies` decides whether to print "- is a protected species".
+- `Ape` and `Cat` are `abstract`, implement `WildAnimal`, and hold the name; the four concrete classes only need a package-private constructor that calls `super(aName)`.
+- The UML note says `toString()` "returns the class name polymorphically", so one `getClass().getSimpleName()` in each `abstract` class works for all its subclasses. The sample output shows only the name, so `processAnimals()` prints `getName()`.
+- `ProtectedSpecies` is a marker interface on `Gorilla` and `Tiger`, so `instanceof ProtectedSpecies` decides whether to print `- is a `protected` species`.
 
-## Question 2
+## Question 2 [25 Marks]
 
-**[Total Marks: 25]**
-
-Code the UML diagram below. Note: there is nothing to code for the *main()* method.
+Code the UML diagram below. Note: there is nothing to code for the `main()` method.
 
 **Extra instructions:**
 
 1. **Inner classes**
-   - (a) Code the *Laptop* class as per the UML diagram.
-   - (b) Assume you are writing the following inside the *innerClasses()* method of the *Test* class:
-     - Create a *Laptop* object using its default constructor.
-     - Invoke the *Laptop* objects *setMemoryCapacity()* method passing in "*4MB*". The reference returned hides all knowledge of the inner class used by *Laptop* (i.e. *MemoryImpl*) from the client (i.e. *CodeAssessment2*).
-     - Output the memory capacity using the *getMemoryCapacity()* method.
+   - (a) Code the `Laptop` class as per the UML diagram.
+   - (b) Assume you are writing the following inside the `innerClasses()` method of the `Test` class:
+     - Create a `Laptop` object using its default constructor.
+     - Invoke the `Laptop` objects `setMemoryCapacity()` method passing in `"4MB"`. The reference returned hides all knowledge of the inner class used by `Laptop` (i.e. `MemoryImpl`) from the client (i.e. `CodeAssessment2`).
+     - Output the memory capacity using the `getMemoryCapacity()` method.
 2. **Enumerations**
-   - (a) Code an *HouseType* enumeration as per the UML diagram.
-     - This enumeration should contain constants that represent the following types of houses (in order): BUNGALOW, TWO_STOREY, VILLA, MANSION and CASTLE.
-     - Override the *toString()* to do the following:
-       1. if the house is a BUNGALOW or TWO_STOREY, output "*The type of house owned by many people.*"
-       2. if the house is a VILLA or MANSION, output "*The type of house owned by premiership footballers.* "
-       3. if the house is a CASTLE, output "*The type of house owned by rock stars.*"
-   - (b) Assume you are writing the following inside the *enums()* method of the *Test* class:
-     - declare a MANSION house type and pass it to *System.out.println()*;
+   - (a) Code an `HouseType` enumeration as per the UML diagram.
+     - This enumeration should contain constants that represent the following types of houses (in order): `BUNGALOW`, `TWO_STOREY`, `VILLA`, `MANSION` and `CASTLE`.
+     - Override the `toString()` to do the following:
+       1. if the house is a `BUNGALOW` or `TWO_STOREY`, output `"The type of house owned by many people."`
+       2. if the house is a `VILLA` or `MANSION`, output `"The type of house owned by premiership footballers. "`
+       3. if the house is a `CASTLE`, output `"The type of house owned by rock stars."`
+   - (b) Assume you are writing the following inside the `enums()` method of the `Test` class:
+     - declare a `MANSION` house type and pass it to `System.out.println()`;
 
 **Sample Output:**
 
@@ -341,14 +309,14 @@ The type of house owned by premiership footballers.
 
 **Marking Scheme:**
 
-| Part                    | Marks |
-|-------------------------|-------|
-| *MemoryI* interface     | 1     |
-| *MemoryImpl* class      | 8     |
-| *Laptop* class          | 4     |
-| *innerclasses()* method | 3     |
-| *HouseType* enum        | 7     |
-| *enums()* method        | 2     |
+| Part                         | Marks |
+|:-----------------------------|------:|
+| **`MemoryI` interface**      | **1** |
+| **`MemoryImpl` class**       | **8** |
+| **`Laptop` class**           | **4** |
+| **`innerclasses()` method**  | **3** |
+| **`HouseType` enum**         | **7** |
+| **`enums()` method**         | **2** |
 
 **UML diagram** (package `misc`):
 
@@ -387,10 +355,10 @@ classDiagram
 
 Notes on the diagram:
 
-- *MemoryImpl* is private (`-`) and nested inside *Laptop* (the UML's ⊕ nesting symbol); the other classes are public (`+`).
-- The note on *MemoryImpl* reads: "There are no set or get methods in this class. Note that the constructor and class are both private."
-- The note on *HouseType* reads: "Enumerated types: BUNGALOW,TWO_STOREY, VILLA,MANSION,CASTLE;"
-- Both methods of *Test* are static (underlined in the UML).
+- `MemoryImpl` is `private` (`-`) and nested inside `Laptop` (the UML's ⊕ nesting symbol); the other classes are `public` (`+`).
+- The note on `MemoryImpl` reads: "There are no set or get methods in this class. Note that the constructor and class are both `private`."
+- The note on `HouseType` reads: "Enumerated types: `BUNGALOW`, `TWO_STOREY`, `VILLA`, `MANSION`, `CASTLE`;"
+- Both methods of `Test` are `static` (underlined in the UML).
 
 ## Answer 2
 
@@ -489,13 +457,11 @@ The type of house owned by premiership footballers.
 
 Points the marks are looking for:
 
-- *MemoryImpl* is a `private` inner class with a `private` constructor; *setMemoryCapacity()* returns it typed as *MemoryI*, so the client can't name or create a *MemoryImpl* itself.
-- *Laptop* has no constructor of its own, so the compiler supplies the default one used in *innerClasses()*.
-- *HouseType* lists the five constants in order and overrides `toString()` once, switching on `this`; `System.out.println(house)` calls it.
+- `MemoryImpl` is a `private` inner class with a `private` constructor; `setMemoryCapacity()` returns it typed as `MemoryI`, so the client can't name or create a `MemoryImpl` itself.
+- `Laptop` has no constructor of its own, so the compiler supplies the default one used in `innerClasses()`.
+- `HouseType` lists the five constants in order and overrides `toString()` once, switching on `this`; `System.out.println(house)` calls it.
 
-## Question 3
-
-**[Total Marks: 25]**
+## Question 3 [25 Marks]
 
 You are given the following program. The paper numbers its lines from 5 (`class Seniors {`) to 34, so lines 31/32 are the last `System.out.println(...)` statement.
 
@@ -532,9 +498,7 @@ public class AdvancedEncapsulation {
 }
 ```
 
-### Question 3.a
-
-**[5 Marks]**
+### Question 3.a [5 Marks]
 
 What is the output from the program?
 
@@ -545,18 +509,16 @@ What is the output from the program?
 30, 40
 ```
 
-- `num` in *main()* is a local copy of the `int` that `getNum()` returned (primitives are passed by value), so setting it to -100 doesn't touch the object. Asking again gives 2.
+- `num` in `main()` is a local copy of the `int` that `getNum()` returned (primitives are passed by value), so setting it to -100 doesn't touch the object. Asking again gives 2.
 - `getAges()` returns a copy of the array, so changing `copyAges` to -9 and -19 changes only the copy. `copyAges2` is a fresh copy of the untouched original: 30, 40.
 
-### Question 3.b
+### Question 3.b [10 Marks]
 
-**[10 Marks]**
-
-Is the class *Seniors* properly encapsulated (also known as "advanced encapsulation")? Why or why not? Explain your answer.
+Is the class `Seniors` properly encapsulated (also known as "advanced encapsulation")? Why or why not? Explain your answer.
 
 ### Answer 3.b
 
-Yes, *Seniors* is properly encapsulated.
+Yes, `Seniors` is properly encapsulated.
 
 - **Its fields are `private`.** Nothing outside the class can read or write `ages` or `num` directly.
 - **There are no setters.** The only way to set the state is the constructor.
@@ -565,15 +527,13 @@ Yes, *Seniors* is properly encapsulated.
 
 This is what "advanced encapsulation" means: a `private` field isn't enough on its own when the field refers to a mutable object; the class must never let a reference to that object escape. The same rule applies on the way in: if the constructor took an array from outside, it should copy it too, or the caller would keep a reference to the internal array.
 
-### Question 3.c
-
-**[10 Marks]**
+### Question 3.c [10 Marks]
 
 Use a diagram in support of your answer from (b). This diagram should show the situation in the stack and the heap as we execute lines 31/32.
 
 ### Answer 3.c
 
-At lines 31/32, `main()`'s stack frame holds the local variables. `seniors` refers to the *Seniors* object on the heap, which owns the original array. `copyAges` and `copyAges2` refer to two separate copies, so the change through `copyAges` never reached the original or `copyAges2`.
+At lines 31/32, `main()`'s stack frame holds the local variables. `seniors` refers to the `Seniors` object on the heap, which owns the original array. `copyAges` and `copyAges2` refer to two separate copies, so the change through `copyAges` never reached the original or `copyAges2`.
 
 ```mermaid
 flowchart LR
@@ -599,22 +559,18 @@ flowchart LR
 ```
 
 - `num` is a primitive, so its value (2) lives in the stack frame itself, not on the heap.
-- Three different `int[]` objects exist: the private original and two copies. Only `seniors` can reach the original, and only through the class's own code.
+- Three different `int[]` objects exist: the `private` original and two copies. Only `seniors` can reach the original, and only through the class's own code.
 - Without the defensive copy, `copyAges` and `copyAges2` would both point at the original array, and lines 31/32 would print -9, -19.
 
-## Question 4
+## Question 4 [25 Marks]
 
-**[Total Marks: 25]**
-
-### Question 4.a
-
-**[10 Marks]**
+### Question 4.a [10 Marks]
 
 Design, in code, a functional interface and a lambda expression that implements it. In your answer, explain what a functional interface is.
 
 ### Answer 4.a
 
-A **functional interface** is an interface with exactly one abstract method (a single abstract method, or SAM, type). It may also have `default` and `static` methods, and methods inherited from `Object` such as `equals()` don't count. The `@FunctionalInterface` annotation is optional, but it makes the compiler reject the interface if a second abstract method is added. Because there's only one abstract method, a functional interface can be the target type of a lambda expression: the lambda's body becomes the implementation of that one method.
+A **functional interface** is an interface with exactly one `abstract` method (a single `abstract` method, or SAM, type). It may also have `default` and `static` methods, and methods inherited from `Object` such as `equals()` don't count. The `@FunctionalInterface` annotation is optional, but it makes the compiler reject the interface if a second `abstract` method is added. Because there's only one `abstract` method, a functional interface can be the target type of a lambda expression: the lambda's body becomes the implementation of that one method.
 
 ```java
 @FunctionalInterface
@@ -640,9 +596,7 @@ public class FunctionalDemo {
 }
 ```
 
-### Question 4.b
-
-**[15 Marks]**
+### Question 4.b [15 Marks]
 
 Compare and contrast, using code examples, method references and lambda expressions. In your answer, compare and contrast bound with unbound method references.
 
@@ -691,8 +645,8 @@ Every method reference can be written as a lambda, but not every lambda can be w
 
 **Bound compared with unbound method references:**
 
-- A **bound** reference names a particular object, so its receiver is fixed when the reference is created. `String prefix = "Mr"; Predicate<String> p = prefix::equals;` always calls `equals()` on that one string: `p.test("Mr")` is true. The functional interface's parameters are all passed to the method.
-- An **unbound** reference names a class, and the object to call the method on is supplied when the interface method runs, as its first parameter. `BiPredicate<String, String> q = String::equals;` means `(a, b) -> a.equals(b)`, so `q.test("Mr", "Mr")` is true. That's why the unbound version needs one more parameter than the method itself takes.
+- A **bound** reference names a particular object, so its receiver is fixed when the reference is created. `String prefix = "Mr"; Predicate<String> p = prefix::equals;` always calls `equals()` on that one string: `p.test("Mr")` is `true`. The functional interface's parameters are all passed to the method.
+- An **unbound** reference names a class, and the object to call the method on is supplied when the interface method runs, as its first parameter. `BiPredicate<String, String> q = String::equals;` means `(a, b) -> a.equals(b)`, so `q.test("Mr", "Mr")` is `true`. That's why the unbound version needs one more parameter than the method itself takes.
 
 ```java
 String text = "Hello";
@@ -704,3 +658,11 @@ System.out.println(unboundLength.apply("Goodbye"));   // 7, any string passed in
 ```
 
 With a bound reference, the target object is captured when the reference is created (if `text` were reassigned afterwards, the reference would still use the old object). With an unbound one, it can work on a different object every call, which is what makes `list.stream().map(String::toUpperCase)` work.
+
+## Exam Notices
+
+**MAKE SURE YOU HAVE RECEIVED THE CORRECT EXAM PAPER. PLEASE DO NOT TURN OVER THIS PAGE UNTIL YOU ARE INSTRUCTED TO DO SO.**
+
+The use of programmable or text storing calculators is expressly forbidden.
+
+Please note that where a candidate answers more than the required number of questions, the examiner will mark all questions attempted and then select the highest scoring ones.

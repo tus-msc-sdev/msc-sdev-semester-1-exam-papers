@@ -1,65 +1,33 @@
 # SFTW09055-29468 Object Oriented Programming I: Winter Examinations 2025/2026: Solution
 
-> [!NOTE]
-> Study answers written for revision, not official solutions from the examiners.
+| File             | [![pdf] Exam paper][p-link]    | [![url] Exam papers site][e-link] |
+|------------------|--------------------------------|-----------------------------------|
+|                  | [![md] Questions only][q-link] |                                   |
+| **Modification** | Apr 22, 2026 - 11:01           |                                   |
+|                  |                                |                                   |
 
-## Exam Paper Details
+<!-- Reusable icon and file link references -->
 
-**Technological University of the Shannon - Midlands Midwest**
+[md]: https://the-moodler.github.io/assets/v/latest/file-icons/m/md-16.png
+[pdf]: https://the-moodler.github.io/assets/v/latest/file-icons/p/pdf-16.png
+[url]: https://the-moodler.github.io/assets/v/latest/link-icons/url-16.png
 
-**Winter Examinations 2025/2026**
-
-**Module:** SFTW09055-29468 - Object Oriented Programming I
-
-**Programme(s):**
-
-| Code       | Programme                                                 | Lecturer        |
-|------------|-----------------------------------------------------------|-----------------|
-| AL_KSAIM_9 | MSc in Software Design with Artificial Intelligence       | Seán Kennedy    |
-| AL_KAIMF_9 | MSc in Software Design with Artificial Intelligence       | John Barrett    |
-| AL_KCNCM_9 | MSc in Software Design with Cloud Native Computing        | Thiago Braga    |
-| AL_KCNCF_9 | MSc in Software Design with Cloud Native Computing        | Adrielle Moraes |
-| AL_KCYBF_9 | MSc in Software Design with Cyber Security                | Adrielle Moraes |
-| AL_KCYBM_9 | MSc in Software Design with Cyber Security                | Thiago Braga    |
-| AL_KSDIP_9 | PgDip in Science in Software Design with Digitalisation   | Seán Kennedy    |
-
-**Year of Study:** 1
-
-**Examiner(s):**
-
-| Name                      | Role     |
-|---------------------------|----------|
-| Dr. Sean Kennedy          | Internal |
-| Mr. John Barrett          | Internal |
-| Dr. Thiago Rodrigues      | Internal |
-| Dr. Adrielle Nazar Moraes | Internal |
-| Dr. Nadia Kanwal          | External |
-
-**Time Allowed:** 2 Hours
-
-**Instructions:** **All questions carry equal marks. Question 1 (MCQ) is Compulsory. Answer any 2 other questions.**
-
-**Regarding the MCQ questions, the top/first option is (a), the second option is (b), the third option is (c) and as forth…**
-
-**SEPARATE BY PROGRAMME AS NOTED ABOVE**
-
-**MAKE SURE YOU HAVE RECEIVED THE CORRECT EXAM PAPER. PLEASE DO NOT TURN OVER THIS PAGE UNTIL YOU ARE INSTRUCTED TO DO SO.**
-
-The use of programmable or text storing calculators is expressly forbidden.
-
-Please note that where a candidate answers more than the required number of questions, the examiner will mark all questions attempted and then select the highest scoring ones.
-
-**Requirements for this paper:**
-
-1. Question 1 Answers to be written on Exam Paper and handed to Invigilator
-
-Source: [2025-2026-object-oriented-programming-i-sftw09055-paper.pdf](../pdf/2025-2026-object-oriented-programming-i-sftw09055-paper.pdf)
+[e-link]: <https://exat-tus-ie.ezproxy.tus.ie/exam_papers/Exam%20Papers/Engineering/MSc%20Software%20Design%20with%20Cloud%20Native%20Computing/MSc%20in%20Software%20Design%20with%20Cloud%20Native%20Computing%202025-2026%20Sem%201/Winter/SFTW09055-29468%20-%20Object%20Oriented%20Programming%20I-1chTAm_.pdf>
+[p-link]: <../pdf/2025-2026-object-oriented-programming-i-sftw09055-paper.pdf>
+[q-link]: <2025-2026-object-oriented-programming-i-sftw09055-paper.md>
 
 ---
 
-## Question 1
+> [!NOTE]
+> Study answers written for revision, not official solutions from the examiners.
 
-**[Total Marks: 25]**
+**Time Allowed:** 2 Hours
+
+**Instructions:** All questions carry equal marks. Question 1 (MCQ) is Compulsory. Answer any 2 other questions.
+
+Regarding the MCQ questions, the top/first option is (a), the second option is (b), the third option is (c) and as forth…
+
+## Question 1 [25 Marks]
 
 Answer each question and fill out the answer sheet below.
 
@@ -71,17 +39,17 @@ Which of the following statements are correct regarding a functional interface?
 
 *Please select 1 option*
 
-- (a) It has exactly one method and it must be abstract.
-- (b) It has exactly one method and it may or may not be abstract.
-- (c) It must have exactly one abstract method and may have other default or static methods.
-- (d) It must have exactly one static method and may have other default or abstract methods.
+- (a) It has exactly one method and it must be `abstract`.
+- (b) It has exactly one method and it may or may not be `abstract`.
+- (c) It must have exactly one `abstract` method and may have other `default` or `static` methods.
+- (d) It must have exactly one `static` method and may have other `default` or `abstract` methods.
 
 ### Answer 1.1
 
-**(c)** It must have exactly one abstract method and may have other default or static methods.
+**(c)** It must have exactly one `abstract` method and may have other `default` or `static` methods.
 
-- (a) and (b) are wrong because a functional interface may have any number of `default` and `static` methods alongside the one abstract method.
-- (d) is backwards: it's the *abstract* method that there must be exactly one of.
+- (a) and (b) are wrong because a functional interface may have any number of `default` and `static` methods alongside the one `abstract` method.
+- (d) is backwards: it's the `abstract` method that there must be exactly one of.
 
 ### Question 1.2
 
@@ -117,16 +85,16 @@ Which of the following are correct about `java.util.function.Predicate`?
 
 *Please select 1 option*
 
-- (a) It is an interface that has only one abstract method (among other non-abstract methods) with the signature - `public void test(T t);`
-- (b) It is an interface that has only one abstract method (among other non-abstract methods) with the signature - `public boolean test(T t);`
-- (c) It is an abstract class that has only one abstract method (among other non-abstract methods) with the signature - `public abstract void test(T t);`
-- (d) It is an abstract class that has only one abstract method (among other non-abstract methods) with the signature - `public abstract boolean test(T t);`
+- (a) It is an `interface` that has only one `abstract` method (among other non-`abstract` methods) with the signature - `public void test(T t);`
+- (b) It is an `interface` that has only one `abstract` method (among other non-`abstract` methods) with the signature - `public boolean test(T t);`
+- (c) It is an `abstract class` that has only one `abstract` method (among other non-`abstract` methods) with the signature - `public abstract void test(T t);`
+- (d) It is an `abstract class` that has only one `abstract` method (among other non-`abstract` methods) with the signature - `public abstract boolean test(T t);`
 
 ### Answer 1.3
 
-**(b)** It is an interface that has only one abstract method (among other non-abstract methods) with the signature `public boolean test(T t);`
+**(b)** It is an interface that has only one `abstract` method (among other non-abstract methods) with the signature `public boolean test(T t);`
 
-- `Predicate<T>` is a functional interface (not an abstract class), so (c) and (d) are out.
+- `Predicate<T>` is a functional interface (not an `abstract` class), so (c) and (d) are out.
 - A predicate answers a yes/no question about its argument, so `test()` returns `boolean`, not `void`. Its other methods (`and()`, `or()`, `negate()`, `isEqual()`, `not()`) are `default` or `static`.
 
 ### Question 1.4
@@ -194,12 +162,12 @@ public class B extends A{
 }
 ```
 
-What will be printed when you try to compile and run class B?
+What will be printed when you try to compile and run class `B`?
 
 *Please select 1 option*
 
-- (a) It will print A.
-- (b) It will print B.
+- (a) It will print `A`.
+- (b) It will print `B`.
 - (c) It will not compile.
 - (d) It will compile but will not run.
 - (e) None of the above.
@@ -239,16 +207,16 @@ public class ChangeTest {
 
 *Please select 1 option*
 
-- (a) 0 followed by 100.
-- (b) 100 followed by 100.
-- (c) 0 followed by 200.
-- (d) 100 followed by 200.
-- (e) 200 followed by 200.
-- (f) 200 followed by 100
+- (a) `0` followed by `100`.
+- (b) `100` followed by `100`.
+- (c) `0` followed by `200`.
+- (d) `100` followed by `200`.
+- (e) `200` followed by `200`.
+- (f) `200` followed by `100`
 
 ### Answer 1.6
 
-**(e)** 200 followed by 200.
+**(e)** `200` followed by `200`.
 
 - `showTwo(200)` sets the field: `this.myValue` is the field and `myValue` is the parameter. The first print shows 200.
 - In `showOne(100)`, the parameter `myValue` hides the field, so `myValue = myValue;` assigns the parameter to itself and the field is untouched. The second print shows 200 again.
@@ -271,7 +239,7 @@ class Y extends X{
 }
 ```
 
-Which of the following methods can be inserted in class Y?
+Which of the following methods can be inserted in class `Y`?
 
 *Please select 2 options*
 
@@ -309,15 +277,15 @@ class InitTest{
 
 *Please select 1 option*
 
-- (a) It will print 8, 25
-- (b) It will print 4, 5
-- (c) It will print 14, 5
-- (d) It will print 4, 25
-- (e) It will print 14, 25
+- (a) It will print `8, 25`
+- (b) It will print `4, 5`
+- (c) It will print `14, 5`
+- (d) It will print `4, 25`
+- (e) It will print `14, 25`
 
 ### Answer 1.8
 
-**(e)** It will print 14, 25.
+**(e)** It will print `14, 25`.
 
 - Java evaluates the left operand first. `a += (a = 4)` is `a = a + (a = 4)`: the old `a` (10) is read first, then `a = 4` gives 4, so `a` becomes 10 + 4 = 14.
 - In the same way, `b = b + (b = 5)` is 20 + 5 = 25.
@@ -351,7 +319,7 @@ public void switchTest(byte x){
 
 ### Question 1.10
 
-Given the following code, which of the constructors shown in the options can be added to class B without causing a compilation to fail?
+Given the following code, which of the constructors shown in the options can be added to class `B` without causing a compilation to fail?
 
 ```java
 class A{
@@ -384,15 +352,15 @@ class B extends A{
 
 ### Question 1.11
 
-Which of the following are true about the "default" constructor?
+Which of the following are true about the "`default`" constructor?
 
 *Please select 1 option*
 
 - (a) It is provided by the compiler only if the class and any of its super classes does not define any constructor.
 - (b) It takes no arguments.
 - (c) A default constructor is used to return a default value.
-- (d) To define a default constructor, you must use the default keyword.
-- (e) It is always public.
+- (d) To define a default constructor, you must use the `default` keyword.
+- (e) It is always `public`.
 
 ### Answer 1.11
 
@@ -430,7 +398,7 @@ public class TestClass {
 }
 ```
 
-Which of the given options can be inserted at //1 and //2?
+Which of the given options can be inserted at `//1` and `//2`?
 
 *Please select 2 options*
 
@@ -450,7 +418,7 @@ Which of the given options can be inserted at //1 and //2?
 
 ### Question 1.13
 
-Given the following code, which method declarations can be inserted at line 1 without any problems?
+Given the following code, which method declarations can be inserted at line `1` without any problems?
 
 ```java
 public class OverloadTest{
@@ -479,7 +447,7 @@ An overload must differ in its parameter types; the return type and the paramete
 
 ### Question 1.14
 
-Consider the following classes in one file named A.java...
+Consider the following classes in one file named `A.java`...
 
 ```java
 abstract class A{
@@ -495,9 +463,9 @@ Which of the following statements are correct...
 *Please select 1 option*
 
 - (a) The code will not compile as you cannot have more than 1 class in 1 file.
-- (b) The code will not compile because class B does not override the method m1() correctly.
-- (c) The code will not compile as A is an abstract class.
-- (d) The code will not compile as A does not have any abstract method.
+- (b) The code will not compile because class `B` does not override the method `m1()` correctly.
+- (c) The code will not compile as `A` is an `abstract` class.
+- (d) The code will not compile as `A` does not have any `abstract` method.
 - (e) The code will compile fine.
 
 ### Answer 1.14
@@ -505,7 +473,7 @@ Which of the following statements are correct...
 **(b)** The code will not compile because class B does not override the method m1() correctly.
 
 - `A.m1()` is `protected`, and `B.m1()` has no modifier (package access), which is narrower. An override can't reduce access, so `B` doesn't compile.
-- (a) is wrong: one file may hold several classes as long as at most one is `public`. (c) and (d) are wrong: an abstract class doesn't need any abstract methods.
+- (a) is wrong: one file may hold several classes as long as at most one is `public`. (c) and (d) are wrong: an `abstract` class doesn't need any `abstract` methods.
 
 ### Question 1.15
 
@@ -526,19 +494,19 @@ class SportsCar extends Car{
 }
 ```
 
-What will be printed when SportsCar is run?
+What will be printed when `SportsCar` is run?
 
 *Please select 1 option*
 
-- (a) 8  Accelerate : Car
-- (b) 9  Accelerate : Car
-- (c) 8  Accelerate : SportsCar
-- (d) 9  Accelerate : SportsCar
+- (a) `8  Accelerate : Car`
+- (b) `9  Accelerate : Car`
+- (c) `8  Accelerate : SportsCar`
+- (d) `9  Accelerate : SportsCar`
 - (e) None of the above.
 
 ### Answer 1.15
 
-**(c)** 8  Accelerate : SportsCar
+**(c)** `8  Accelerate : SportsCar`
 
 - Fields aren't polymorphic: `c` is declared as `Car`, so `c.gearRatio` reads `Car`'s field, 8. `SportsCar`'s `gearRatio` only hides it.
 - Methods are: `accelerate()` is chosen by the object's real class at run time, so it's `SportsCar`'s version.
@@ -549,23 +517,23 @@ Which of these statements are true?
 
 *Please select 2 options*
 
-- (a) A static method can call other non-static methods in the same class by using the 'this' keyword.
-- (b) A class may contain both static and non-static variables and both static and non-static methods.
-- (c) Each object of a class has its own copy of each non-static member variable.
-- (d) Instance methods may access local variables of static methods.
-- (e) All methods in a class are implicitly passed a 'this' parameter when called.
+- (a) A `static` method can call other non-`static` methods in the same class by using the `this` keyword.
+- (b) A class may contain both `static` and non-`static` variables and both `static` and non-`static` methods.
+- (c) Each object of a class has its own copy of each non-`static` member variable.
+- (d) Instance methods may access local variables of `static` methods.
+- (e) All methods in a class are implicitly passed a `this` parameter when called.
 
 ### Answer 1.16
 
 **(b)** and **(c)**.
 
-- (a) is wrong: a static method belongs to the class, not to an object, so it has no `this`.
+- (a) is wrong: a `static` method belongs to the class, not to an object, so it has no `this`.
 - (d) is wrong: local variables exist only inside their own method's stack frame.
-- (e) is wrong: static methods aren't passed `this`, only instance methods are.
+- (e) is wrong: `static` methods aren't passed `this`, only instance methods are.
 
 ### Question 1.17
 
-In the following code, after which statement (earliest), the object originally held in s, may be garbage collected ?
+In the following code, after which statement (earliest), the object originally held in `s`, may be garbage collected ?
 
 ```java
 1. public class TestClass{
@@ -616,7 +584,7 @@ The line numbers (and the missing "." after 10) are part of the question as prin
 
 ### Question 1.18
 
-The following are the complete contents of TestClass.java file. Which packages are automatically imported?
+The following are the complete contents of `TestClass.java` file. Which packages are automatically imported?
 
 ```java
 class TestClass{
@@ -628,11 +596,11 @@ class TestClass{
 
 *Please select 2 options*
 
-- (a) java.util
-- (b) System
-- (c) java.lang
-- (d) java.io
-- (e) String
+- (a) `java.util`
+- (b) `System`
+- (c) `java.lang`
+- (d) `java.io`
+- (e) `String`
 - (f) The package with no name.
 
 ### Answer 1.18
@@ -648,18 +616,18 @@ In which of these variable declarations, will the variable remain uninitialized 
 
 *Please select 1 option*
 
-- (a) Declaration of an instance variable of type int.
-- (b) Declaration of a static class variable of type float.
-- (c) Declaration of a local variable of type float.
-- (d) Declaration of a static class variable of class Object
-- (e) Declaration of an instance variable of class Object.
+- (a) Declaration of an instance variable of type `int`.
+- (b) Declaration of a `static` class variable of type `float`.
+- (c) Declaration of a local variable of type `float`.
+- (d) Declaration of a `static` class variable of class `Object`
+- (e) Declaration of an instance variable of class `Object`.
 
 ### Answer 1.19
 
-**(c)** Declaration of a local variable of type float.
+**(c)** Declaration of a local variable of type `float`.
 
 - Local variables get no default value: using one before it's assigned is a compile error.
-- Instance and static variables are always given defaults: `0` for `int`, `0.0f` for `float`, and `null` for `Object`.
+- Instance and `static` variables are always given defaults: `0` for `int`, `0.0f` for `float`, and `null` for `Object`.
 
 ### Question 1.20
 
@@ -684,10 +652,10 @@ public class FinallyTest{
 
 *Please select 2 options*
 
-- (a) If run with no arguments, the program will only print 'The end'.
-- (b) If run with one argument, the program will only print 'The end'.
-- (c) If run with one argument, the program will print 'Exception in Main' and 'The end'.
-- (d) If run with one argument, the program will only print 'Exception in Main'.
+- (a) If run with no arguments, the program will only print `The end`.
+- (b) If run with one argument, the program will only print `The end`.
+- (c) If run with one argument, the program will print `Exception in Main` and `The end`.
+- (d) If run with one argument, the program will only print `Exception in Main`.
 - (e) If run with no arguments, the program will not print anything.
 - (f) If run with no arguments, the program will generate a stack trace on the console.
 
@@ -695,27 +663,25 @@ public class FinallyTest{
 
 **(a)** and **(c)**.
 
-- With no arguments, `return` runs inside `try`, but `finally` still runs before the method returns: the program prints only "The end" (a).
-- With one argument, the exception is thrown and caught, printing "Exception in Main", then `finally` prints "The end" (c).
+- With no arguments, `return` runs inside `try`, but `finally` still runs before the method returns: the program prints only `The end` (a).
+- With one argument, the exception is thrown and caught, printing `Exception in Main`, then `finally` prints `The end` (c).
 - No stack trace appears because the exception is always caught.
 
-## Question 2
-
-**[Total Marks: 25]**
+## Question 2 [25 Marks]
 
 Code the UML diagram below.
 
 **Extra instructions:**
 
-- Note that the classes *Cutlery* and *Delph* are in italics in the UML (they are *abstract* classes).
-- In *main()* do the following:
-  - Using an *ArrayList* typed for *TableItem*, add a *Cup*: brand is "Dunlevy".
-  - Using the same *ArrayList*, add a *Fork*: brand is "Nova".
-  - Process the *ArrayList* in *processItems()*.
-- In *processItems()* do the following:
+- Note that the classes `Cutlery` and `Delph` are in italics in the UML (they are `abstract` classes).
+- In `main()` do the following:
+  - Using an `ArrayList` typed for `TableItem`, add a `Cup`: brand is `"Dunlevy"`.
+  - Using the same `ArrayList`, add a `Fork`: brand is `"Nova"`.
+  - Process the `ArrayList` in `processItems()`.
+- In `processItems()` do the following:
   - Iterate over the array list.
   - Output the details of each entry.
-  - Can you drink from this item ? In other words, "is it Drinkable"? If so, output that "We can drink from this item!".
+  - Can you drink from this item ? In other words, "is it `Drinkable`"? If so, output that `"We can drink from this item!"`.
 
 **Sample Output:**
 
@@ -726,18 +692,19 @@ Brand is Nova.
 
 **Marking Scheme:**
 
-| Part                                 | Marks           |
-|--------------------------------------|-----------------|
-| *TableItem* and *Drinkable* interfaces | 2 (1 mark each) |
-| *Cutlery* class                      | 3               |
-| *Knife* class                        | 2               |
-| *Fork* class                         | 2               |
-| *Delph* class                        | 3               |
-| *Saucer* class                       | 2               |
-| *Cup* class                          | 2               |
-| *DiningRoom* class                   | 9               |
-| - *main()* method                    | (4)             |
-| - *processItems(ArrayList)*          | (5)             |
+| Part                                 | Marks |
+|:-------------------------------------|------:|
+| **`TableItem` interface**            | **1** |
+| **`Drinkable` interface**            | **1** |
+| **`Cutlery` class**                  | **3** |
+| **`Knife` class**                    | **2** |
+| **`Fork` class**                     | **2** |
+| **`Delph` class**                    | **3** |
+| **`Saucer` class**                   | **2** |
+| **`Cup` class**                      | **2** |
+| **`DiningRoom` class**               | **9** |
+| *`main()` method*                    | *4*   |
+| *`processItems(ArrayList)` method*   | *5*   |
 
 **UML diagram** (package `dining_room`):
 
@@ -792,11 +759,11 @@ classDiagram
 
 Notes on the diagram:
 
-- *DiningRoom*, *TableItem*, *Cutlery* and *Delph* are public (`+`); *Drinkable*, *Knife*, *Fork*, *Saucer* and *Cup* are package-private (`~`).
-- Both methods of *DiningRoom* are static (underlined in the UML).
-- The note on *DiningRoom* reads: "See instructions for what to do in these two methods."
-- The note on *Cutlery* reads: "Cutlery is abstract. toString() returns "Brand is " + theBrand;"
-- The note on *Delph* reads: "Delph is abstract. toString() returns "Brand is " + theBrand;"
+- `DiningRoom`, `TableItem`, `Cutlery` and `Delph` are `public` (`+`); `Drinkable`, `Knife`, `Fork`, `Saucer` and `Cup` are package-private (`~`).
+- Both methods of `DiningRoom` are `static` (underlined in the UML).
+- The note on `DiningRoom` reads: "See instructions for what to do in these two methods."
+- The note on `Cutlery` reads: "`Cutlery` is `abstract`. `toString()` returns `"Brand is " + theBrand;`"
+- The note on `Delph` reads: "`Delph` is `abstract`. `toString()` returns `"Brand is " + theBrand;`"
 
 ## Answer 2
 
@@ -945,17 +912,13 @@ Brand is Nova.
 
 Points the marks are looking for:
 
-- *Cutlery* and *Delph* are `abstract`, implement *TableItem*, hold the brand, and have the one `toString()` the UML notes ask for: `"Brand is " + theBrand`.
+- `Cutlery` and `Delph` are `abstract`, implement `TableItem`, hold the brand, and have the one `toString()` the UML notes ask for: `"Brand is " + theBrand`.
 - The four concrete classes only need a package-private constructor that calls `super(aBrand)`.
-- *Drinkable* is a marker interface on *Cup* only, so `instanceof Drinkable` decides whether to print "We can drink from this item!".
+- `Drinkable` is a marker interface on `Cup` only, so `instanceof Drinkable` decides whether to print `We can drink from this item!`.
 
-## Question 3
+## Question 3 [25 Marks]
 
-**[Total Marks: 25]**
-
-### Question 3.a
-
-**[5 Marks]**
+### Question 3.a [5 Marks]
 
 Compare and contrast mutable and immutable types.
 
@@ -972,13 +935,11 @@ A **mutable** type is one whose state can change after the object is created. An
 | As a `HashMap` key or in a `HashSet` | risky: its hash code can change after it's stored | safe: its hash code never changes |
 | Cost | cheap to change in place | each change creates a new object (more garbage) |
 
-To make a class immutable: make the class `final` (or its constructor private), make every field `private final`, provide no setters, and make defensive copies of any mutable objects passed in or handed out.
+To make a class immutable: make the class `final` (or its constructor `private`), make every field `private final`, provide no setters, and make defensive copies of any mutable objects passed in or handed out.
 
-### Question 3.b
+### Question 3.b [20 Marks]
 
-**[20 Marks]**
-
-With respect to mutability/immutability, compare and contrast *String* and *StringBuilder*. Use both diagrams and code to support your answer.
+With respect to mutability/immutability, compare and contrast `String` and `StringBuilder`. Use both diagrams and code to support your answer.
 
 ### Answer 3.b
 
@@ -1003,7 +964,7 @@ System.out.println(sb2);         // Hello World (sb2 sees the change)
 System.out.println(sb == sb2);   // true       (still one object)
 ```
 
-**String:** `s = s + " World"` leaves "Hello" untouched in the heap (in the string pool, since it's a literal) and points `s` at a brand new object.
+**`String`:** `s = s + " World"` leaves `Hello` untouched in the heap (in the string pool, since it's a literal) and points `s` at a brand new object.
 
 ```mermaid
 flowchart LR
@@ -1020,7 +981,7 @@ flowchart LR
     s -.->|"before s = s + ' World'"| h
 ```
 
-**StringBuilder:** `append()` changes the one object, so every reference to it sees the new value.
+**`StringBuilder`:** `append()` changes the one object, so every reference to it sees the new value.
 
 ```mermaid
 flowchart LR
@@ -1051,19 +1012,15 @@ Why it matters:
 - **Safety:** a `String` can be shared freely, cached in the string pool, used as a `HashMap` key and passed between threads without copying. A `StringBuilder` can't: anyone holding a reference can change it, and it isn't thread-safe (`StringBuffer` is the synchronised version).
 - **Equality:** `String` overrides `equals()` to compare characters; `StringBuilder` doesn't, so compare `sb.toString()` values instead.
 
-## Question 4
+## Question 4 [25 Marks]
 
-**[Total Marks: 25]**
-
-### Question 4.a
-
-**[10 Marks]**
+### Question 4.a [10 Marks]
 
 Design, in code, a functional interface and a lambda expression that implements it. In your answer, explain what a functional interface is.
 
 ### Answer 4.a
 
-A **functional interface** is an interface with exactly one abstract method (a single abstract method, or SAM, type). It may also have `default` and `static` methods, and methods inherited from `Object` such as `equals()` don't count. The `@FunctionalInterface` annotation is optional, but it makes the compiler reject the interface if a second abstract method is added. Because there's only one abstract method, a functional interface can be the target type of a lambda expression: the lambda's body becomes the implementation of that one method.
+A **functional interface** is an interface with exactly one `abstract` method (a single `abstract` method, or SAM, type). It may also have `default` and `static` methods, and methods inherited from `Object` such as `equals()` don't count. The `@FunctionalInterface` annotation is optional, but it makes the compiler reject the interface if a second `abstract` method is added. Because there's only one `abstract` method, a functional interface can be the target type of a lambda expression: the lambda's body becomes the implementation of that one method.
 
 ```java
 @FunctionalInterface
@@ -1089,9 +1046,7 @@ public class FunctionalDemo {
 }
 ```
 
-### Question 4.b
-
-**[15 Marks]**
+### Question 4.b [15 Marks]
 
 Compare and contrast, using code examples, method references and lambda expressions. In your answer, compare and contrast bound with unbound method references.
 
@@ -1140,8 +1095,8 @@ Every method reference can be written as a lambda, but not every lambda can be w
 
 **Bound compared with unbound method references:**
 
-- A **bound** reference names a particular object, so its receiver is fixed when the reference is created. `String prefix = "Mr"; Predicate<String> p = prefix::equals;` always calls `equals()` on that one string: `p.test("Mr")` is true. The functional interface's parameters are all passed to the method.
-- An **unbound** reference names a class, and the object to call the method on is supplied when the interface method runs, as its first parameter. `BiPredicate<String, String> q = String::equals;` means `(a, b) -> a.equals(b)`, so `q.test("Mr", "Mr")` is true. That's why the unbound version needs one more parameter than the method itself takes.
+- A **bound** reference names a particular object, so its receiver is fixed when the reference is created. `String prefix = "Mr"; Predicate<String> p = prefix::equals;` always calls `equals()` on that one string: `p.test("Mr")` is `true`. The functional interface's parameters are all passed to the method.
+- An **unbound** reference names a class, and the object to call the method on is supplied when the interface method runs, as its first parameter. `BiPredicate<String, String> q = String::equals;` means `(a, b) -> a.equals(b)`, so `q.test("Mr", "Mr")` is `true`. That's why the unbound version needs one more parameter than the method itself takes.
 
 ```java
 String text = "Hello";
@@ -1153,3 +1108,17 @@ System.out.println(unboundLength.apply("Goodbye"));   // 7, any string passed in
 ```
 
 With a bound reference, the target object is captured when the reference is created (if `text` were reassigned afterwards, the reference would still use the old object). With an unbound one, it can work on a different object every call, which is what makes `list.stream().map(String::toUpperCase)` work.
+
+## Exam Notices
+
+**SEPARATE BY PROGRAMME AS NOTED ABOVE**
+
+**MAKE SURE YOU HAVE RECEIVED THE CORRECT EXAM PAPER. PLEASE DO NOT TURN OVER THIS PAGE UNTIL YOU ARE INSTRUCTED TO DO SO.**
+
+The use of programmable or text storing calculators is expressly forbidden.
+
+Please note that where a candidate answers more than the required number of questions, the examiner will mark all questions attempted and then select the highest scoring ones.
+
+**Requirements for this paper:**
+
+1. Question 1 Answers to be written on Exam Paper and handed to Invigilator
