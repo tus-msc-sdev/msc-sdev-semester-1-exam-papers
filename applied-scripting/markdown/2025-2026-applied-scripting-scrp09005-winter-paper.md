@@ -1,15 +1,14 @@
 # SCRP09005 Applied Scripting: Winter Examinations 2025/2026
 
-| File        | [![pdf] SCRP09005-37758_EXAM_Winter_2025_2026][o-link] | [![moodle]][m-link] |
-|-------------|--------------------------------------------------------|---------------------|
-| **Author**  | molloyda                                               |                     |
-| **Created** | Apr 15, 2026 - 11:56:40                                |                     |
-|             |                                                        |                     |
-| | [![png] Page images][png-link] | |
+| File        | [![pdf] SCRP09005-37758_EXAM_Winter_2025_2026][o-link] | [![png]][png-link] | [![moodle]][m-link] |
+|-------------|--------------------------------------------------------|--------------------|---------------------|
+| **Author**  | molloyda                                               |                    |                     |
+| **Created** | Apr 15, 2026 - 11:56:40                                |                    |                     |
+|             |                                                        |                    |                     |
 
 <!-- Reusable icon and file link references -->
 
-[moodle]: https://the-moodler.github.io/assets/v/latest/link-icons/moodle-16.png
+[moodle]: https://the-moodler.github.io/assets/v/latest/site-icons/moodle-16.png
 [pdf]: https://the-moodler.github.io/assets/v/latest/file-icons/p/pdf-16.png
 
 [m-link]: <https://moodle.midlands.tus.ie/mod/folder/view.php?id=928527>
@@ -27,7 +26,7 @@
 **Winter Examinations 2025/2026**
 
 |                   |                                                                                                                                                                                                                                                                                                             |
-| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|-------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | **Module**        | SCRP09005-37758 - Applied Scripting                                                                                                                                                                                                                                                                         |
 | **Programmes**    | AL_KSAIM_9, AL_KAIMF_9 - MSc in Software Design with Artificial Intelligence; AL_KCNCM_9, AL_KCNCF_9 - MSc in Software Design with Cloud Native Computing; AL_KSDIM_9JN - MSc in Software Design with Digitalisation; AL_KSDIP_9JN - Postgraduate Diploma in Science in Software Design with Digitalisation |
 | **Year of study** | 1, 2                                                                                                                                                                                                                                                                                                        |
@@ -38,7 +37,7 @@
 The use of programmable or text storing calculators is expressly forbidden. Where a candidate answers more than the required number of questions, the examiner will mark all questions attempted and then select the highest scoring ones. There are no additional requirements for this paper.
 
 > [!NOTE]
-> Worked answers: [the official solutions](183-scrp09005-37758-exam-solutions-winter-2025-2026-m-d928527.md), with corrections, and tested code in [../python/2025-2026-applied-scripting-scrp09005-winter-solution.py](../python/2025-2026-applied-scripting-scrp09005-winter-solution.py).
+> Worked answers: [the official solutions](2025-2026-applied-scripting-scrp09005-winter-solution.md), with corrections, and tested code in [../python/2025-2026-applied-scripting-scrp09005-winter-solution.py](../python/2025-2026-applied-scripting-scrp09005-winter-solution.py).
 
 ---
 
@@ -59,7 +58,7 @@ The integrity of an ISSN can be verified using its check digit. This is done by 
 **1.** Write a Python function which takes a single string parameter representing the first seven digits of an ISSN and returns a string representing the calculated check character. Include a suitable NumPy-style documentation string for this function, containing an `Examples` section which includes doctests for the following test cases:
 
 | Input       | Expected Output |
-| ----------- | --------------- |
+|-------------|-----------------|
 | `"0378595"` | `'5'`           |
 | `"0028086"` | `'0'`           |
 | `"2434561"` | `'X'`           |
@@ -69,7 +68,7 @@ The integrity of an ISSN can be verified using its check digit. This is done by 
 **3.** Write PyTest unit test functions for the function in Part (a)(ii) for the following test cases:
 
 | Description               | Input         | Expected Output |
-| ------------------------- | ------------- | --------------- |
+|---------------------------|---------------|-----------------|
 | Valid                     | `"03785955"`  | `True`          |
 | Incorrect check character | `"13785955"`  | `False`         |
 | Too few characters        | `"0378595"`   | `False`         |
@@ -85,16 +84,15 @@ The integrity of an ISSN can be verified using its check digit. This is done by 
 **2.** Write PyTest unit test functions for the function in Part (b)(i) for the following test cases:
 
 | Description         | Exchange Rate | Euro Amount | Expected Output |
-| ------------------- | ------------- | ----------- | --------------- |
+|---------------------|---------------|-------------|-----------------|
 | Default Euro amount | 1             |             | 1               |
 | Decimal result      | 0.87          | 0.1         | 0.087           |
 
 **Fig 1: Example of the ISSN Check Character Calculation** - valid ISSN `"2434561X"`
 
-![Fig 1: ISSN check character calculation](images/scrp09005-37758-exam-winter-2025-2026-m-d928527/p03-1.png)
 
 | Value | Position | Weighting           | Result     |
-| ----- | -------- | ------------------- | ---------- |
+|-------|----------|---------------------|------------|
 | 2     | 1        | 8                   | 2 * 8 = 16 |
 | 4     | 2        | 7                   | 4 * 7 = 28 |
 | 3     | 3        | 6                   | 3 * 6 = 18 |
@@ -181,7 +179,7 @@ Write a function that takes a Secret Santa allocation function, a list of names,
 Fig 2.1: Example of names list
 
 | Index | Type | Size | Value     |
-| ----- | ---- | ---- | --------- |
+|-------|------|------|-----------|
 | 0     | str  | 5    | Ashok     |
 | 1     | str  | 9    | Bláthnaid |
 | 2     | str  | 5    | Carla     |
@@ -190,7 +188,7 @@ Fig 2.1: Example of names list
 Fig 2.2: Example of secret_santa allocation dictionary
 
 | Key       | Type | Size | Value     |
-| --------- | ---- | ---- | --------- |
+|-----------|------|------|-----------|
 | Ashok     | str  | 5    | Dawid     |
 | Bláthnaid | str  | 5    | Carla     |
 | Carla     | str  | 5    | Ashok     |
@@ -214,7 +212,7 @@ The file `bike_rentals.csv` is a comma-separated values file containing informat
 Fig 3.1: Excerpt of the file bike_rentals.csv
 
 | Season | Month | Day       | Temp | Rentals |
-| ------ | ----- | --------- | ---- | ------- |
+|--------|-------|-----------|------|---------|
 | Winter | 1     | Saturday  | 8.2  | 985     |
 | Winter | 1     | Sunday    | 9.1  | 801     |
 | Winter | 1     | Monday    | 1.2  | 1349    |
@@ -272,7 +270,7 @@ Figure 3-4 provides an example of the figure containing all six visualisations.
 Fig 3-2: Explanations of the Column Headings
 
 | Column  | Meaning                                                                               |
-| ------- | ------------------------------------------------------------------------------------- |
+|---------|---------------------------------------------------------------------------------------|
 | Season  | The season in which the rentals occurred, e.g. Winter, Spring, Summer, Autumn.        |
 | Month   | The month number associated with the rental, from 1 to 12.                            |
 | Day     | The day of the week on which the rental occurred, e.g. Saturday, Sunday, Monday, etc. |
@@ -282,7 +280,7 @@ Fig 3-2: Explanations of the Column Headings
 Fig 3-3: Sample data in the data structures
 
 | Name           | Type | Size | Value                                                                        |
-| -------------- | ---- | ---- | ---------------------------------------------------------------------------- |
+|----------------|------|------|------------------------------------------------------------------------------|
 | day_avg        | dict | 7    | `{'Saturday':4550.542857142857, 'Sunday':4228.828571428571, 'Monday':43 ...` |
 | day_counts     | dict | 7    | `{'Saturday':105, 'Sunday':105, 'Monday':105, 'Tuesday':104, 'Wednesday ...` |
 | day_totals     | dict | 7    | `{'Saturday':477807, 'Sunday':444027, 'Monday':455503, 'Tuesday':469109 ...` |
@@ -308,7 +306,7 @@ For this question, you may assume that the `re` module has been imported. You ma
 The Canadian Service Number is a personal identification code that has evolved over time as follows:
 
 | Period     | Format                              | Pattern   |
-| ---------- | ----------------------------------- | --------- |
+|------------|-------------------------------------|-----------|
 | Up to 1960 | one letter followed by five digits  | LDDDDD    |
 | 1960-1990  | nine digits                         | DDDDDDDDD |
 | Since 1990 | one letter followed by eight digits | LDDDDDDDD |
@@ -400,10 +398,10 @@ Number of personnel: 8
 Pages 9-16 of the paper are the module's standard reference appendices:
 
 | Appendix  | Contents                                                                                                                                    |
-| --------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+|-----------|---------------------------------------------------------------------------------------------------------------------------------------------|
 | I(a)-(c)  | Python string methods, string functions, and the `string` module's variables                                                                |
 | II(a)-(c) | The `random` module, list/dict methods and `shelve`, and the `datetime` module                                                              |
 | III       | Matplotlib (`plt.subplots`, `fig.suptitle`, `ax.bar`/`barh`/`boxplot`/`hist`/`pie`/`plot`/`scatter`/`violinplot`, titles, labels and ticks) |
 | IV(a)-(b) | Regular expression syntax, and the `re` module's functions and flags                                                                        |
 
-The current copy is the [Applied Scripting exam appendix](../165-as-2026-27-exam-appendix-m-r928521.md).
+The current copy is the [Applied Scripting exam appendix](2026-2027-applied-scripting-scrp09005-exam-appendix.md).

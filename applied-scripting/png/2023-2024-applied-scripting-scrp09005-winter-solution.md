@@ -1,12 +1,17 @@
 # SCRP09005 Applied Scripting: Winter Examinations 2023/2024: Solution
 
-| File | Version |
-| --- | --- |
-| | [![pdf] Original PDF][pdf-link] |
-| | [![md] Markdown version][md-link] |
+| File        | [![md] SCRP09005-37758_2023_2024_Exam_Solutions][md-link] | [![pdf]][pdf-link] | [![moodle]][m-link] |
+|-------------|-----------------------------------------------------------|--------------------|---------------------|
+| **Author**  | molloyda                                                  |                    |                     |
+| **Created** | Nov 3, 2023 - 12:48:45                                    |                    |                     |
+|             |                                                           |                    |                     |
 
-[pdf]: https://the-moodler.github.io/assets/v/latest/file-icons/p/pdf-16.png
+<!-- Reusable icon and file link references -->
+
 [md]: https://the-moodler.github.io/assets/v/latest/file-icons/m/md-16.png
+[pdf]: https://the-moodler.github.io/assets/v/latest/file-icons/p/pdf-16.png
+[moodle]: https://the-moodler.github.io/assets/v/latest/site-icons/moodle-16.png
+[m-link]: <https://moodle.midlands.tus.ie/mod/folder/view.php?id=928527>
 [pdf-link]: <../pdf/2023-2024-applied-scripting-scrp09005-winter-solution.pdf>
 [md-link]: <../markdown/2023-2024-applied-scripting-scrp09005-winter-solution.md>
 

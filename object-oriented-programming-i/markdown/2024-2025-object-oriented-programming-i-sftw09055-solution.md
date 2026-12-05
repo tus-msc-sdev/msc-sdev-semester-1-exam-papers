@@ -1,11 +1,10 @@
 # SFTW09055-29468 Object Oriented Programming I: Winter Examinations 2024/2025: Solution
 
-| File             | [![pdf] Exam paper][p-link]    | [![url] Exam papers site][e-link] |
-|------------------|--------------------------------|-----------------------------------|
-|                  | [![md] Questions only][q-link] |                                   |
-| **Modification** | Jul 3, 2025 - 10:36            |                                   |
-|                  |                                |                                   |
-| | [![png] Page images][png-link] | |
+| File             | [![pdf] Exam paper][p-link]    | [![png]][png-link] | [![url] Exam papers site][e-link] |
+|------------------|--------------------------------|--------------------|-----------------------------------|
+|                  | [![md] Questions only][q-link] |                    |                                   |
+| **Modification** | Jul 3, 2025 - 10:36            |                    |                                   |
+|                  |                                |                    |                                   |
 
 <!-- Reusable icon and file link references -->
 
@@ -56,19 +55,19 @@ Name is     Koko - is a protected species
 
 **Marking Scheme:**
 
-| Part                                   | Marks |
-|:---------------------------------------|------:|
-| **`WildAnimal` interface**             | **1** |
-| **`ProtectedSpecies` interface**       | **1** |
-| **`Ape` class**                        | **3** |
-| **`Gorilla` class**                    | **2** |
-| **`Chimpanzee` class**                 | **2** |
-| **`Cat` class**                        | **3** |
-| **`Lion` class**                       | **2** |
-| **`Tiger` class**                      | **2** |
-| **`Zoo` class**                        | **9** |
-| *`main()` method*                      | *4*   |
-| *`processAnimals(ArrayList)` method*   | *5*   |
+| Part                                 | Marks |
+|:-------------------------------------|------:|
+| **`WildAnimal` interface**           | **1** |
+| **`ProtectedSpecies` interface**     | **1** |
+| **`Ape` class**                      | **3** |
+| **`Gorilla` class**                  | **2** |
+| **`Chimpanzee` class**               | **2** |
+| **`Cat` class**                      | **3** |
+| **`Lion` class**                     | **2** |
+| **`Tiger` class**                    | **2** |
+| **`Zoo` class**                      | **9** |
+| *`main()` method*                    |   *4* |
+| *`processAnimals(ArrayList)` method* |   *5* |
 
 **UML diagram** (package `zoo_animals`):
 
@@ -314,14 +313,14 @@ The type of house owned by premiership footballers.
 
 **Marking Scheme:**
 
-| Part                         | Marks |
-|:-----------------------------|------:|
-| **`MemoryI` interface**      | **1** |
-| **`MemoryImpl` class**       | **8** |
-| **`Laptop` class**           | **4** |
-| **`innerclasses()` method**  | **3** |
-| **`HouseType` enum**         | **7** |
-| **`enums()` method**         | **2** |
+| Part                        | Marks |
+|:----------------------------|------:|
+| **`MemoryI` interface**     | **1** |
+| **`MemoryImpl` class**      | **8** |
+| **`Laptop` class**          | **4** |
+| **`innerclasses()` method** | **3** |
+| **`HouseType` enum**        | **7** |
+| **`enums()` method**        | **2** |
 
 **UML diagram** (package `misc`):
 
@@ -639,12 +638,12 @@ public class MethodRefDemo {
 
 **Lambdas compared with method references:**
 
-| | Lambda expression | Method reference |
-| --- | --- | --- |
-| Form | `(params) -> body` | `Target::method` |
+|             | Lambda expression                                          | Method reference                                                                    |
+|-------------|------------------------------------------------------------|-------------------------------------------------------------------------------------|
+| Form        | `(params) -> body`                                         | `Target::method`                                                                    |
 | Can contain | any logic: several statements, conditions, extra arguments | exactly one call to an existing method, with the parameters passed straight through |
-| Readability | clear for short custom logic | clearer when a well-named method already does the job |
-| Example | `s -> s.length() > 3` (no method does this alone) | `String::isEmpty` |
+| Readability | clear for short custom logic                               | clearer when a well-named method already does the job                               |
+| Example     | `s -> s.length() > 3` (no method does this alone)          | `String::isEmpty`                                                                   |
 
 Every method reference can be written as a lambda, but not every lambda can be written as a method reference: `s -> s.substring(1)` has an extra argument (1), so it has no method reference form.
 

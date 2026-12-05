@@ -1,15 +1,14 @@
 # SCRP09005 Applied Scripting: Winter Examinations 2024/2025: Solution
 
-| File        | [![pdf] SCRP09005-37758_Solutions_Winter_2024_2025][o-link] | [![moodle]][m-link] |
-|-------------|-------------------------------------------------------------|---------------------|
-| **Author**  | molloyda                                                    |                     |
-| **Created** | Oct 30, 2024 - 10:31:07                                     |                     |
-|             |                                                             |                     |
-| | [![png] Page images][png-link] | |
+| File        | [![pdf] SCRP09005-37758_Solutions_Winter_2024_2025][o-link] | [![png]][png-link] | [![moodle]][m-link] |
+|-------------|-------------------------------------------------------------|--------------------|---------------------|
+| **Author**  | molloyda                                                    |                    |                     |
+| **Created** | Oct 30, 2024 - 10:31:07                                     |                    |                     |
+|             |                                                             |                    |                     |
 
 <!-- Reusable icon and file link references -->
 
-[moodle]: https://the-moodler.github.io/assets/v/latest/link-icons/moodle-16.png
+[moodle]: https://the-moodler.github.io/assets/v/latest/site-icons/moodle-16.png
 [pdf]: https://the-moodler.github.io/assets/v/latest/file-icons/p/pdf-16.png
 
 [m-link]: <https://moodle.midlands.tus.ie/mod/folder/view.php?id=928527>
@@ -24,7 +23,7 @@
 > [!NOTE]
 > The answers are the examiners' official solutions as printed, under each question, with corrections and study notes added where the official code is wrong or doesn't run.
 > Tested, corrected versions: [../python/2024-2025-applied-scripting-scrp09005-winter-solution.py](../python/2024-2025-applied-scripting-scrp09005-winter-solution.py).
-> The paper on its own: [184-scrp09005-37758-exam-winter-2024-2025](184-scrp09005-37758-exam-winter-2024-2025-m-d928527.md).
+> The paper on its own: [184-scrp09005-37758-exam-winter-2024-2025](2024-2025-applied-scripting-scrp09005-winter-paper.md).
 
 > [!TIP]
 > The code below is the official solution as printed, indentation restored. The marking scheme is given above each part, and per-line marks are kept as comments. Where it doesn't run or gives the wrong answer, a **Correction** follows it. Corrected, tested versions of every answer are in [../python/2024-2025-applied-scripting-scrp09005-winter-solution.py](../python/2024-2025-applied-scripting-scrp09005-winter-solution.py).
@@ -35,7 +34,7 @@
 **Winter Examinations 2024/2025**
 
 |                  |                                                      |
-| ---------------- | ---------------------------------------------------- |
+|------------------|------------------------------------------------------|
 | **Module**       | SCRP09005-37758 - Applied Scripting                  |
 | **Time allowed** | 2 Hours                                              |
 | **Instructions** | Answer 3 questions. All questions carry equal marks. |
@@ -147,14 +146,14 @@ For Part (c) you may only import pytest and the functions from Part (a), and not
 **1.** Write PyTest unit tests for the function in Part (a)(i), with the following inputs and expected outputs:
 
 | Input       | Expected Output |
-| ----------- | --------------- |
+|-------------|-----------------|
 | `"9074729"` | `True`          |
 | `"9074728"` | `False`         |
 
 **2.** Write PyTest unit tests for the function in Part (a)(ii), with the following inputs and expected outputs:
 
 | Input           | Expected Output |
-| --------------- | --------------- |
+|-----------------|-----------------|
 | `"IMO9074729"`  | `True`          |
 | `"IMO9074728"`  | `False`         |
 | `"IMO19074729"` | `False`         |
@@ -287,7 +286,7 @@ Write a Python function which takes a string parameter representing the plaintex
 Fig 2.1: The frequencies dictionary
 
 | Key | Value               | Key | Value               |
-| --- | ------------------- | --- | ------------------- |
+|-----|---------------------|-----|---------------------|
 | a   | 7.973072215422277   | n   | 6.543451652386781   |
 | b   | 1.4165646674826602  | o   | 7.704610363117095   |
 | c   | 2.435740514075887   | p   | 1.6009791921664627  |
@@ -305,7 +304,7 @@ Fig 2.1: The frequencies dictionary
 Fig 2.2: The cipher key dictionary
 
 | Key | Size | Value                                                               |
-| --- | ---- | ------------------------------------------------------------------- |
+|-----|------|---------------------------------------------------------------------|
 | a   | 7    | `['86', '85', '77', '24', '43', '17', '76']`                        |
 | b   | 1    | `['79']`                                                            |
 | c   | 2    | `['20', '48']`                                                      |
@@ -336,7 +335,7 @@ Fig 2.2: The cipher key dictionary
 Fig 2.3: The Homophonic Substitution Cipher - enciphering "Hello World" with the above cipher key
 
 | Letter | List of digit pairs                                             | Choice | Ciphertext                      |
-| ------ | --------------------------------------------------------------- | ------ | ------------------------------- |
+|--------|-----------------------------------------------------------------|--------|---------------------------------|
 | h      | `['45','56','23','63','36','13']`                               | '56'   | '56'                            |
 | e      | `['11','83','22','50','30','09','94','39','51','49','95','90']` | '11'   | '56 11'                         |
 | l      | `['44','01','57','06']`                                         | '44'   | '56 11 44'                      |
@@ -368,7 +367,7 @@ The "Ape Index" is the ratio of an individual's arm span relative to their heigh
 Fig 3.1: Excerpt of climbers.csv
 
 | Age | Height | Arm Span |
-| --- | ------ | -------- |
+|-----|--------|----------|
 | 19  | 68     | 60       |
 | 21  | 69     | 62       |
 | 29  | 71     | 64       |
@@ -661,4 +660,4 @@ print(f"Region {max_region} had most patients: {frequencies[max_region]}")  # ½
 
 ## Appendices
 
-Pages 9-16 of the paper are the module's standard reference appendices: string methods and functions, the `string` module, `random`, list/dict methods, `datetime`, Matplotlib, and regular expressions with the `re` module. The current copy is the [Applied Scripting exam appendix](../165-as-2026-27-exam-appendix-m-r928521.md).
+Pages 9-16 of the paper are the module's standard reference appendices: string methods and functions, the `string` module, `random`, list/dict methods, `datetime`, Matplotlib, and regular expressions with the `re` module. The current copy is the [Applied Scripting exam appendix](2026-2027-applied-scripting-scrp09005-exam-appendix.md).

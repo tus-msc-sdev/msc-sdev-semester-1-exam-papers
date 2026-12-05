@@ -1,15 +1,14 @@
 # SCRP09001 Applied Scripting Languages: Autumn (Repeat) Examinations 2022/2023
 
-| File        | [![pdf] SCRP09001-29426_2022_2023_Repeat_Exam][o-link] | [![moodle]][m-link] |
-|-------------|--------------------------------------------------------|---------------------|
-| **Author**  | molloyda                                               |                     |
-| **Created** | Jun 19, 2023 - 16:24:39                                |                     |
-|             |                                                        |                     |
-| | [![png] Page images][png-link] | |
+| File        | [![pdf] SCRP09001-29426_2022_2023_Repeat_Exam][o-link] | [![png]][png-link] | [![moodle]][m-link] |
+|-------------|--------------------------------------------------------|--------------------|---------------------|
+| **Author**  | molloyda                                               |                    |                     |
+| **Created** | Jun 19, 2023 - 16:24:39                                |                    |                     |
+|             |                                                        |                    |                     |
 
 <!-- Reusable icon and file link references -->
 
-[moodle]: https://the-moodler.github.io/assets/v/latest/link-icons/moodle-16.png
+[moodle]: https://the-moodler.github.io/assets/v/latest/site-icons/moodle-16.png
 [pdf]: https://the-moodler.github.io/assets/v/latest/file-icons/p/pdf-16.png
 
 [m-link]: <https://moodle.midlands.tus.ie/mod/folder/view.php?id=928527>
@@ -27,13 +26,13 @@
 **Autumn/Repeat Examinations 2022/2023**
 
 |                  |                                                      |
-| ---------------- | ---------------------------------------------------- |
+|------------------|------------------------------------------------------|
 | **Module**       | SCRP09001-29426 - Applied Scripting Languages        |
 | **Time allowed** | 2 Hours                                              |
 | **Instructions** | Answer 3 questions. All questions carry equal marks. |
 
 > [!NOTE]
-> Worked answers: [the official solutions](177-scrp09001-29426-2022-2023-repeat-solutions-m-d928527.md), with corrections, and tested code in [../python/2022-2023-applied-scripting-scrp09001-repeat-solution.py](../python/2022-2023-applied-scripting-scrp09001-repeat-solution.py).
+> Worked answers: [the official solutions](2022-2023-applied-scripting-scrp09001-repeat-solution.md), with corrections, and tested code in [../python/2022-2023-applied-scripting-scrp09001-repeat-solution.py](../python/2022-2023-applied-scripting-scrp09001-repeat-solution.py).
 
 ---
 
@@ -69,7 +68,7 @@ Write a Python program which repeatedly inputs passwords and validates them usin
 In a separate file, write PyTest unit tests for the function in part (a), as follows:
 
 | Password         | Valid? |
-| ---------------- | ------ |
+|------------------|--------|
 | &Now4Something   | Y      |
 | 4Ever!           | N      |
 | 2Good2Be4Gotten? | N      |
@@ -131,7 +130,7 @@ The file `titanic.csv` is a comma-separated-values file containing information o
 Figure 3-1: Excerpt of the titanic.csv file
 
 | age | fare   | pclass | survived |
-| --- | ------ | ------ | -------- |
+|-----|--------|--------|----------|
 | 29  | 211.34 | 1      | yes      |
 | 1   | 151.55 | 1      | yes      |
 | 2   | 151.55 | 1      | no       |
@@ -139,7 +138,7 @@ Figure 3-1: Excerpt of the titanic.csv file
 It contains 4 columns, as follows:
 
 | Column   | Meaning                                                            |
-| -------- | ------------------------------------------------------------------ |
+|----------|--------------------------------------------------------------------|
 | age      | The passenger's age                                                |
 | fare     | The price paid for the passenger's ticket                          |
 | pclass   | The passenger class, 1 (1st Class), 2 (2nd Class) or 3 (3rd Class) |
@@ -255,4 +254,4 @@ Write a Python program which determines and displays the Tax Category with the h
 
 ## Appendices
 
-Pages 7-12 of the paper are the module's reference appendices "for Python version 3.8": string methods and functions, the `string` module, `random`, list/dict methods, Matplotlib, and regular expressions with the `re` module. The current copy is the [Applied Scripting exam appendix](../165-as-2026-27-exam-appendix-m-r928521.md).
+Pages 7-12 of the paper are the module's reference appendices "for Python version 3.8": string methods and functions, the `string` module, `random`, list/dict methods, Matplotlib, and regular expressions with the `re` module. The current copy is the [Applied Scripting exam appendix](2026-2027-applied-scripting-scrp09005-exam-appendix.md).

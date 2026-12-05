@@ -1,15 +1,14 @@
 # SCRP09001 Applied Scripting Languages: Sample Exam 2022/2023
 
-| File        | [![pdf] ASL_Sample_Exam_2022_2023][o-link] | [![moodle]][m-link] |
-|-------------|--------------------------------------------|---------------------|
-| **Author**  | molloyda                                   |                     |
-| **Created** | Dec 1, 2022 - 11:07:33                     |                     |
-|             |                                            |                     |
-| | [![png] Page images][png-link] | |
+| File        | [![pdf] ASL_Sample_Exam_2022_2023][o-link] | [![png]][png-link] | [![moodle]][m-link] |
+|-------------|--------------------------------------------|--------------------|---------------------|
+| **Author**  | molloyda                                   |                    |                     |
+| **Created** | Dec 1, 2022 - 11:07:33                     |                    |                     |
+|             |                                            |                    |                     |
 
 <!-- Reusable icon and file link references -->
 
-[moodle]: https://the-moodler.github.io/assets/v/latest/link-icons/moodle-16.png
+[moodle]: https://the-moodler.github.io/assets/v/latest/site-icons/moodle-16.png
 [pdf]: https://the-moodler.github.io/assets/v/latest/file-icons/p/pdf-16.png
 
 [m-link]: <https://moodle.midlands.tus.ie/mod/folder/view.php?id=928527>
@@ -27,14 +26,14 @@
 **Sample Exam 2022/2023**
 
 |                  |                                                      |
-| ---------------- | ---------------------------------------------------- |
+|------------------|------------------------------------------------------|
 | **Module**       | SCRP09001-29426 - Applied Scripting Languages        |
 | **Examiner**     | Mr. Cormac Mac Giolla Éain (Internal)                |
 | **Time allowed** | 2 Hours                                              |
 | **Instructions** | Answer 3 questions. All questions carry equal marks. |
 
 > [!NOTE]
-> Worked answers: [the official solutions](168-asl-sample-exam-2022-2023-solutions-m-d928527.md), with corrections, and tested code in [../python/2022-2023-applied-scripting-asl-sample-solution.py](../python/2022-2023-applied-scripting-asl-sample-solution.py).
+> Worked answers: [the official solutions](2022-2023-applied-scripting-asl-sample-solution.md), with corrections, and tested code in [../python/2022-2023-applied-scripting-asl-sample-solution.py](../python/2022-2023-applied-scripting-asl-sample-solution.py).
 
 ---
 
@@ -71,7 +70,7 @@ Write a Python program which repeatedly provides a menu allowing the user to enc
 **1.** Write PyTest unit tests for the functions in part (a), as follows:
 
 |          | Input                 | Output                |
-| -------- | --------------------- | --------------------- |
+|----------|-----------------------|-----------------------|
 | Encipher | Hello!                | 72 101 108 108 111 33 |
 | Decipher | 72 101 108 108 111 33 | Hello!                |
 
@@ -119,7 +118,7 @@ The file `air_pollution.csv` is available to download from Moodle. It is a comma
 Figure 3-1: Excerpt from air_pollution.csv
 
 | city        | pm10        | pm25        | population |
-| ----------- | ----------- | ----------- | ---------- |
+|-------------|-------------|-------------|------------|
 | Andacollo   | 36.5466     | 17.82104027 | 9444       |
 | Antofagasta | 34.7365     | 9.15407     | 450979     |
 | Arica       | 23.22050177 | 11.3229     | 223600     |
@@ -132,7 +131,7 @@ Figure 3-1: Excerpt from air_pollution.csv
 It contains 4 columns, as follows:
 
 | Column     | Meaning                                                        |
-| ---------- | -------------------------------------------------------------- |
+|------------|----------------------------------------------------------------|
 | city       | The name of the city associated with the readings on this line |
 | pm10       | Particles of diameter less than 10 microns                     |
 | pm25       | Particles of diameter less than 2.5 microns                    |
@@ -238,4 +237,4 @@ Write a Python program which uses a regular expression and a dictionary to deter
 
 ## Appendices
 
-Pages 7-12 of the paper are the module's reference appendices "for Python version 3.8": string methods and functions, the `string` module, `random`, list/dict methods, Matplotlib, and regular expressions with the `re` module. The current copy is the [Applied Scripting exam appendix](../165-as-2026-27-exam-appendix-m-r928521.md).
+Pages 7-12 of the paper are the module's reference appendices "for Python version 3.8": string methods and functions, the `string` module, `random`, list/dict methods, Matplotlib, and regular expressions with the `re` module. The current copy is the [Applied Scripting exam appendix](2026-2027-applied-scripting-scrp09005-exam-appendix.md).

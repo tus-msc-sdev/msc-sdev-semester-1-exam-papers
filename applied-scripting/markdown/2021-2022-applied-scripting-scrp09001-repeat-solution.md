@@ -1,15 +1,14 @@
 # SCRP09001 Applied Scripting Languages: Autumn (Repeat) Practical Exam 2021/2022: Solution
 
-| File             | [![pdf] SCRP09001-29426_2021_2022_Repeat_Solutions][o-link] | [![moodle]][m-link] |
-|------------------|-------------------------------------------------------------|---------------------|
-| **Created**      | Nov 6, 2023 - 10:44:33                                      |                     |
-| **Modification** | Nov 6, 2023 - 10:44:33                                      |                     |
-|                  |                                                             |                     |
-| | [![png] Page images][png-link] | |
+| File             | [![pdf] SCRP09001-29426_2021_2022_Repeat_Solutions][o-link] | [![png]][png-link] | [![moodle]][m-link] |
+|------------------|-------------------------------------------------------------|--------------------|---------------------|
+| **Created**      | Nov 6, 2023 - 10:44:33                                      |                    |                     |
+| **Modification** | Nov 6, 2023 - 10:44:33                                      |                    |                     |
+|                  |                                                             |                    |                     |
 
 <!-- Reusable icon and file link references -->
 
-[moodle]: https://the-moodler.github.io/assets/v/latest/link-icons/moodle-16.png
+[moodle]: https://the-moodler.github.io/assets/v/latest/site-icons/moodle-16.png
 [pdf]: https://the-moodler.github.io/assets/v/latest/file-icons/p/pdf-16.png
 
 [m-link]: <https://moodle.midlands.tus.ie/mod/folder/view.php?id=928527>
@@ -24,7 +23,7 @@
 > [!NOTE]
 > The answers are the examiners' official solutions as printed, under each question, with corrections and study notes added where the official code is wrong or doesn't run.
 > Tested, corrected versions: [../python/2021-2022-applied-scripting-scrp09001-repeat-solution.py](../python/2021-2022-applied-scripting-scrp09001-repeat-solution.py).
-> The paper on its own: [172-scrp09001-29426-2021-2022-repeat-exam](172-scrp09001-29426-2021-2022-repeat-exam-m-d928527.md).
+> The paper on its own: [172-scrp09001-29426-2021-2022-repeat-exam](2021-2022-applied-scripting-scrp09001-repeat-paper.md).
 
 > [!TIP]
 > The code below is the official solution as printed, indentation restored, with the marks kept as comments. Where it doesn't run, gives the wrong answer or answers a different question, a **Correction** follows it. Corrected, tested versions of every answer are in [../python/2021-2022-applied-scripting-scrp09001-repeat-solution.py](../python/2021-2022-applied-scripting-scrp09001-repeat-solution.py). Moodle has no `primary_schools.txt` and only a 4-column `air_pollution.csv`, so Questions 3 and 4 are tested on files built from the paper's own excerpt and example line.
@@ -35,7 +34,7 @@
 **Semester 1 (Repeat 100% Continuous Assessment), Autumn Session 2021/2022 - Practical Exam** - Faculty of Engineering & Informatics
 
 |                  |                                                           |
-| ---------------- | --------------------------------------------------------- |
+|------------------|-----------------------------------------------------------|
 | **Module**       | Applied Scripting Languages (SCRP09001-29426)             |
 | **Examiners**    | Dr Kevin Curran (External), Mr Cormac McClean (Internal)  |
 | **Time allowed** | 2 hours                                                   |
@@ -155,7 +154,7 @@ python -m pydoc -w q1_oblate_spheroid
 In a separate file, write a unit test for each of the two functions in part (a), as follows:
 
 | Horizontal Radius *a* | Vertical Radius *c* | Ellipticity *e* | Surface Area *A* |
-| --------------------- | ------------------- | --------------- | ---------------- |
+|-----------------------|---------------------|-----------------|------------------|
 | 6                     | 0.6                 | 0.995           | 232.999          |
 
 As well as importing the functions from part (a), you'll also need to import the `approx` function from pytest.
@@ -189,7 +188,28 @@ Do another calculation (y/n)? n
 
 Figure 1-3: Sample Documentation from Part (b)
 
-![Figure 1-3: Sample documentation from Part (b)](images/scrp09001-29426-2021-2022-repeat-exam-m-d928527/p03-2.png)
+**`calc_ellipticity(a, c)`**
+
+Calculate the ellipticity of an oblate spheroid
+
+| Parameter | Type    | Description            |
+|-----------|---------|------------------------|
+| `a`       | `float` | The horizontal radius. |
+| `c`       | `float` | The vertical radius.   |
+
+**Returns:** `float` — The ellipticity.
+
+**`calc_surface_area(a, c, e)`**
+
+Calculate the surface area of an oblate spheroid
+
+| Parameter | Type    | Description            |
+|-----------|---------|------------------------|
+| `a`       | `float` | The horizontal radius. |
+| `c`       | `float` | The vertical radius.   |
+| `e`       | `float` | The ellipticity.       |
+
+**Returns:** `float` — The surface area.
 
 ### Answer 1.c
 
@@ -216,7 +236,7 @@ A keyword cipher is a substitution cipher where the cipher alphabet is created b
 Figure 2-1: Cipher Alphabet using keyword "zealously"
 
 | alphabet            | a   | b   | c   | d   | e   | f   | g   | h   | i   | j   | k   | l   | m   | n   | o   | p   | q   | r   | s   | t   | u   | v   | w   | x   | y   | z   |
-| ------------------- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+|---------------------|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|
 | **cipher alphabet** | z   | e   | a   | l   | o   | u   | s   | y   | b   | c   | d   | f   | g   | h   | i   | j   | k   | m   | n   | p   | q   | r   | t   | v   | w   | x   |
 
 Write a Python program which implements the keyword cipher, as follows:
@@ -233,10 +253,10 @@ Write a Python program which implements the keyword cipher, as follows:
 
   Figure 2-2: Creating the Cipher Alphabet
 
-  | index      | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
-  |------------|---|---|---|---|---|---|---|---|
-  | **letter** | a | b | c | d | e | f | g | h |
-  | **cipher** | z | e | a | l | o | u | s | y |
+  | index      | 0   | 1   | 2   | 3   | 4   | 5   | 6   | 7   |
+  |------------|-----|-----|-----|-----|-----|-----|-----|-----|
+  | **letter** | a   | b   | c   | d   | e   | f   | g   | h   |
+  | **cipher** | z   | e   | a   | l   | o   | u   | s   | y   |
 
 - Use a second counting loop to insert the remaining letters of the alphabet with the corresponding letter cipher, checking that the cipher letter isn't already in use;
 - Display the alphabet and the cipher alphabet.
@@ -368,7 +388,7 @@ The file `air_pollution.csv` is available to download from Moodle. It is a comma
 Figure 3-1: Excerpt from air_pollution.csv
 
 | city        | pm10        | pm25        | population | color_pm25 | color_pm10 |
-| ----------- | ----------- | ----------- | ---------- | ---------- | ---------- |
+|-------------|-------------|-------------|------------|------------|------------|
 | Andacollo   | 36.5466     | 17.82104027 | 9444       | orange     | darkred    |
 | Antofagasta | 34.7365     | 9.15407     | 450979     | green      | darkred    |
 | Arica       | 23.22050177 | 11.3229     | 223600     | yellow     | yellow     |
@@ -379,7 +399,7 @@ Figure 3-1: Excerpt from air_pollution.csv
 It contains 6 columns, as follows:
 
 | Column     | Meaning                                                        |
-| ---------- | -------------------------------------------------------------- |
+|------------|----------------------------------------------------------------|
 | city       | The name of the city associated with the readings on this line |
 | pm10       | Particles of diameter less than 10 microns                     |
 | pm25       | Particles of diameter less than 2.5 microns                    |

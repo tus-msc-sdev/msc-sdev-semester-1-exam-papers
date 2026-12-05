@@ -1,15 +1,14 @@
 # SCRP09005 Applied Scripting: Winter Examinations 2023/2024
 
-| File        | [![pdf] SCRP09005-37758_2023_2024_Exam][o-link] | [![moodle]][m-link] |
-|-------------|-------------------------------------------------|---------------------|
-| **Author**  | molloyda                                        |                     |
-| **Created** | Nov 16, 2023 - 17:57:32                         |                     |
-|             |                                                 |                     |
-| | [![png] Page images][png-link] | |
+| File        | [![pdf] SCRP09005-37758_2023_2024_Exam][o-link] | [![png]][png-link] | [![moodle]][m-link] |
+|-------------|-------------------------------------------------|--------------------|---------------------|
+| **Author**  | molloyda                                        |                    |                     |
+| **Created** | Nov 16, 2023 - 17:57:32                         |                    |                     |
+|             |                                                 |                    |                     |
 
 <!-- Reusable icon and file link references -->
 
-[moodle]: https://the-moodler.github.io/assets/v/latest/link-icons/moodle-16.png
+[moodle]: https://the-moodler.github.io/assets/v/latest/site-icons/moodle-16.png
 [pdf]: https://the-moodler.github.io/assets/v/latest/file-icons/p/pdf-16.png
 
 [m-link]: <https://moodle.midlands.tus.ie/mod/folder/view.php?id=928527>
@@ -27,13 +26,13 @@
 **Winter Examinations 2023/2024**
 
 |                  |                                                      |
-| ---------------- | ---------------------------------------------------- |
+|------------------|------------------------------------------------------|
 | **Module**       | SCRP09005-37758 - Applied Scripting                  |
 | **Time allowed** | 2 Hours                                              |
 | **Instructions** | Answer 3 questions. All questions carry equal marks. |
 
 > [!NOTE]
-> Worked answers: [the official solutions](178-scrp09005-37758-2023-2024-exam-solutions-m-d928527.md), with corrections, and tested code in [../python/2023-2024-applied-scripting-scrp09005-winter-solution.py](../python/2023-2024-applied-scripting-scrp09005-winter-solution.py). There are also worked-example videos for this paper on Moodle (items 215-218 in this folder).
+> Worked answers: [the official solutions](2023-2024-applied-scripting-scrp09005-winter-solution.md), with corrections, and tested code in [../python/2023-2024-applied-scripting-scrp09005-winter-solution.py](../python/2023-2024-applied-scripting-scrp09005-winter-solution.py). There are also worked-example videos for this paper on Moodle (items 215-218 in this folder).
 
 ---
 
@@ -77,14 +76,14 @@ For Part (c) you may only import the pytest module and the functions from Part (
 **1.** Write PyTest unit tests for the function in Part (a)(i), with the following inputs:
 
 | Phrase                                    |
-| ----------------------------------------- |
+|-------------------------------------------|
 | The quick brown fox jumps over a lazy dog |
 | The quick brown fox jumps over a dog      |
 
 **2.** Write PyTest unit tests for the function in Part (a)(ii), with the following inputs:
 
 | Phrase                           | Check if Perfect?        |
-| -------------------------------- | ------------------------ |
+|----------------------------------|--------------------------|
 | Rats live on no evil star        | True                     |
 | A man, a plan, a canal - Panama! | True                     |
 | A man, a plan, a canal - Panama! | False                    |
@@ -243,7 +242,7 @@ The file `happiness.csv` is a comma-separated-values file containing data for ea
 Figure 3-1: Excerpt of the happiness.csv file
 
 | Country     | Region                          | Happiness | Economy |
-| ----------- | ------------------------------- | --------- | ------- |
+|-------------|---------------------------------|-----------|---------|
 | Afghanistan | Southern Asia                   | 3.575     | 0.31982 |
 | Albania     | Central and Eastern Europe      | 4.959     | 0.87867 |
 | Algeria     | Middle East and Northern Africa | 5.605     | 0.93929 |
@@ -253,7 +252,7 @@ Figure 3-1: Excerpt of the happiness.csv file
 It contains 4 columns, as follows:
 
 | Column    | Meaning                                                        |
-| --------- | -------------------------------------------------------------- |
+|-----------|----------------------------------------------------------------|
 | Country   | The name of the country                                        |
 | Region    | The region to which the country belongs                        |
 | Happiness | The happiness score for the country                            |
@@ -397,4 +396,4 @@ Location with most earthquakes: Alaska with 3272 earthquakes
 
 ## Appendices
 
-Pages 9-16 of the paper are the module's standard reference appendices: string methods and functions, the `string` module, `random`, list/dict methods and `shelve`, `datetime`, Matplotlib, and regular expressions with the `re` module. The current copy is the [Applied Scripting exam appendix](../165-as-2026-27-exam-appendix-m-r928521.md).
+Pages 9-16 of the paper are the module's standard reference appendices: string methods and functions, the `string` module, `random`, list/dict methods and `shelve`, `datetime`, Matplotlib, and regular expressions with the `re` module. The current copy is the [Applied Scripting exam appendix](2026-2027-applied-scripting-scrp09005-exam-appendix.md).

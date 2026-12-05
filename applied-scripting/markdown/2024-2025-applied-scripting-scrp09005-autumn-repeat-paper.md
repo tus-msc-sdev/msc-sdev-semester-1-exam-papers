@@ -1,15 +1,14 @@
 # SCRP09005 Applied Scripting: Autumn (Repeat) Examinations 2024/2025
 
-| File        | [![pdf] SCRP09005-37758_Exam_Autumn_Repeat_2024_2025][o-link] | [![moodle]][m-link] |
-|-------------|---------------------------------------------------------------|---------------------|
-| **Author**  | molloyda                                                      |                     |
-| **Created** | Nov 22, 2024 - 09:47:30                                       |                     |
-|             |                                                               |                     |
-| | [![png] Page images][png-link] | |
+| File        | [![pdf] SCRP09005-37758_Exam_Autumn_Repeat_2024_2025][o-link] | [![png]][png-link] | [![moodle]][m-link] |
+|-------------|---------------------------------------------------------------|--------------------|---------------------|
+| **Author**  | molloyda                                                      |                    |                     |
+| **Created** | Nov 22, 2024 - 09:47:30                                       |                    |                     |
+|             |                                                               |                    |                     |
 
 <!-- Reusable icon and file link references -->
 
-[moodle]: https://the-moodler.github.io/assets/v/latest/link-icons/moodle-16.png
+[moodle]: https://the-moodler.github.io/assets/v/latest/site-icons/moodle-16.png
 [pdf]: https://the-moodler.github.io/assets/v/latest/file-icons/p/pdf-16.png
 
 [m-link]: <https://moodle.midlands.tus.ie/mod/folder/view.php?id=928527>
@@ -27,13 +26,13 @@
 **Autumn (Repeat) Examinations 2024/2025**
 
 |                  |                                                      |
-| ---------------- | ---------------------------------------------------- |
+|------------------|------------------------------------------------------|
 | **Module**       | SCRP09005-37758 - Applied Scripting                  |
 | **Time allowed** | 2 Hours                                              |
 | **Instructions** | Answer 3 questions. All questions carry equal marks. |
 
 > [!NOTE]
-> Worked answers: [the official solutions](186-scrp09005-37758-solutions-autumn-repeat-2024-2025-m-d928527.md), with corrections, and tested code in [../python/2024-2025-applied-scripting-scrp09005-autumn-repeat-solution.py](../python/2024-2025-applied-scripting-scrp09005-autumn-repeat-solution.py).
+> Worked answers: [the official solutions](2024-2025-applied-scripting-scrp09005-autumn-repeat-solution.md), with corrections, and tested code in [../python/2024-2025-applied-scripting-scrp09005-autumn-repeat-solution.py](../python/2024-2025-applied-scripting-scrp09005-autumn-repeat-solution.py).
 
 ---
 
@@ -74,14 +73,14 @@ For Part (c) you may only import the pytest module and the functions from Part (
 **1.** Write PyTest unit tests for the function in Part (a)(ii), with the following inputs and expected outputs:
 
 | Input         | Expected Output |
-| ------------- | --------------- |
+|---------------|-----------------|
 | `"046454286"` | `50`            |
 | `"130692544"` | `40`            |
 
 **2.** Write PyTest unit tests for the function in Part (b), with the following inputs and expected outputs:
 
 | Input           | Expected Output |
-| --------------- | --------------- |
+|-----------------|-----------------|
 | `"046454286"`   | `True`          |
 | `"046454287"`   | `False`         |
 | `"13069254403"` | `False`         |
@@ -156,7 +155,7 @@ A Polyalphabetic Substitution Cipher involves using multiple cipher alphabets wh
 Fig 2.1: The Simple Substitution Cipher
 
 |                        |                              |
-| ---------------------- | ---------------------------- |
+|------------------------|------------------------------|
 | Lowercase alphabet     | `abcdefghijklmnopqrstuvwxyz` |
 | Cipher alphabet        | `wxdchpzneqatflumvoyskrbjgi` |
 | Plaintext              | Hello World                  |
@@ -166,7 +165,7 @@ Fig 2.1: The Simple Substitution Cipher
 Fig 2.2: The Alberti Cipher
 
 |                        |                              |
-| ---------------------- | ---------------------------- |
+|------------------------|------------------------------|
 | Lowercase alphabet     | `abcdefghijklmnopqrstuvwxyz` |
 | Cipher alphabet        | `wxdchpzneqatflumvoyskrbjgi` |
 | Cipher alphabet 2      | `mxhcfridovpnzywatqlgkujebs` |
@@ -197,7 +196,7 @@ The term Relative Age Effect (RAE) is used to describe a bias, evident in elite 
 Figure 3-1: Excerpt of the footballers_data.csv file
 
 | Year | Month | Day | Quarter | Games Played |
-| ---- | ----- | --- | ------- | ------------ |
+|------|-------|-----|---------|--------------|
 | 1996 | 9     | 7   | 3       | 0            |
 | 1997 | 6     | 26  | 2       | 0            |
 | 1996 | 7     | 22  | 3       | 5            |
@@ -350,4 +349,4 @@ Business and Humanities had most students: 156
 
 ## Appendices
 
-Pages 9-16 of the paper are the module's standard reference appendices: string methods and functions, the `string` module, `random`, list/dict methods, `datetime`, Matplotlib, and regular expressions with the `re` module. The current copy is the [Applied Scripting exam appendix](../165-as-2026-27-exam-appendix-m-r928521.md).
+Pages 9-16 of the paper are the module's standard reference appendices: string methods and functions, the `string` module, `random`, list/dict methods, `datetime`, Matplotlib, and regular expressions with the `re` module. The current copy is the [Applied Scripting exam appendix](2026-2027-applied-scripting-scrp09005-exam-appendix.md).

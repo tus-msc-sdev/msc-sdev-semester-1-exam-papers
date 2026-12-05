@@ -1,15 +1,14 @@
 # SCRP09005 Applied Scripting: Autumn (Repeat) Examinations 2023/2024: Solution
 
-| File        | [![pdf] SCRP09005-37758_2023_2024_Repeat_Solutions][o-link] | [![moodle]][m-link] |
-|-------------|-------------------------------------------------------------|---------------------|
-| **Author**  | molloyda                                                    |                     |
-| **Created** | Nov 3, 2023 - 12:51:06                                      |                     |
-|             |                                                             |                     |
-| | [![png] Page images][png-link] | |
+| File        | [![pdf] SCRP09005-37758_2023_2024_Repeat_Solutions][o-link] | [![png]][png-link] | [![moodle]][m-link] |
+|-------------|-------------------------------------------------------------|--------------------|---------------------|
+| **Author**  | molloyda                                                    |                    |                     |
+| **Created** | Nov 3, 2023 - 12:51:06                                      |                    |                     |
+|             |                                                             |                    |                     |
 
 <!-- Reusable icon and file link references -->
 
-[moodle]: https://the-moodler.github.io/assets/v/latest/link-icons/moodle-16.png
+[moodle]: https://the-moodler.github.io/assets/v/latest/site-icons/moodle-16.png
 [pdf]: https://the-moodler.github.io/assets/v/latest/file-icons/p/pdf-16.png
 
 [m-link]: <https://moodle.midlands.tus.ie/mod/folder/view.php?id=928527>
@@ -24,13 +23,13 @@
 > [!NOTE]
 > The answers are the examiners' official solutions as printed, under each question, with corrections and study notes added where the official code is wrong or doesn't run.
 > Tested, corrected versions: [../python/2023-2024-applied-scripting-scrp09005-repeat-solution.py](../python/2023-2024-applied-scripting-scrp09005-repeat-solution.py).
-> The paper on its own: [180-scrp09005-37758-2023-2024-repeat-exam](180-scrp09005-37758-2023-2024-repeat-exam-m-d928527.md).
+> The paper on its own: [180-scrp09005-37758-2023-2024-repeat-exam](2023-2024-applied-scripting-scrp09005-repeat-paper.md).
 
 > [!TIP]
 > The code below is the official solution as printed, indentation restored. Where it doesn't run, gives the wrong answer or answers a different question, a **Correction** follows it. Corrected, tested versions of every answer are in [../python/2023-2024-applied-scripting-scrp09005-repeat-solution.py](../python/2023-2024-applied-scripting-scrp09005-repeat-solution.py). They reproduce the paper's sample outputs from the module's own `hosting_data.csv` and `exceeded_quota.log`.
 
 > [!WARNING]
-> The official Question 2 here is the *birthdays* program, which is the Winter 2023/24 paper's Question 2. This paper's *subscriptions* program was printed in the [Winter 2023/24 solutions](178-scrp09005-37758-2023-2024-exam-solutions-m-d928527.md#answer-2a): the two papers' Question 2 answers were swapped.
+> The official Question 2 here is the *birthdays* program, which is the Winter 2023/24 paper's Question 2. This paper's *subscriptions* program was printed in the [Winter 2023/24 solutions](2023-2024-applied-scripting-scrp09005-winter-solution.md#answer-2a): the two papers' Question 2 answers were swapped.
 
 ## Exam Paper Details
 
@@ -38,7 +37,7 @@
 **Autumn (Repeat) Examinations 2023/2024**
 
 |                  |                                                      |
-| ---------------- | ---------------------------------------------------- |
+|------------------|------------------------------------------------------|
 | **Module**       | SCRP09005-37758 - Applied Scripting                  |
 | **Time allowed** | 2 Hours                                              |
 | **Instructions** | Answer 3 questions. All questions carry equal marks. |
@@ -56,7 +55,7 @@
 Email addresses for Staff in TUS Athlone take the following formats:
 
 | Format | Pattern                                                                         | Example           |
-| ------ | ------------------------------------------------------------------------------- | ----------------- |
+|--------|---------------------------------------------------------------------------------|-------------------|
 | New    | firstname.lastname@tus.ie                                                       | sam.bloggs@tus.ie |
 | Old    | flastname@ait.ie (the first initial of the first name followed by the lastname) | sbloggs@ait.ie    |
 
@@ -153,7 +152,7 @@ For Part (c) you may only import the pytest module and the functions from Part (
 **1.** Write PyTest unit tests for the function in Part (a)(i), with the following inputs:
 
 | Full Name  | New Format               |
-| ---------- | ------------------------ |
+|------------|--------------------------|
 | Sam Bloggs | True                     |
 | Sam Bloggs | False                    |
 | Sam Bloggs | (parameter not provided) |
@@ -161,7 +160,7 @@ For Part (c) you may only import the pytest module and the functions from Part (
 **2.** Write PyTest unit tests for the function in Part (a)(ii), with the following inputs:
 
 | Full Name             |
-| --------------------- |
+|-----------------------|
 | Sam Bloggs            |
 | Sam Mac Bloggs        |
 | Sam Mac Giolla Bloggs |
@@ -397,7 +396,7 @@ The file `hosting_data.csv` is a comma-separated-values file containing data on 
 Figure 3-1: Excerpt of the hosting_data.csv file
 
 | Company                 | OS                  | DNS   | Connect | Total |
-| ----------------------- | ------------------- | ----- | ------- | ----- |
+|-------------------------|---------------------|-------|---------|-------|
 | Aetna                   | Linux               | 0.673 | 0.001   | 0.674 |
 | Alcoa                   | unknown             | 0.34  | 0.132   | 0.472 |
 | American Electric Power | Windows Server 2008 | 0.327 | 0.19    | 0.517 |
@@ -407,7 +406,7 @@ Figure 3-1: Excerpt of the hosting_data.csv file
 It contains 5 columns, as follows:
 
 | Column  | Meaning                                                             |
-| ------- | ------------------------------------------------------------------- |
+|---------|---------------------------------------------------------------------|
 | Company | The name of the company                                             |
 | OS      | The Operating System used by the server hosting the company website |
 | DNS     | The time taken for the DNS lookup of the hostname                   |
@@ -693,4 +692,4 @@ with open("exceeded_quota.log") as data_file:
 
 ## Appendices
 
-Pages 9-16 of the paper are the module's standard reference appendices: string methods and functions, the `string` module, `random`, list/dict methods and `shelve`, `datetime`, Matplotlib, and regular expressions with the `re` module. The current copy is the [Applied Scripting exam appendix](../165-as-2026-27-exam-appendix-m-r928521.md).
+Pages 9-16 of the paper are the module's standard reference appendices: string methods and functions, the `string` module, `random`, list/dict methods and `shelve`, `datetime`, Matplotlib, and regular expressions with the `re` module. The current copy is the [Applied Scripting exam appendix](2026-2027-applied-scripting-scrp09005-exam-appendix.md).

@@ -1,15 +1,14 @@
 # SCRP09005 Applied Scripting: Autumn (Repeat) Examinations 2023/2024
 
-| File        | [![pdf] SCRP09005-37758_2023_2024_Repeat_Exam][o-link] | [![moodle]][m-link] |
-|-------------|--------------------------------------------------------|---------------------|
-| **Author**  | molloyda                                               |                     |
-| **Created** | Sep 5, 2024 - 10:51:35                                 |                     |
-|             |                                                        |                     |
-| | [![png] Page images][png-link] | |
+| File        | [![pdf] SCRP09005-37758_2023_2024_Repeat_Exam][o-link] | [![png]][png-link] | [![moodle]][m-link] |
+|-------------|--------------------------------------------------------|--------------------|---------------------|
+| **Author**  | molloyda                                               |                    |                     |
+| **Created** | Sep 5, 2024 - 10:51:35                                 |                    |                     |
+|             |                                                        |                    |                     |
 
 <!-- Reusable icon and file link references -->
 
-[moodle]: https://the-moodler.github.io/assets/v/latest/link-icons/moodle-16.png
+[moodle]: https://the-moodler.github.io/assets/v/latest/site-icons/moodle-16.png
 [pdf]: https://the-moodler.github.io/assets/v/latest/file-icons/p/pdf-16.png
 
 [m-link]: <https://moodle.midlands.tus.ie/mod/folder/view.php?id=928527>
@@ -27,13 +26,13 @@
 **Autumn (Repeat) Examinations 2023/2024**
 
 |                  |                                                      |
-| ---------------- | ---------------------------------------------------- |
+|------------------|------------------------------------------------------|
 | **Module**       | SCRP09005-37758 - Applied Scripting                  |
 | **Time allowed** | 2 Hours                                              |
 | **Instructions** | Answer 3 questions. All questions carry equal marks. |
 
 > [!NOTE]
-> Worked answers: [the official solutions](181-scrp09005-37758-2023-2024-repeat-solutions-m-d928527.md), with corrections, and tested code in [../python/2023-2024-applied-scripting-scrp09005-repeat-solution.py](../python/2023-2024-applied-scripting-scrp09005-repeat-solution.py).
+> Worked answers: [the official solutions](2023-2024-applied-scripting-scrp09005-repeat-solution.md), with corrections, and tested code in [../python/2023-2024-applied-scripting-scrp09005-repeat-solution.py](../python/2023-2024-applied-scripting-scrp09005-repeat-solution.py).
 
 ---
 
@@ -48,7 +47,7 @@
 Email addresses for Staff in TUS Athlone take the following formats:
 
 | Format | Pattern                                                                         | Example           |
-| ------ | ------------------------------------------------------------------------------- | ----------------- |
+|--------|---------------------------------------------------------------------------------|-------------------|
 | New    | firstname.lastname@tus.ie                                                       | sam.bloggs@tus.ie |
 | Old    | flastname@ait.ie (the first initial of the first name followed by the lastname) | sbloggs@ait.ie    |
 
@@ -78,7 +77,7 @@ For Part (c) you may only import the pytest module and the functions from Part (
 **1.** Write PyTest unit tests for the function in Part (a)(i), with the following inputs:
 
 | Full Name  | New Format               |
-| ---------- | ------------------------ |
+|------------|--------------------------|
 | Sam Bloggs | True                     |
 | Sam Bloggs | False                    |
 | Sam Bloggs | (parameter not provided) |
@@ -86,7 +85,7 @@ For Part (c) you may only import the pytest module and the functions from Part (
 **2.** Write PyTest unit tests for the function in Part (a)(ii), with the following inputs:
 
 | Full Name             |
-| --------------------- |
+|-----------------------|
 | Sam Bloggs            |
 | Sam Mac Bloggs        |
 | Sam Mac Giolla Bloggs |
@@ -231,7 +230,7 @@ The file `hosting_data.csv` is a comma-separated-values file containing data on 
 Figure 3-1: Excerpt of the hosting_data.csv file
 
 | Company                 | OS                  | DNS   | Connect | Total |
-| ----------------------- | ------------------- | ----- | ------- | ----- |
+|-------------------------|---------------------|-------|---------|-------|
 | Aetna                   | Linux               | 0.673 | 0.001   | 0.674 |
 | Alcoa                   | unknown             | 0.34  | 0.132   | 0.472 |
 | American Electric Power | Windows Server 2008 | 0.327 | 0.19    | 0.517 |
@@ -241,7 +240,7 @@ Figure 3-1: Excerpt of the hosting_data.csv file
 It contains 5 columns, as follows:
 
 | Column  | Meaning                                                             |
-| ------- | ------------------------------------------------------------------- |
+|---------|---------------------------------------------------------------------|
 | Company | The name of the company                                             |
 | OS      | The Operating System used by the server hosting the company website |
 | DNS     | The time taken for the DNS lookup of the hostname                   |
@@ -383,4 +382,4 @@ Faculty with most users over the quota: Science & Health
 
 ## Appendices
 
-Pages 9-16 of the paper are the module's standard reference appendices: string methods and functions, the `string` module, `random`, list/dict methods and `shelve`, `datetime`, Matplotlib, and regular expressions with the `re` module. The current copy is the [Applied Scripting exam appendix](../165-as-2026-27-exam-appendix-m-r928521.md).
+Pages 9-16 of the paper are the module's standard reference appendices: string methods and functions, the `string` module, `random`, list/dict methods and `shelve`, `datetime`, Matplotlib, and regular expressions with the `re` module. The current copy is the [Applied Scripting exam appendix](2026-2027-applied-scripting-scrp09005-exam-appendix.md).

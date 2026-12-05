@@ -1,15 +1,14 @@
 # SCRP09001 Applied Scripting Languages: Autumn (Repeat) Examinations 2022/2023: Solution
 
-| File        | [![pdf] SCRP09001-29426_2022_2023_Repeat_Solutions][o-link] | [![moodle]][m-link] |
-|-------------|-------------------------------------------------------------|---------------------|
-| **Author**  | molloyda                                                    |                     |
-| **Created** | Nov 1, 2022 - 16:22:57                                      |                     |
-|             |                                                             |                     |
-| | [![png] Page images][png-link] | |
+| File        | [![pdf] SCRP09001-29426_2022_2023_Repeat_Solutions][o-link] | [![png]][png-link] | [![moodle]][m-link] |
+|-------------|-------------------------------------------------------------|--------------------|---------------------|
+| **Author**  | molloyda                                                    |                    |                     |
+| **Created** | Nov 1, 2022 - 16:22:57                                      |                    |                     |
+|             |                                                             |                    |                     |
 
 <!-- Reusable icon and file link references -->
 
-[moodle]: https://the-moodler.github.io/assets/v/latest/link-icons/moodle-16.png
+[moodle]: https://the-moodler.github.io/assets/v/latest/site-icons/moodle-16.png
 [pdf]: https://the-moodler.github.io/assets/v/latest/file-icons/p/pdf-16.png
 
 [m-link]: <https://moodle.midlands.tus.ie/mod/folder/view.php?id=928527>
@@ -24,7 +23,7 @@
 > [!NOTE]
 > The answers are the examiners' official solutions as printed, under each question, with corrections and study notes added where the official code is wrong or doesn't run.
 > Tested, corrected versions: [../python/2022-2023-applied-scripting-scrp09001-repeat-solution.py](../python/2022-2023-applied-scripting-scrp09001-repeat-solution.py).
-> The paper on its own: [176-scrp09001-29426-2022-2023-repeat-exam](176-scrp09001-29426-2022-2023-repeat-exam-m-d928527.md).
+> The paper on its own: [176-scrp09001-29426-2022-2023-repeat-exam](2022-2023-applied-scripting-scrp09001-repeat-paper.md).
 
 > [!TIP]
 > The code below is the official solution as printed, indentation restored, with the marking scheme kept as comments. Where it doesn't run, gives the wrong answer or answers a different question, a **Correction** follows it. Corrected, tested versions of every answer are in [../python/2022-2023-applied-scripting-scrp09001-repeat-solution.py](../python/2022-2023-applied-scripting-scrp09001-repeat-solution.py), run against the module's own `titanic.csv` and `taxes.txt`.
@@ -35,7 +34,7 @@
 **Autumn/Repeat Examinations 2022/2023**
 
 |                  |                                                      |
-| ---------------- | ---------------------------------------------------- |
+|------------------|------------------------------------------------------|
 | **Module**       | SCRP09001-29426 - Applied Scripting Languages        |
 | **Time allowed** | 2 Hours                                              |
 | **Instructions** | Answer 3 questions. All questions carry equal marks. |
@@ -138,7 +137,7 @@ if __name__ == "__main__":                                      # ½ mark
 In a separate file, write PyTest unit tests for the function in part (a), as follows:
 
 | Password         | Valid? |
-| ---------------- | ------ |
+|------------------|--------|
 | &Now4Something   | Y      |
 | 4Ever!           | N      |
 | 2Good2Be4Gotten? | N      |
@@ -290,7 +289,7 @@ The file `titanic.csv` is a comma-separated-values file containing information o
 Figure 3-1: Excerpt of the titanic.csv file
 
 | age | fare   | pclass | survived |
-| --- | ------ | ------ | -------- |
+|-----|--------|--------|----------|
 | 29  | 211.34 | 1      | yes      |
 | 1   | 151.55 | 1      | yes      |
 | 2   | 151.55 | 1      | no       |
@@ -298,7 +297,7 @@ Figure 3-1: Excerpt of the titanic.csv file
 It contains 4 columns, as follows:
 
 | Column   | Meaning                                                            |
-| -------- | ------------------------------------------------------------------ |
+|----------|--------------------------------------------------------------------|
 | age      | The passenger's age                                                |
 | fare     | The price paid for the passenger's ticket                          |
 | pclass   | The passenger class, 1 (1st Class), 2 (2nd Class) or 3 (3rd Class) |
@@ -569,4 +568,4 @@ print("tax_category with highest frequency:", max(frequencies, key=frequencies.g
 
 ## Appendices
 
-Pages 7-12 of the paper are the module's reference appendices "for Python version 3.8": string methods and functions, the `string` module, `random`, list/dict methods, Matplotlib, and regular expressions with the `re` module. The current copy is the [Applied Scripting exam appendix](../165-as-2026-27-exam-appendix-m-r928521.md).
+Pages 7-12 of the paper are the module's reference appendices "for Python version 3.8": string methods and functions, the `string` module, `random`, list/dict methods, Matplotlib, and regular expressions with the `re` module. The current copy is the [Applied Scripting exam appendix](2026-2027-applied-scripting-scrp09005-exam-appendix.md).

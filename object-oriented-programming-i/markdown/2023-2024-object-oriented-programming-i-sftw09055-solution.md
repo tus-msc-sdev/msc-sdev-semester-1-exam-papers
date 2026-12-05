@@ -1,11 +1,10 @@
 # SFTW09055-29468 Object Oriented Programming I: Winter Examinations 2023/2024: Solution
 
-| File             | [![pdf] Exam paper][p-link]    | [![url] Exam papers site][e-link] |
-|------------------|--------------------------------|-----------------------------------|
-|                  | [![md] Questions only][q-link] |                                   |
-| **Modification** | Jul 10, 2024 - 12:17           |                                   |
-|                  |                                |                                   |
-| | [![png] Page images][png-link] | |
+| File             | [![pdf] Exam paper][p-link]    | [![png]][png-link] | [![url] Exam papers site][e-link] |
+|------------------|--------------------------------|--------------------|-----------------------------------|
+|                  | [![md] Questions only][q-link] |                    |                                   |
+| **Modification** | Jul 10, 2024 - 12:17           |                    |                                   |
+|                  |                                |                    |                                   |
 
 <!-- Reusable icon and file link references -->
 
@@ -55,19 +54,19 @@ Name is The Huffington Post whose editor is Tara Lee - Quality Journalism
 
 **Marking Scheme:**
 
-| Part                                       | Marks |
-|:-------------------------------------------|------:|
-| **`NewsMedia` interface**                  | **1** |
-| **`QualityJournalism` interface**          | **1** |
-| **`Online` class**                         | **3** |
-| **`Blog` class**                           | **3** |
-| **`SubscriptionService` class**            | **3** |
-| **`Print` class**                          | **3** |
-| **`Broadsheet` class**                     | **3** |
-| **`Tabloid` class**                        | **3** |
-| **`NewsPortal` class**                     | **5** |
-| *`main()` method*                          | *2*   |
-| *`processNewsMedia(ArrayList)` method*     | *3*   |
+| Part                                   | Marks |
+|:---------------------------------------|------:|
+| **`NewsMedia` interface**              | **1** |
+| **`QualityJournalism` interface**      | **1** |
+| **`Online` class**                     | **3** |
+| **`Blog` class**                       | **3** |
+| **`SubscriptionService` class**        | **3** |
+| **`Print` class**                      | **3** |
+| **`Broadsheet` class**                 | **3** |
+| **`Tabloid` class**                    | **3** |
+| **`NewsPortal` class**                 | **5** |
+| *`main()` method*                      |   *2* |
+| *`processNewsMedia(ArrayList)` method* |   *3* |
 
 **UML diagram** (package `postgrad.oop1`):
 
@@ -420,20 +419,20 @@ Notes on the diagram:
 
 **Marking Scheme:**
 
-| Part                                  | Marks |
-|:--------------------------------------|------:|
-| **`MatchStick` interface**            | **1** |
-| **`BoxOfMatches` class**              | **8** |
-| *`MatchStickImpl` class*              | *6*   |
-| *`buyBox()` method*                   | *2*   |
-| **`Planet` enum**                     | **8** |
-| *Declaration of constants*            | *3*   |
-| *Constructor + methods*               | *5*   |
-| **`Question2` class**                 | **8** |
-| *`enums()` method*                    | *2*   |
-| *`habitable(Planet)` method*          | *3*   |
-| *`innerClasses()` method*             | *3*   |
-| *note: no marks for `main()` method*  |       |
+| Part                                 | Marks |
+|:-------------------------------------|------:|
+| **`MatchStick` interface**           | **1** |
+| **`BoxOfMatches` class**             | **8** |
+| *`MatchStickImpl` class*             |   *6* |
+| *`buyBox()` method*                  |   *2* |
+| **`Planet` enum**                    | **8** |
+| *Declaration of constants*           |   *3* |
+| *Constructor + methods*              |   *5* |
+| **`Question2` class**                | **8** |
+| *`enums()` method*                   |   *2* |
+| *`habitable(Planet)` method*         |   *3* |
+| *`innerClasses()` method*            |   *3* |
+| *note: no marks for `main()` method* |       |
 
 ## Answer 2
 
@@ -552,14 +551,14 @@ Compare and contrast mutable and immutable types.
 
 A **mutable** type is one whose state can change after the object is created. An **immutable** type is one whose state is fixed once the constructor finishes: any "change" makes a new object instead.
 
-| | Mutable | Immutable |
-| --- | --- | --- |
-| State after construction | can change (setters, `append()`, `add()`) | never changes |
-| "Changing" it | alters the same object | returns a new object |
-| Examples | `StringBuilder`, `ArrayList`, `java.util.Date`, most classes with setters | `String`, `Integer` and the other wrappers, `LocalDate`, records |
-| Sharing between references or threads | risky: one holder can change it under the others | safe: no one can change it, so no locking is needed |
-| As a `HashMap` key or in a `HashSet` | risky: its hash code can change after it's stored | safe: its hash code never changes |
-| Cost | cheap to change in place | each change creates a new object (more garbage) |
+|                                       | Mutable                                                                   | Immutable                                                        |
+|---------------------------------------|---------------------------------------------------------------------------|------------------------------------------------------------------|
+| State after construction              | can change (setters, `append()`, `add()`)                                 | never changes                                                    |
+| "Changing" it                         | alters the same object                                                    | returns a new object                                             |
+| Examples                              | `StringBuilder`, `ArrayList`, `java.util.Date`, most classes with setters | `String`, `Integer` and the other wrappers, `LocalDate`, records |
+| Sharing between references or threads | risky: one holder can change it under the others                          | safe: no one can change it, so no locking is needed              |
+| As a `HashMap` key or in a `HashSet`  | risky: its hash code can change after it's stored                         | safe: its hash code never changes                                |
+| Cost                                  | cheap to change in place                                                  | each change creates a new object (more garbage)                  |
 
 To make a class immutable: make the class `final` (or its constructor `private`), make every field `private final`, provide no setters, and make defensive copies of any mutable objects passed in or handed out.
 
@@ -701,15 +700,15 @@ public class LambdaDemo {
 
 Comparing the two implementations:
 
-| | Class that implements the interface (a) | Lambda expression (b) |
-| --- | --- | --- |
-| Code needed | a named class, method signature, `@Override`, `new` | one expression: `(a, b) -> a + b` |
-| Parameter types | written out | inferred from the interface |
-| Name and reuse | a named class, reusable anywhere | anonymous; reused by keeping the reference |
-| State | can have fields and constructors | no fields; can only read *effectively final* local variables |
-| Extra methods | can add more methods and implement several interfaces | implements exactly the one `abstract` method |
-| `this` | the `Adder` object | the enclosing object (a lambda isn't an object of its own class) |
-| Compiled as | its own `.class` file | no separate class file (created at run time with `invokedynamic`) |
+|                 | Class that implements the interface (a)               | Lambda expression (b)                                             |
+|-----------------|-------------------------------------------------------|-------------------------------------------------------------------|
+| Code needed     | a named class, method signature, `@Override`, `new`   | one expression: `(a, b) -> a + b`                                 |
+| Parameter types | written out                                           | inferred from the interface                                       |
+| Name and reuse  | a named class, reusable anywhere                      | anonymous; reused by keeping the reference                        |
+| State           | can have fields and constructors                      | no fields; can only read *effectively final* local variables      |
+| Extra methods   | can add more methods and implement several interfaces | implements exactly the one `abstract` method                      |
+| `this`          | the `Adder` object                                    | the enclosing object (a lambda isn't an object of its own class)  |
+| Compiled as     | its own `.class` file                                 | no separate class file (created at run time with `invokedynamic`) |
 
 Both give a `Calculator` that's used in exactly the same way (`calc.calculate(2, 3)`). The class is the better choice when the behaviour needs state, a name, or more than one method; the lambda is the better choice for short, one-off behaviour passed to another method, such as `list.sort((x, y) -> x - y)`.
 

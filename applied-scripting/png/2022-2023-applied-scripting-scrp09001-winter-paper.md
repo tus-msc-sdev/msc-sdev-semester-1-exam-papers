@@ -1,12 +1,17 @@
 # SCRP09001 Applied Scripting Languages: Winter Examinations 2022/2023
 
-| File | Version |
-| --- | --- |
-| | [![pdf] Original PDF][pdf-link] |
-| | [![md] Markdown version][md-link] |
+| File        | [![md] SCRP09001-29426_2022_2023_Exam][md-link] | [![pdf]][pdf-link] | [![moodle]][m-link] |
+|-------------|-------------------------------------------------|--------------------|---------------------|
+| **Author**  | molloyda                                        |                    |                     |
+| **Created** | Nov 6, 2023 - 10:26:04                          |                    |                     |
+|             |                                                 |                    |                     |
 
-[pdf]: https://the-moodler.github.io/assets/v/latest/file-icons/p/pdf-16.png
+<!-- Reusable icon and file link references -->
+
 [md]: https://the-moodler.github.io/assets/v/latest/file-icons/m/md-16.png
+[pdf]: https://the-moodler.github.io/assets/v/latest/file-icons/p/pdf-16.png
+[moodle]: https://the-moodler.github.io/assets/v/latest/site-icons/moodle-16.png
+[m-link]: <https://moodle.midlands.tus.ie/mod/folder/view.php?id=928527>
 [pdf-link]: <../pdf/2022-2023-applied-scripting-scrp09001-winter-paper.pdf>
 [md-link]: <../markdown/2022-2023-applied-scripting-scrp09001-winter-paper.md>
 

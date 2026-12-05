@@ -11,13 +11,13 @@ How every exam paper in this repo is turned into markdown, and how its solution 
 
 Use `pdf/` for the originals, `markdown/` for text and solutions, and `png/` for full-page image viewers. Store the numbered images under `png/images/<pdf-name>/`. The converter also supports the existing Object Oriented Programming II PDFs stored directly in their module folder.
 
-| File | Folder | Name |
-| --- | --- | --- |
-| The paper (PDF) | `pdf/` | `<year>-<module>-<code>-paper.pdf` |
-| The paper (markdown) | `markdown/` | `<year>-<module>-<code>-paper.md` |
-| The solution | `markdown/` | `<year>-<module>-<code>-solution.md` |
-| The image viewer | `png/` | Same basename as the PDF, ending in `.md` |
-| Whole-page images | `png/images/<pdf-name>/` | `page-01.png`, `page-02.png`, and so on |
+| File                 | Folder                   | Name                                      |
+|----------------------|--------------------------|-------------------------------------------|
+| The paper (PDF)      | `pdf/`                   | `<year>-<module>-<code>-paper.pdf`        |
+| The paper (markdown) | `markdown/`              | `<year>-<module>-<code>-paper.md`         |
+| The solution         | `markdown/`              | `<year>-<module>-<code>-solution.md`      |
+| The image viewer     | `png/`                   | Same basename as the PDF, ending in `.md` |
+| Whole-page images    | `png/images/<pdf-name>/` | `page-01.png`, `page-02.png`, and so on   |
 
 - `<year>` is the academic year the paper prints, e.g. `2023-2024` for Winter Examinations 2023/2024.
 - `<module>` is the module name in lower case with dashes, e.g. `object-oriented-programming-i`.
@@ -28,14 +28,14 @@ Use `pdf/` for the originals, `markdown/` for text and solutions, and `png/` for
 
 ## 🔢 Headings
 
-| On the paper | In the paper and the solution | Added in the solution | Level |
-| --- | --- | --- | --- |
-| Title | `# <CODE> <Module>: <Sitting> Examinations <Year>` | `# <CODE> <Module>: <Sitting> Examinations <Year>: Solution` (replaces the H1) | H1 |
-| Notices from the front page | `## Exam Notices`, at the bottom | nothing | H2 |
-| QUESTION 1 | `## Question 1 [25 Marks]` | `## Answer 1` | H2 |
-| Q 1(a) | `### Question 1.a [10 Marks]` | `### Answer 1.a` | H3 |
-| Q 1(a)(i) or 1(a)1 | `#### Question 1.a.1 [4 Marks]` | `#### Answer 1.a.1` | H4 |
-| MCQ 5 inside Question 1 | `### Question 1.5` | `### Answer 1.5` | H3 |
+| On the paper                | In the paper and the solution                      | Added in the solution                                                          | Level |
+|-----------------------------|----------------------------------------------------|--------------------------------------------------------------------------------|-------|
+| Title                       | `# <CODE> <Module>: <Sitting> Examinations <Year>` | `# <CODE> <Module>: <Sitting> Examinations <Year>: Solution` (replaces the H1) | H1    |
+| Notices from the front page | `## Exam Notices`, at the bottom                   | nothing                                                                        | H2    |
+| QUESTION 1                  | `## Question 1 [25 Marks]`                         | `## Answer 1`                                                                  | H2    |
+| Q 1(a)                      | `### Question 1.a [10 Marks]`                      | `### Answer 1.a`                                                               | H3    |
+| Q 1(a)(i) or 1(a)1          | `#### Question 1.a.1 [4 Marks]`                    | `#### Answer 1.a.1`                                                            | H4    |
+| MCQ 5 inside Question 1     | `### Question 1.5`                                 | `### Answer 1.5`                                                               | H3    |
 
 - Roman numerals become Arabic numbers: (i) → 1, (ii) → 2, (iv) → 4.
 - Part letters are lower case and joined with dots: `1.a`, never `1(a)`, `1A` or `1 a`.
@@ -46,31 +46,33 @@ Use `pdf/` for the originals, `markdown/` for text and solutions, and `png/` for
 
 ## 🧹 What to drop
 
-| From the OCR | Do this |
-| --- | --- |
-| `## Page N` blocks | remove; the questions carry the structure |
-| Page headers and footers (`Page 3 of 7`, module line) | remove |
-| `[End of Question N]`, `[END OF EXAM]` | remove |
-| Bullet glyphs (Word's symbol-font bullets, `o`, `▪`) | real nested markdown lists |
-| Bare `Q 1` labels under a question | remove |
-| "on the next page", "see page 7" | "below" |
-| Line breaks inside a sentence | join into one line |
+| From the OCR                                          | Do this                                   |
+|-------------------------------------------------------|-------------------------------------------|
+| `## Page N` blocks                                    | remove; the questions carry the structure |
+| Page headers and footers (`Page 3 of 7`, module line) | remove                                    |
+| `[End of Question N]`, `[END OF EXAM]`                | remove                                    |
+| Bullet glyphs (Word's symbol-font bullets, `o`, `▪`)  | real nested markdown lists                |
+| Bare `Q 1` labels under a question                    | remove                                    |
+| "on the next page", "see page 7"                      | "below"                                   |
+| Line breaks inside a sentence                         | join into one line                        |
 
 ## ✍️ Content
 
 - **Header (top of the file):** under the H1, a Moodler-style link table, then its icon and link definitions, then `---`:
 
   ```markdown
-  | File             | [![pdf] Exam paper][p-link] | [![url] Exam papers site][e-link] |
-  |------------------|-----------------------------|-----------------------------------|
-  |                  | [![md] Solution][s-link]    |                                   |
-  | **Modification** | Jul 10, 2024 - 12:17        |                                   |
-  |                  |                             |                                   |
+  | File             | [![pdf] Exam paper][p-link] | [![png]][png-link] | [![moodle]][m-link] |
+  |------------------|----------------------------|-------------------|--------------------|
+  |                  | [![md] Solution][s-link]    |                   |                    |
+  | **Modification** | Jul 10, 2024 - 12:17        |                   |                    |
+  |                  |                            |                   |                    |
   ```
 
-  - `p-link`: the PDF in `../pdf/`. `e-link`: the paper's own address on the exam papers site (from `_index/site-index.json`). `s-link`: the solution (in a solution file, `q-link`: "Questions only", back to the paper).
-  - **Modification** is the date the site lists for the PDF.
-  - Icons come from `https://the-moodler.github.io/assets/v/latest/` (`file-icons/p/pdf-16.png`, `file-icons/m/md-16.png`, `link-icons/url-16.png`).
+  - Use the edited `applied-scripting/markdown/2021-2022-applied-scripting-scrp09001-repeat-paper.md` and its `png/` counterpart as the templates. Keep the title, Created and Modification dates; put version links in the top File row. Keep existing solution or questions-only rows.
+  - `p-link` (or `o-link`): the original PDF. `png-link`: the full-page viewer in `../png/`. `m-link`: the original Moodle resource or folder. For exam-site papers, retain their original `[![url] Exam papers site][e-link]` source link. `s-link`: solution; `q-link`: questions only.
+  - PNG viewer headers link to the text Markdown (`md-link`), original PDF (`pdf-link`) and the same source site, preserving the original date metadata. Viewer images are separated by a blank line, `---`, and a blank line.
+  - Icons use `https://the-moodler.github.io/assets/v/latest/`: `file-icons/p/pdf-16.png`, `file-icons/p/png-16.png`, `file-icons/m/md-16.png`, and **`site-icons/moodle-16.png`** for Moodle. Use `link-icons/url-16.png` for an external site without a dedicated site icon.
+  - Run `python tools/pdf_pages_to_png.py --navigation-only` to refresh links and align every Markdown table using the existing Moodler formatter; `python tools/refresh_exam_markdown.py --check` checks that another run would leave files unchanged.
 - **Front page:** only `**Time Allowed:**` and `**Instructions:**` go under the header. Drop the university, sitting, module, programmes, year of study and examiners. Move the standard notices ("MAKE SURE YOU HAVE RECEIVED...", calculators, extra questions, requirements) to `## Exam Notices` at the bottom. Drop "There are no additional requirements for this paper."
 - **Code goes in backticks, never italics:** Java keywords (`abstract`, `private`, `static`, `true`), class, interface and method names (`MatchStickImpl`, `main()`), enum constants (`VENUS`, `MANSION`), packages (`java.lang`), and string values the question gives (`"Des Gibson"`, `"4MB"`). Use the class's real name from the UML even when the marking scheme misspells it (`QualityJournalism`, not *QualityJorrnalism*).
 - **Text is the paper's:** copy the wording exactly, apart from the backticks.
@@ -127,7 +129,7 @@ Use `pdf/` for the originals, `markdown/` for text and solutions, and `png/` for
 
 ## 📚 More reading
 
-| Doc | What's in it |
-| --- | --- |
-| [_index/index.md](_index/index.md) | Every folder on the exam papers site, with file counts and sizes |
-| [The Moodler's exam-papers README](../the-moodler/the-moodler-ts/exam-papers/README.md) | The extension and server that download the papers here |
+| Doc                                                                                     | What's in it                                                     |
+|-----------------------------------------------------------------------------------------|------------------------------------------------------------------|
+| [_index/index.md](_index/index.md)                                                      | Every folder on the exam papers site, with file counts and sizes |
+| [The Moodler's exam-papers README](../the-moodler/the-moodler-ts/exam-papers/README.md) | The extension and server that download the papers here           |

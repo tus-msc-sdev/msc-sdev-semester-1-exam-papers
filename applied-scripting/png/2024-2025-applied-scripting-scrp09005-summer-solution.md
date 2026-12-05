@@ -1,12 +1,17 @@
 # SCRP09005 Applied Scripting: Summer Examinations 2024/2025: Solution
 
-| File | Version |
-| --- | --- |
-| | [![pdf] Original PDF][pdf-link] |
-| | [![md] Markdown version][md-link] |
+| File        | [![md] SCRP09005-37759_Solutions_Summer_2024_2025][md-link] | [![pdf]][pdf-link] | [![moodle]][m-link] |
+|-------------|-------------------------------------------------------------|--------------------|---------------------|
+| **Author**  | molloyda                                                    |                    |                     |
+| **Created** | Feb 17, 2025 - 19:35:53                                     |                    |                     |
+|             |                                                             |                    |                     |
 
-[pdf]: https://the-moodler.github.io/assets/v/latest/file-icons/p/pdf-16.png
+<!-- Reusable icon and file link references -->
+
 [md]: https://the-moodler.github.io/assets/v/latest/file-icons/m/md-16.png
+[pdf]: https://the-moodler.github.io/assets/v/latest/file-icons/p/pdf-16.png
+[moodle]: https://the-moodler.github.io/assets/v/latest/site-icons/moodle-16.png
+[m-link]: <https://moodle.midlands.tus.ie/mod/folder/view.php?id=928527>
 [pdf-link]: <../pdf/2024-2025-applied-scripting-scrp09005-summer-solution.pdf>
 [md-link]: <../markdown/2024-2025-applied-scripting-scrp09005-summer-solution.md>
 

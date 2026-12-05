@@ -31,7 +31,7 @@
 | **Instructions** | Attempt any 3 questions. All questions carry equal marks. |
 
 > [!NOTE]
-> Worked answers: [the official solutions](173-scrp09001-29426-2021-2022-repeat-solutions-m-d928527.md), with corrections, and tested code in [../python/2021-2022-applied-scripting-scrp09001-repeat-solution.py](../python/2021-2022-applied-scripting-scrp09001-repeat-solution.py).
+> Worked answers: [the official solutions](2021-2022-applied-scripting-scrp09001-repeat-solution.md), with corrections, and tested code in [../python/2021-2022-applied-scripting-scrp09001-repeat-solution.py](../python/2021-2022-applied-scripting-scrp09001-repeat-solution.py).
 
 ---
 
@@ -112,7 +112,28 @@ Do another calculation (y/n)? n
 
 Figure 1-3: Sample Documentation from Part (b)
 
-![Figure 1-3: Sample documentation from Part (b)](images/scrp09001-29426-2021-2022-repeat-exam-m-d928527/p03-2.png)
+**`calc_ellipticity(a, c)`**
+
+Calculate the ellipticity of an oblate spheroid
+
+| Parameter | Type    | Description            |
+|-----------|---------|------------------------|
+| `a`       | `float` | The horizontal radius. |
+| `c`       | `float` | The vertical radius.   |
+
+**Returns:** `float` — The ellipticity.
+
+**`calc_surface_area(a, c, e)`**
+
+Calculate the surface area of an oblate spheroid
+
+| Parameter | Type    | Description            |
+|-----------|---------|------------------------|
+| `a`       | `float` | The horizontal radius. |
+| `c`       | `float` | The vertical radius.   |
+| `e`       | `float` | The ellipticity.       |
+
+**Returns:** `float` — The surface area.
 
 ## Question 2
 
@@ -122,9 +143,9 @@ A keyword cipher is a substitution cipher where the cipher alphabet is created b
 
 Figure 2-1: Cipher Alphabet using keyword "zealously"
 
-| alphabet            | a | b | c | d | e | f | g | h | i | j | k | l | m | n | o | p | q | r | s | t | u | v | w | x | y | z |
-|---------------------|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| **cipher alphabet** | z | e | a | l | o | u | s | y | b | c | d | f | g | h | i | j | k | m | n | p | q | r | t | v | w | x |
+| alphabet            | a   | b   | c   | d   | e   | f   | g   | h   | i   | j   | k   | l   | m   | n   | o   | p   | q   | r   | s   | t   | u   | v   | w   | x   | y   | z   |
+|---------------------|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|
+| **cipher alphabet** | z   | e   | a   | l   | o   | u   | s   | y   | b   | c   | d   | f   | g   | h   | i   | j   | k   | m   | n   | p   | q   | r   | t   | v   | w   | x   |
 
 Write a Python program which implements the keyword cipher, as follows:
 
@@ -140,10 +161,10 @@ Write a Python program which implements the keyword cipher, as follows:
 
   Figure 2-2: Creating the Cipher Alphabet
 
-  | index      | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
-  |------------|---|---|---|---|---|---|---|---|
-  | **letter** | a | b | c | d | e | f | g | h |
-  | **cipher** | z | e | a | l | o | u | s | y |
+  | index      | 0   | 1   | 2   | 3   | 4   | 5   | 6   | 7   |
+  |------------|-----|-----|-----|-----|-----|-----|-----|-----|
+  | **letter** | a   | b   | c   | d   | e   | f   | g   | h   |
+  | **cipher** | z   | e   | a   | l   | o   | u   | s   | y   |
 
 - Use a second counting loop to insert the remaining letters of the alphabet with the corresponding letter cipher, checking that the cipher letter isn't already in use;
 - Display the alphabet and the cipher alphabet.

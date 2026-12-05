@@ -1,15 +1,14 @@
 # SCRP09005 Applied Scripting: Winter Examinations 2023/2024: Solution
 
-| File        | [![pdf] SCRP09005-37758_2023_2024_Exam_Solutions][o-link] | [![moodle]][m-link] |
-|-------------|-----------------------------------------------------------|---------------------|
-| **Author**  | molloyda                                                  |                     |
-| **Created** | Nov 3, 2023 - 12:48:45                                    |                     |
-|             |                                                           |                     |
-| | [![png] Page images][png-link] | |
+| File        | [![pdf] SCRP09005-37758_2023_2024_Exam_Solutions][o-link] | [![png]][png-link] | [![moodle]][m-link] |
+|-------------|-----------------------------------------------------------|--------------------|---------------------|
+| **Author**  | molloyda                                                  |                    |                     |
+| **Created** | Nov 3, 2023 - 12:48:45                                    |                    |                     |
+|             |                                                           |                    |                     |
 
 <!-- Reusable icon and file link references -->
 
-[moodle]: https://the-moodler.github.io/assets/v/latest/link-icons/moodle-16.png
+[moodle]: https://the-moodler.github.io/assets/v/latest/site-icons/moodle-16.png
 [pdf]: https://the-moodler.github.io/assets/v/latest/file-icons/p/pdf-16.png
 
 [m-link]: <https://moodle.midlands.tus.ie/mod/folder/view.php?id=928527>
@@ -24,13 +23,13 @@
 > [!NOTE]
 > The answers are the examiners' official solutions as printed, under each question, with corrections and study notes added where the official code is wrong or doesn't run.
 > Tested, corrected versions: [../python/2023-2024-applied-scripting-scrp09005-winter-solution.py](../python/2023-2024-applied-scripting-scrp09005-winter-solution.py).
-> The paper on its own: [179-scrp09005-37758-2023-2024-exam](179-scrp09005-37758-2023-2024-exam-m-d928527.md).
+> The paper on its own: [179-scrp09005-37758-2023-2024-exam](2023-2024-applied-scripting-scrp09005-winter-paper.md).
 
 > [!TIP]
 > The code below is the official solution as printed, indentation restored. Where it doesn't run, gives the wrong answer or answers a different question, a **Correction** follows it. Corrected, tested versions of every answer are in [../python/2023-2024-applied-scripting-scrp09005-winter-solution.py](../python/2023-2024-applied-scripting-scrp09005-winter-solution.py). They reproduce the paper's sample outputs, including Question 2's birthday table, from the module's own `happiness.csv` and `earthquakes.log`.
 
 > [!WARNING]
-> The official Question 2 solution is for a different question: it manages *subscriptions* and *renewal dates* where the paper asks for *birthdays*. It's the [Autumn repeat 2023/24](180-scrp09005-37758-2023-2024-repeat-exam-m-d928527.md) paper's Question 2, and this paper's birthdays program was printed in [that paper's solutions](181-scrp09005-37758-2023-2024-repeat-solutions-m-d928527.md#answer-2): the two answers were swapped. See also the [corrected Question 2](#q-2-corrected).
+> The official Question 2 solution is for a different question: it manages *subscriptions* and *renewal dates* where the paper asks for *birthdays*. It's the [Autumn repeat 2023/24](2023-2024-applied-scripting-scrp09005-repeat-paper.md) paper's Question 2, and this paper's birthdays program was printed in [that paper's solutions](2023-2024-applied-scripting-scrp09005-repeat-solution.md#answer-2): the two answers were swapped. See also the [corrected Question 2](#q-2-corrected).
 
 ## Exam Paper Details
 
@@ -38,7 +37,7 @@
 **Winter Examinations 2023/2024**
 
 |                  |                                                      |
-| ---------------- | ---------------------------------------------------- |
+|------------------|------------------------------------------------------|
 | **Module**       | SCRP09005-37758 - Applied Scripting                  |
 | **Time allowed** | 2 Hours                                              |
 | **Instructions** | Answer 3 questions. All questions carry equal marks. |
@@ -170,14 +169,14 @@ For Part (c) you may only import the pytest module and the functions from Part (
 **1.** Write PyTest unit tests for the function in Part (a)(i), with the following inputs:
 
 | Phrase                                    |
-| ----------------------------------------- |
+|-------------------------------------------|
 | The quick brown fox jumps over a lazy dog |
 | The quick brown fox jumps over a dog      |
 
 **2.** Write PyTest unit tests for the function in Part (a)(ii), with the following inputs:
 
 | Phrase                           | Check if Perfect?        |
-| -------------------------------- | ------------------------ |
+|----------------------------------|--------------------------|
 | Rats live on no evil star        | True                     |
 | A man, a plan, a canal - Panama! | True                     |
 | A man, a plan, a canal - Panama! | False                    |
@@ -487,7 +486,7 @@ The file `happiness.csv` is a comma-separated-values file containing data for ea
 Figure 3-1: Excerpt of the happiness.csv file
 
 | Country     | Region                          | Happiness | Economy |
-| ----------- | ------------------------------- | --------- | ------- |
+|-------------|---------------------------------|-----------|---------|
 | Afghanistan | Southern Asia                   | 3.575     | 0.31982 |
 | Albania     | Central and Eastern Europe      | 4.959     | 0.87867 |
 | Algeria     | Middle East and Northern Africa | 5.605     | 0.93929 |
@@ -497,7 +496,7 @@ Figure 3-1: Excerpt of the happiness.csv file
 It contains 4 columns, as follows:
 
 | Column    | Meaning                                                        |
-| --------- | -------------------------------------------------------------- |
+|-----------|----------------------------------------------------------------|
 | Country   | The name of the country                                        |
 | Region    | The region to which the country belongs                        |
 | Happiness | The happiness score for the country                            |
@@ -786,4 +785,4 @@ print("Location with most earthquakes:", max_location, "with",
 
 ## Appendices
 
-Pages 9-16 of the paper are the module's standard reference appendices: string methods and functions, the `string` module, `random`, list/dict methods and `shelve`, `datetime`, Matplotlib, and regular expressions with the `re` module. The current copy is the [Applied Scripting exam appendix](../165-as-2026-27-exam-appendix-m-r928521.md).
+Pages 9-16 of the paper are the module's standard reference appendices: string methods and functions, the `string` module, `random`, list/dict methods and `shelve`, `datetime`, Matplotlib, and regular expressions with the `re` module. The current copy is the [Applied Scripting exam appendix](2026-2027-applied-scripting-scrp09005-exam-appendix.md).

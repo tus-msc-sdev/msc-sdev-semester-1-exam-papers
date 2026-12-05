@@ -1,14 +1,13 @@
 # SCRP09005 Applied Scripting: Semester 2 Sample Question 1 2024/2025: Solution
 
-| File        | [![pdf] AS_2024_25_S2_SampleQuestion1][o-link] | [![moodle]][m-link] |
-|-------------|------------------------------------------------|---------------------|
-| **Created** | Mar 31, 2025 - 08:34:41                        |                     |
-|             |                                                |                     |
-| | [![png] Page images][png-link] | |
+| File        | [![pdf] AS_2024_25_S2_SampleQuestion1][o-link] | [![png]][png-link] | [![moodle]][m-link] |
+|-------------|------------------------------------------------|--------------------|---------------------|
+| **Created** | Mar 31, 2025 - 08:34:41                        |                    |                     |
+|             |                                                |                    |                     |
 
 <!-- Reusable icon and file link references -->
 
-[moodle]: https://the-moodler.github.io/assets/v/latest/link-icons/moodle-16.png
+[moodle]: https://the-moodler.github.io/assets/v/latest/site-icons/moodle-16.png
 [pdf]: https://the-moodler.github.io/assets/v/latest/file-icons/p/pdf-16.png
 
 [m-link]: <https://moodle.midlands.tus.ie/mod/folder/view.php?id=928527>
@@ -24,7 +23,7 @@
 
 **Applied Scripting 2024/2025, Semester 2 - Sample Question 1**
 
-There's no official solution for this sample question; a worked, tested answer follows the question, and is also in [../python/2024-2025-applied-scripting-scrp09005-sample-question-1-solution.py](../python/2024-2025-applied-scripting-scrp09005-sample-question-1-solution.py). The same IMO number question, with an official solution, is Question 1 of the [Winter 2024/2025 exam](184-scrp09005-37758-exam-winter-2024-2025-m-d928527.md).
+There's no official solution for this sample question; a worked, tested answer follows the question, and is also in [../python/2024-2025-applied-scripting-scrp09005-sample-question-1-solution.py](../python/2024-2025-applied-scripting-scrp09005-sample-question-1-solution.py). The same IMO number question, with an official solution, is Question 1 of the [Winter 2024/2025 exam](2024-2025-applied-scripting-scrp09005-winter-paper.md).
 
 ---
 
@@ -109,14 +108,14 @@ For Part (b) you may only import pytest and the functions from Part (a), and not
 **1.** Write PyTest unit tests for the function in Part (a)(i), with the following inputs and expected outputs:
 
 | Input       | Expected Output |
-| ----------- | --------------- |
+|-------------|-----------------|
 | `"9074729"` | `True`          |
 | `"9074728"` | `False`         |
 
 **2.** Write PyTest unit tests for the function in Part (a)(ii), with the following inputs and expected outputs:
 
 | Input           | Expected Output |
-| --------------- | --------------- |
+|-----------------|-----------------|
 | `"IMO9074729"`  | `True`          |
 | `"IMO9074728"`  | `False`         |
 | `"IMO19074729"` | `False`         |

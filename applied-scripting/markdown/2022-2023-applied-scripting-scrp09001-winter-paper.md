@@ -1,15 +1,14 @@
 # SCRP09001 Applied Scripting Languages: Winter Examinations 2022/2023
 
-| File        | [![pdf] SCRP09001-29426_2022_2023_Exam][o-link] | [![moodle]][m-link] |
-|-------------|-------------------------------------------------|---------------------|
-| **Author**  | molloyda                                        |                     |
-| **Created** | Nov 6, 2023 - 10:26:04                          |                     |
-|             |                                                 |                     |
-| | [![png] Page images][png-link] | |
+| File        | [![pdf] SCRP09001-29426_2022_2023_Exam][o-link] | [![png]][png-link] | [![moodle]][m-link] |
+|-------------|-------------------------------------------------|--------------------|---------------------|
+| **Author**  | molloyda                                        |                    |                     |
+| **Created** | Nov 6, 2023 - 10:26:04                          |                    |                     |
+|             |                                                 |                    |                     |
 
 <!-- Reusable icon and file link references -->
 
-[moodle]: https://the-moodler.github.io/assets/v/latest/link-icons/moodle-16.png
+[moodle]: https://the-moodler.github.io/assets/v/latest/site-icons/moodle-16.png
 [pdf]: https://the-moodler.github.io/assets/v/latest/file-icons/p/pdf-16.png
 
 [m-link]: <https://moodle.midlands.tus.ie/mod/folder/view.php?id=928527>
@@ -27,14 +26,14 @@
 **Winter Examinations 2022/2023**
 
 |                  |                                                                    |
-| ---------------- | ------------------------------------------------------------------ |
+|------------------|--------------------------------------------------------------------|
 | **Module**       | SCRP09001-29426 - Applied Scripting Languages                      |
 | **Examiners**    | Mr. Cormac Mac Giolla Éain (Internal), Dr. Nadia Kanwal (External) |
 | **Time allowed** | 2 Hours                                                            |
 | **Instructions** | Answer 3 questions. All questions carry equal marks.               |
 
 > [!NOTE]
-> Worked answers: [the official solutions](174-scrp09001-29426-2022-2023-exam-solutions-m-d928527.md), with corrections, and tested code in [../python/2022-2023-applied-scripting-scrp09001-winter-solution.py](../python/2022-2023-applied-scripting-scrp09001-winter-solution.py).
+> Worked answers: [the official solutions](2022-2023-applied-scripting-scrp09001-winter-solution.md), with corrections, and tested code in [../python/2022-2023-applied-scripting-scrp09001-winter-solution.py](../python/2022-2023-applied-scripting-scrp09001-winter-solution.py).
 
 ---
 
@@ -72,7 +71,7 @@ Write a Python program which repeatedly inputs usernames and validates them usin
 In a separate file, write PyTest unit tests for the function in part (a), as follows:
 
 | Username                            | Valid? |
-| ----------------------------------- | ------ |
+|-------------------------------------|--------|
 | jbloggs                             | Yes    |
 | Bloggs2022                          | Yes    |
 | Joe_Bloggs1990                      | Yes    |
@@ -131,7 +130,7 @@ The file `insurance.csv` is a comma-separated-values file containing information
 Figure 3-1: Excerpt of insurance.csv
 
 | age | smoker | region    | charges   |
-| --- | ------ | --------- | --------- |
+|-----|--------|-----------|-----------|
 | 19  | yes    | southwest | 16884.924 |
 | 18  | no     | southeast | 1725.5523 |
 | 28  | no     | southeast | 4449.462  |
@@ -139,7 +138,7 @@ Figure 3-1: Excerpt of insurance.csv
 It contains 4 columns, as follows:
 
 | Column  | Meaning                                     |
-| ------- | ------------------------------------------- |
+|---------|---------------------------------------------|
 | age     | The customer's age                          |
 | smoker  | Whether or not the customer is a smoker     |
 | region  | The region where the customer lives         |
@@ -252,4 +251,4 @@ Airlines are identified by a two-letter code, e.g. `WN`. Write a Python program 
 
 ## Appendices
 
-Pages 7-12 of the paper are the module's reference appendices "for Python version 3.8": string methods and functions, the `string` module, `random`, list/dict methods, Matplotlib, and regular expressions with the `re` module. The current copy is the [Applied Scripting exam appendix](../165-as-2026-27-exam-appendix-m-r928521.md).
+Pages 7-12 of the paper are the module's reference appendices "for Python version 3.8": string methods and functions, the `string` module, `random`, list/dict methods, Matplotlib, and regular expressions with the `re` module. The current copy is the [Applied Scripting exam appendix](2026-2027-applied-scripting-scrp09005-exam-appendix.md).

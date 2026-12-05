@@ -1,11 +1,10 @@
 # SFTW09055-29468 Object Oriented Programming I: Winter Examinations 2023/2024
 
-| File             | [![pdf] Exam paper][p-link] | [![url] Exam papers site][e-link] |
-|------------------|-----------------------------|-----------------------------------|
-|                  | [![md] Solution][s-link]    |                                   |
-| **Modification** | Jul 10, 2024 - 12:17        |                                   |
-|                  |                             |                                   |
-| | [![png] Page images][png-link] | |
+| File             | [![pdf] Exam paper][p-link] | [![png]][png-link] | [![url] Exam papers site][e-link] |
+|------------------|-----------------------------|--------------------|-----------------------------------|
+|                  | [![md] Solution][s-link]    |                    |                                   |
+| **Modification** | Jul 10, 2024 - 12:17        |                    |                                   |
+|                  |                             |                    |                                   |
 
 <!-- Reusable icon and file link references -->
 
@@ -52,19 +51,19 @@ Name is The Huffington Post whose editor is Tara Lee - Quality Journalism
 
 **Marking Scheme:**
 
-| Part                                       | Marks |
-|:-------------------------------------------|------:|
-| **`NewsMedia` interface**                  | **1** |
-| **`QualityJournalism` interface**          | **1** |
-| **`Online` class**                         | **3** |
-| **`Blog` class**                           | **3** |
-| **`SubscriptionService` class**            | **3** |
-| **`Print` class**                          | **3** |
-| **`Broadsheet` class**                     | **3** |
-| **`Tabloid` class**                        | **3** |
-| **`NewsPortal` class**                     | **5** |
-| *`main()` method*                          | *2*   |
-| *`processNewsMedia(ArrayList)` method*     | *3*   |
+| Part                                   | Marks |
+|:---------------------------------------|------:|
+| **`NewsMedia` interface**              | **1** |
+| **`QualityJournalism` interface**      | **1** |
+| **`Online` class**                     | **3** |
+| **`Blog` class**                       | **3** |
+| **`SubscriptionService` class**        | **3** |
+| **`Print` class**                      | **3** |
+| **`Broadsheet` class**                 | **3** |
+| **`Tabloid` class**                    | **3** |
+| **`NewsPortal` class**                 | **5** |
+| *`main()` method*                      |   *2* |
+| *`processNewsMedia(ArrayList)` method* |   *3* |
 
 **UML diagram** (package `postgrad.oop1`):
 
@@ -219,20 +218,20 @@ Notes on the diagram:
 
 **Marking Scheme:**
 
-| Part                                  | Marks |
-|:--------------------------------------|------:|
-| **`MatchStick` interface**            | **1** |
-| **`BoxOfMatches` class**              | **8** |
-| *`MatchStickImpl` class*              | *6*   |
-| *`buyBox()` method*                   | *2*   |
-| **`Planet` enum**                     | **8** |
-| *Declaration of constants*            | *3*   |
-| *Constructor + methods*               | *5*   |
-| **`Question2` class**                 | **8** |
-| *`enums()` method*                    | *2*   |
-| *`habitable(Planet)` method*          | *3*   |
-| *`innerClasses()` method*             | *3*   |
-| *note: no marks for `main()` method*  |       |
+| Part                                 | Marks |
+|:-------------------------------------|------:|
+| **`MatchStick` interface**           | **1** |
+| **`BoxOfMatches` class**             | **8** |
+| *`MatchStickImpl` class*             |   *6* |
+| *`buyBox()` method*                  |   *2* |
+| **`Planet` enum**                    | **8** |
+| *Declaration of constants*           |   *3* |
+| *Constructor + methods*              |   *5* |
+| **`Question2` class**                | **8** |
+| *`enums()` method*                   |   *2* |
+| *`habitable(Planet)` method*         |   *3* |
+| *`innerClasses()` method*            |   *3* |
+| *note: no marks for `main()` method* |       |
 
 ## Question 3 [25 Marks]
 

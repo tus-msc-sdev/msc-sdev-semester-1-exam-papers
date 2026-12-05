@@ -1,11 +1,10 @@
 # SFTW09055-29468 Object Oriented Programming I: Winter Examinations 2025/2026
 
-| File             | [![pdf] Exam paper][p-link] | [![url] Exam papers site][e-link] |
-|------------------|-----------------------------|-----------------------------------|
-|                  | [![md] Solution][s-link]    |                                   |
-| **Modification** | Apr 22, 2026 - 11:01        |                                   |
-|                  |                             |                                   |
-| | [![png] Page images][png-link] | |
+| File             | [![pdf] Exam paper][p-link] | [![png]][png-link] | [![url] Exam papers site][e-link] |
+|------------------|-----------------------------|--------------------|-----------------------------------|
+|                  | [![md] Solution][s-link]    |                    |                                   |
+| **Modification** | Apr 22, 2026 - 11:01        |                    |                                   |
+|                  |                             |                    |                                   |
 
 <!-- Reusable icon and file link references -->
 
@@ -539,19 +538,19 @@ Brand is Nova.
 
 **Marking Scheme:**
 
-| Part                                 | Marks |
-|:-------------------------------------|------:|
-| **`TableItem` interface**            | **1** |
-| **`Drinkable` interface**            | **1** |
-| **`Cutlery` class**                  | **3** |
-| **`Knife` class**                    | **2** |
-| **`Fork` class**                     | **2** |
-| **`Delph` class**                    | **3** |
-| **`Saucer` class**                   | **2** |
-| **`Cup` class**                      | **2** |
-| **`DiningRoom` class**               | **9** |
-| *`main()` method*                    | *4*   |
-| *`processItems(ArrayList)` method*   | *5*   |
+| Part                               | Marks |
+|:-----------------------------------|------:|
+| **`TableItem` interface**          | **1** |
+| **`Drinkable` interface**          | **1** |
+| **`Cutlery` class**                | **3** |
+| **`Knife` class**                  | **2** |
+| **`Fork` class**                   | **2** |
+| **`Delph` class**                  | **3** |
+| **`Saucer` class**                 | **2** |
+| **`Cup` class**                    | **2** |
+| **`DiningRoom` class**             | **9** |
+| *`main()` method*                  |   *4* |
+| *`processItems(ArrayList)` method* |   *5* |
 
 **UML diagram** (package `dining_room`):
 

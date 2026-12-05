@@ -1,11 +1,10 @@
 # SFTW09055-29468 Object Oriented Programming I: Winter Examinations 2025/2026: Solution
 
-| File             | [![pdf] Exam paper][p-link]    | [![url] Exam papers site][e-link] |
-|------------------|--------------------------------|-----------------------------------|
-|                  | [![md] Questions only][q-link] |                                   |
-| **Modification** | Apr 22, 2026 - 11:01           |                                   |
-|                  |                                |                                   |
-| | [![png] Page images][png-link] | |
+| File             | [![pdf] Exam paper][p-link]    | [![png]][png-link] | [![url] Exam papers site][e-link] |
+|------------------|--------------------------------|--------------------|-----------------------------------|
+|                  | [![md] Questions only][q-link] |                    |                                   |
+| **Modification** | Apr 22, 2026 - 11:01           |                    |                                   |
+|                  |                                |                    |                                   |
 
 <!-- Reusable icon and file link references -->
 
@@ -697,19 +696,19 @@ Brand is Nova.
 
 **Marking Scheme:**
 
-| Part                                 | Marks |
-|:-------------------------------------|------:|
-| **`TableItem` interface**            | **1** |
-| **`Drinkable` interface**            | **1** |
-| **`Cutlery` class**                  | **3** |
-| **`Knife` class**                    | **2** |
-| **`Fork` class**                     | **2** |
-| **`Delph` class**                    | **3** |
-| **`Saucer` class**                   | **2** |
-| **`Cup` class**                      | **2** |
-| **`DiningRoom` class**               | **9** |
-| *`main()` method*                    | *4*   |
-| *`processItems(ArrayList)` method*   | *5*   |
+| Part                               | Marks |
+|:-----------------------------------|------:|
+| **`TableItem` interface**          | **1** |
+| **`Drinkable` interface**          | **1** |
+| **`Cutlery` class**                | **3** |
+| **`Knife` class**                  | **2** |
+| **`Fork` class**                   | **2** |
+| **`Delph` class**                  | **3** |
+| **`Saucer` class**                 | **2** |
+| **`Cup` class**                    | **2** |
+| **`DiningRoom` class**             | **9** |
+| *`main()` method*                  |   *4* |
+| *`processItems(ArrayList)` method* |   *5* |
 
 **UML diagram** (package `dining_room`):
 
@@ -931,14 +930,14 @@ Compare and contrast mutable and immutable types.
 
 A **mutable** type is one whose state can change after the object is created. An **immutable** type is one whose state is fixed once the constructor finishes: any "change" makes a new object instead.
 
-| | Mutable | Immutable |
-| --- | --- | --- |
-| State after construction | can change (setters, `append()`, `add()`) | never changes |
-| "Changing" it | alters the same object | returns a new object |
-| Examples | `StringBuilder`, `ArrayList`, `java.util.Date`, most classes with setters | `String`, `Integer` and the other wrappers, `LocalDate`, records |
-| Sharing between references or threads | risky: one holder can change it under the others | safe: no one can change it, so no locking is needed |
-| As a `HashMap` key or in a `HashSet` | risky: its hash code can change after it's stored | safe: its hash code never changes |
-| Cost | cheap to change in place | each change creates a new object (more garbage) |
+|                                       | Mutable                                                                   | Immutable                                                        |
+|---------------------------------------|---------------------------------------------------------------------------|------------------------------------------------------------------|
+| State after construction              | can change (setters, `append()`, `add()`)                                 | never changes                                                    |
+| "Changing" it                         | alters the same object                                                    | returns a new object                                             |
+| Examples                              | `StringBuilder`, `ArrayList`, `java.util.Date`, most classes with setters | `String`, `Integer` and the other wrappers, `LocalDate`, records |
+| Sharing between references or threads | risky: one holder can change it under the others                          | safe: no one can change it, so no locking is needed              |
+| As a `HashMap` key or in a `HashSet`  | risky: its hash code can change after it's stored                         | safe: its hash code never changes                                |
+| Cost                                  | cheap to change in place                                                  | each change creates a new object (more garbage)                  |
 
 To make a class immutable: make the class `final` (or its constructor `private`), make every field `private final`, provide no setters, and make defensive copies of any mutable objects passed in or handed out.
 
@@ -1089,12 +1088,12 @@ public class MethodRefDemo {
 
 **Lambdas compared with method references:**
 
-| | Lambda expression | Method reference |
-| --- | --- | --- |
-| Form | `(params) -> body` | `Target::method` |
+|             | Lambda expression                                          | Method reference                                                                    |
+|-------------|------------------------------------------------------------|-------------------------------------------------------------------------------------|
+| Form        | `(params) -> body`                                         | `Target::method`                                                                    |
 | Can contain | any logic: several statements, conditions, extra arguments | exactly one call to an existing method, with the parameters passed straight through |
-| Readability | clear for short custom logic | clearer when a well-named method already does the job |
-| Example | `s -> s.length() > 3` (no method does this alone) | `String::isEmpty` |
+| Readability | clear for short custom logic                               | clearer when a well-named method already does the job                               |
+| Example     | `s -> s.length() > 3` (no method does this alone)          | `String::isEmpty`                                                                   |
 
 Every method reference can be written as a lambda, but not every lambda can be written as a method reference: `s -> s.substring(1)` has an extra argument (1), so it has no method reference form.
 

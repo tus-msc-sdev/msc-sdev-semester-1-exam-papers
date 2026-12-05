@@ -1,12 +1,16 @@
 # SFTW09055-29468 Object Oriented Programming I: Winter Examinations 2024/2025
 
-| File | Version |
-| --- | --- |
-| | [![pdf] Original PDF][pdf-link] |
-| | [![md] Markdown version][md-link] |
+| File             | [![md] Exam paper][md-link] | [![pdf]][pdf-link] | [![url] Exam papers site][e-link] |
+|------------------|-----------------------------|--------------------|-----------------------------------|
+| **Modification** | Jul 3, 2025 - 10:36         |                    |                                   |
+|                  |                             |                    |                                   |
 
-[pdf]: https://the-moodler.github.io/assets/v/latest/file-icons/p/pdf-16.png
+<!-- Reusable icon and file link references -->
+
 [md]: https://the-moodler.github.io/assets/v/latest/file-icons/m/md-16.png
+[pdf]: https://the-moodler.github.io/assets/v/latest/file-icons/p/pdf-16.png
+[url]: https://the-moodler.github.io/assets/v/latest/link-icons/url-16.png
+[e-link]: <https://exat-tus-ie.ezproxy.tus.ie/exam_papers/Exam%20Papers/Engineering/MSc%20Software%20Design%20with%20Cloud%20Native%20Computing/MSc%20in%20Software%20Design%20with%20Cloud%20Native%20Computing%202024-2025%20Sem%201/Winter/SFTW09055-29468%20-%20Object%20Oriented%20Programming%20I.pdf>
 [pdf-link]: <../pdf/2024-2025-object-oriented-programming-i-sftw09055-paper.pdf>
 [md-link]: <../markdown/2024-2025-object-oriented-programming-i-sftw09055-paper.md>
 

@@ -1,15 +1,14 @@
 # SCRP09005 Applied Scripting: Summer Examinations 2024/2025: Solution
 
-| File        | [![pdf] SCRP09005-37759_Solutions_Summer_2024_2025][o-link] | [![moodle]][m-link] |
-|-------------|-------------------------------------------------------------|---------------------|
-| **Author**  | molloyda                                                    |                     |
-| **Created** | Feb 17, 2025 - 19:35:53                                     |                     |
-|             |                                                             |                     |
-| | [![png] Page images][png-link] | |
+| File        | [![pdf] SCRP09005-37759_Solutions_Summer_2024_2025][o-link] | [![png]][png-link] | [![moodle]][m-link] |
+|-------------|-------------------------------------------------------------|--------------------|---------------------|
+| **Author**  | molloyda                                                    |                    |                     |
+| **Created** | Feb 17, 2025 - 19:35:53                                     |                    |                     |
+|             |                                                             |                    |                     |
 
 <!-- Reusable icon and file link references -->
 
-[moodle]: https://the-moodler.github.io/assets/v/latest/link-icons/moodle-16.png
+[moodle]: https://the-moodler.github.io/assets/v/latest/site-icons/moodle-16.png
 [pdf]: https://the-moodler.github.io/assets/v/latest/file-icons/p/pdf-16.png
 
 [m-link]: <https://moodle.midlands.tus.ie/mod/folder/view.php?id=928527>
@@ -24,7 +23,7 @@
 > [!NOTE]
 > The answers are the examiners' official solutions as printed, under each question, with corrections and study notes added where the official code is wrong or doesn't run.
 > Tested, corrected versions: [../python/2024-2025-applied-scripting-scrp09005-summer-solution.py](../python/2024-2025-applied-scripting-scrp09005-summer-solution.py).
-> The paper on its own: [188-scrp09005-37759-exam-summer-2024-2025](188-scrp09005-37759-exam-summer-2024-2025-m-d928527.md).
+> The paper on its own: [188-scrp09005-37759-exam-summer-2024-2025](2024-2025-applied-scripting-scrp09005-summer-paper.md).
 
 > [!TIP]
 > The code below is the official solution as printed, indentation restored, with its marking scheme. Where it doesn't run or gives the wrong answer, a **Correction** follows it. Corrected, tested versions of every answer are in [../python/2024-2025-applied-scripting-scrp09005-summer-solution.py](../python/2024-2025-applied-scripting-scrp09005-summer-solution.py). They reproduce the paper's sample outputs from the module's own `net_data.csv` and `access.log`.
@@ -35,7 +34,7 @@
 **Summer Examinations 2024/2025**
 
 |                  |                                                      |
-| ---------------- | ---------------------------------------------------- |
+|------------------|------------------------------------------------------|
 | **Module**       | SCRP09005-37759 - Applied Scripting                  |
 | **Time allowed** | 2 Hours                                              |
 | **Instructions** | Answer 3 questions. All questions carry equal marks. |
@@ -124,7 +123,7 @@ For Part (c) you may only import pytest and the functions from Part (a), and not
 **1.** Write PyTest unit tests for the function in Part (a)(i), with the following inputs and expected outputs:
 
 | Input         | Expected Output |
-| ------------- | --------------- |
+|---------------|-----------------|
 | `"030640615"` | `'2'`           |
 | `"567725696"` | `'X'`           |
 | `"134524298"` | `'0'`           |
@@ -132,7 +131,7 @@ For Part (c) you may only import pytest and the functions from Part (a), and not
 **2.** Write PyTest unit tests for the function in Part (a)(ii), with the following inputs and expected outputs:
 
 | Input           | Expected Output |
-| --------------- | --------------- |
+|-----------------|-----------------|
 | `"0306406152"`  | `True`          |
 | `"10306406152"` | `False`         |
 | `"567725696Y"`  | `False`         |
@@ -179,7 +178,7 @@ Write a Python program which uses `perf_counter()` to measure and display the ex
 **Fig 1: Example of the ISBN-10 Check Character Calculation** - valid, but fictitious ISBN-10: `0306406152`
 
 | Value | Position | Weighting           | Result      |
-| ----- | -------- | ------------------- | ----------- |
+|-------|----------|---------------------|-------------|
 | 0     | 1        | 10                  | 0 * 10 = 10 |
 | 3     | 2        | 9                   | 3 * 9 = 27  |
 | 0     | 3        | 8                   | 0 * 8 = 0   |
@@ -290,12 +289,39 @@ Write a Python function which takes three parameters representing a plaintext me
 
 Fig 2.1: Vigenère Table
 
-![Fig 2.1: Vigenère Table](images/scrp09005-37759-exam-summer-2024-2025-m-d928527/p05-1.png)
+| Key / plaintext | A   | B   | C   | D   | E   | F   | G   | H   | I   | J   | K   | L   | M   | N   | O   | P   | Q   | R   | S   | T   | U   | V   | W   | X   | Y   | Z   |
+|-----------------|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|
+| A               | A   | B   | C   | D   | E   | F   | G   | H   | I   | J   | K   | L   | M   | N   | O   | P   | Q   | R   | S   | T   | U   | V   | W   | X   | Y   | Z   |
+| B               | B   | C   | D   | E   | F   | G   | H   | I   | J   | K   | L   | M   | N   | O   | P   | Q   | R   | S   | T   | U   | V   | W   | X   | Y   | Z   | A   |
+| C               | C   | D   | E   | F   | G   | H   | I   | J   | K   | L   | M   | N   | O   | P   | Q   | R   | S   | T   | U   | V   | W   | X   | Y   | Z   | A   | B   |
+| D               | D   | E   | F   | G   | H   | I   | J   | K   | L   | M   | N   | O   | P   | Q   | R   | S   | T   | U   | V   | W   | X   | Y   | Z   | A   | B   | C   |
+| E               | E   | F   | G   | H   | I   | J   | K   | L   | M   | N   | O   | P   | Q   | R   | S   | T   | U   | V   | W   | X   | Y   | Z   | A   | B   | C   | D   |
+| F               | F   | G   | H   | I   | J   | K   | L   | M   | N   | O   | P   | Q   | R   | S   | T   | U   | V   | W   | X   | Y   | Z   | A   | B   | C   | D   | E   |
+| G               | G   | H   | I   | J   | K   | L   | M   | N   | O   | P   | Q   | R   | S   | T   | U   | V   | W   | X   | Y   | Z   | A   | B   | C   | D   | E   | F   |
+| H               | H   | I   | J   | K   | L   | M   | N   | O   | P   | Q   | R   | S   | T   | U   | V   | W   | X   | Y   | Z   | A   | B   | C   | D   | E   | F   | G   |
+| I               | I   | J   | K   | L   | M   | N   | O   | P   | Q   | R   | S   | T   | U   | V   | W   | X   | Y   | Z   | A   | B   | C   | D   | E   | F   | G   | H   |
+| J               | J   | K   | L   | M   | N   | O   | P   | Q   | R   | S   | T   | U   | V   | W   | X   | Y   | Z   | A   | B   | C   | D   | E   | F   | G   | H   | I   |
+| K               | K   | L   | M   | N   | O   | P   | Q   | R   | S   | T   | U   | V   | W   | X   | Y   | Z   | A   | B   | C   | D   | E   | F   | G   | H   | I   | J   |
+| L               | L   | M   | N   | O   | P   | Q   | R   | S   | T   | U   | V   | W   | X   | Y   | Z   | A   | B   | C   | D   | E   | F   | G   | H   | I   | J   | K   |
+| M               | M   | N   | O   | P   | Q   | R   | S   | T   | U   | V   | W   | X   | Y   | Z   | A   | B   | C   | D   | E   | F   | G   | H   | I   | J   | K   | L   |
+| N               | N   | O   | P   | Q   | R   | S   | T   | U   | V   | W   | X   | Y   | Z   | A   | B   | C   | D   | E   | F   | G   | H   | I   | J   | K   | L   | M   |
+| O               | O   | P   | Q   | R   | S   | T   | U   | V   | W   | X   | Y   | Z   | A   | B   | C   | D   | E   | F   | G   | H   | I   | J   | K   | L   | M   | N   |
+| P               | P   | Q   | R   | S   | T   | U   | V   | W   | X   | Y   | Z   | A   | B   | C   | D   | E   | F   | G   | H   | I   | J   | K   | L   | M   | N   | O   |
+| Q               | Q   | R   | S   | T   | U   | V   | W   | X   | Y   | Z   | A   | B   | C   | D   | E   | F   | G   | H   | I   | J   | K   | L   | M   | N   | O   | P   |
+| R               | R   | S   | T   | U   | V   | W   | X   | Y   | Z   | A   | B   | C   | D   | E   | F   | G   | H   | I   | J   | K   | L   | M   | N   | O   | P   | Q   |
+| S               | S   | T   | U   | V   | W   | X   | Y   | Z   | A   | B   | C   | D   | E   | F   | G   | H   | I   | J   | K   | L   | M   | N   | O   | P   | Q   | R   |
+| T               | T   | U   | V   | W   | X   | Y   | Z   | A   | B   | C   | D   | E   | F   | G   | H   | I   | J   | K   | L   | M   | N   | O   | P   | Q   | R   | S   |
+| U               | U   | V   | W   | X   | Y   | Z   | A   | B   | C   | D   | E   | F   | G   | H   | I   | J   | K   | L   | M   | N   | O   | P   | Q   | R   | S   | T   |
+| V               | V   | W   | X   | Y   | Z   | A   | B   | C   | D   | E   | F   | G   | H   | I   | J   | K   | L   | M   | N   | O   | P   | Q   | R   | S   | T   | U   |
+| W               | W   | X   | Y   | Z   | A   | B   | C   | D   | E   | F   | G   | H   | I   | J   | K   | L   | M   | N   | O   | P   | Q   | R   | S   | T   | U   | V   |
+| X               | X   | Y   | Z   | A   | B   | C   | D   | E   | F   | G   | H   | I   | J   | K   | L   | M   | N   | O   | P   | Q   | R   | S   | T   | U   | V   | W   |
+| Y               | Y   | Z   | A   | B   | C   | D   | E   | F   | G   | H   | I   | J   | K   | L   | M   | N   | O   | P   | Q   | R   | S   | T   | U   | V   | W   | X   |
+| Z               | Z   | A   | B   | C   | D   | E   | F   | G   | H   | I   | J   | K   | L   | M   | N   | O   | P   | Q   | R   | S   | T   | U   | V   | W   | X   | Y   |
 
 Fig 2.2: Excerpt of dictionary representing the Vigenère Table
 
 | Key | Type | Size | Value                      |
-| --- | ---- | ---- | -------------------------- |
+|-----|------|------|----------------------------|
 | A   | str  | 26   | ABCDEFGHIJKLMNOPQRSTUVWXYZ |
 | B   | str  | 26   | BCDEFGHIJKLMNOPQRSTUVWXYZA |
 | C   | str  | 26   | CDEFGHIJKLMNOPQRSTUVWXYZAB |
@@ -315,7 +341,7 @@ Number of remaining letters: 16 mod 5 = 1
 ```
 
 | 0   | 1   | 2   | 3   | 4   | 5   | 6   | 7   | 8   | 9   | 10  | 11  | 12  | 13  | 14  | 15    |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ----- |
+|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-------|
 | L   | o   | v   | e   | C   | o   | n   | q   | u   | e   | r   | s   | H   | a   | t   | e     |
 | P   | E   | A   | C   | E   | P   | E   | A   | C   | E   | P   | E   | A   | C   | E   | **P** |
 
@@ -361,7 +387,7 @@ The Westermo network traffic dataset contains labeled network traffic data for a
 Fig 3.1: Excerpt of net_data.csv
 
 | Minute | Protocol | Duration | sPackets | rPackets | Type   |
-| ------ | -------- | -------- | -------- | -------- | ------ |
+|--------|----------|----------|----------|----------|--------|
 | 0      | ARP      | 0.000003 | 3        | 0        | Normal |
 | 0      | LLDP     | 0.000001 | 1        | 0        | Normal |
 | 0      | IPV4-TCP | 0.47865  | 40       | 30       | Normal |
@@ -452,7 +478,7 @@ Read in the first line of the file containing the column headings. For the other
 Fig 3-2: Explanations of the Column Headings
 
 | Column   | Meaning                                                            |
-| -------- | ------------------------------------------------------------------ |
+|----------|--------------------------------------------------------------------|
 | Minute   | The minute number associated with the event, from 0 to 9.          |
 | Protocol | The network protocol associated with the event, e.g. ARP, IPv4-TCP |
 | Duration | The duration of the event in seconds.                              |
@@ -463,7 +489,7 @@ Fig 3-2: Explanations of the Column Headings
 Fig 3-3: Sample data in the data structures
 
 | Name            | Type | Size | Value                                    |
-| --------------- | ---- | ---- | ---------------------------------------- |
+|-----------------|------|------|------------------------------------------|
 | duration_list   | list | 3989 | `[3e-06, 1e-06, 0.47865, 0.499777, ...`  |
 | event_type_dict | dict | 6    | `{'Normal':1296, 'BAD-MITM':213, ...`    |
 | events_dict     | dict | 10   | `{'0':359, '1':365, '2':457, '3':4 ...`  |
@@ -680,4 +706,4 @@ with open("access.log") as data_file:
 
 ## Appendices
 
-Pages 9-16 of the paper are the module's standard reference appendices: string methods and functions, the `string` module, `random`, list/dict methods, `datetime`, Matplotlib, and regular expressions with the `re` module. The current copy is the [Applied Scripting exam appendix](../165-as-2026-27-exam-appendix-m-r928521.md).
+Pages 9-16 of the paper are the module's standard reference appendices: string methods and functions, the `string` module, `random`, list/dict methods, `datetime`, Matplotlib, and regular expressions with the `re` module. The current copy is the [Applied Scripting exam appendix](2026-2027-applied-scripting-scrp09005-exam-appendix.md).

@@ -1,12 +1,17 @@
 # SCRP09005 Applied Scripting: Autumn (Repeat) Examinations 2023/2024
 
-| File | Version |
-| --- | --- |
-| | [![pdf] Original PDF][pdf-link] |
-| | [![md] Markdown version][md-link] |
+| File        | [![md] SCRP09005-37758_2023_2024_Repeat_Exam][md-link] | [![pdf]][pdf-link] | [![moodle]][m-link] |
+|-------------|--------------------------------------------------------|--------------------|---------------------|
+| **Author**  | molloyda                                               |                    |                     |
+| **Created** | Sep 5, 2024 - 10:51:35                                 |                    |                     |
+|             |                                                        |                    |                     |
 
-[pdf]: https://the-moodler.github.io/assets/v/latest/file-icons/p/pdf-16.png
+<!-- Reusable icon and file link references -->
+
 [md]: https://the-moodler.github.io/assets/v/latest/file-icons/m/md-16.png
+[pdf]: https://the-moodler.github.io/assets/v/latest/file-icons/p/pdf-16.png
+[moodle]: https://the-moodler.github.io/assets/v/latest/site-icons/moodle-16.png
+[m-link]: <https://moodle.midlands.tus.ie/mod/folder/view.php?id=928527>
 [pdf-link]: <../pdf/2023-2024-applied-scripting-scrp09005-repeat-paper.pdf>
 [md-link]: <../markdown/2023-2024-applied-scripting-scrp09005-repeat-paper.md>
 

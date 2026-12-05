@@ -1,12 +1,17 @@
 # SCRP09005 Applied Scripting: Winter Examinations 2025/2026
 
-| File | Version |
-| --- | --- |
-| | [![pdf] Original PDF][pdf-link] |
-| | [![md] Markdown version][md-link] |
+| File        | [![md] SCRP09005-37758_EXAM_Winter_2025_2026][md-link] | [![pdf]][pdf-link] | [![moodle]][m-link] |
+|-------------|--------------------------------------------------------|--------------------|---------------------|
+| **Author**  | molloyda                                               |                    |                     |
+| **Created** | Apr 15, 2026 - 11:56:40                                |                    |                     |
+|             |                                                        |                    |                     |
 
-[pdf]: https://the-moodler.github.io/assets/v/latest/file-icons/p/pdf-16.png
+<!-- Reusable icon and file link references -->
+
 [md]: https://the-moodler.github.io/assets/v/latest/file-icons/m/md-16.png
+[pdf]: https://the-moodler.github.io/assets/v/latest/file-icons/p/pdf-16.png
+[moodle]: https://the-moodler.github.io/assets/v/latest/site-icons/moodle-16.png
+[m-link]: <https://moodle.midlands.tus.ie/mod/folder/view.php?id=928527>
 [pdf-link]: <../pdf/2025-2026-applied-scripting-scrp09005-winter-paper.pdf>
 [md-link]: <../markdown/2025-2026-applied-scripting-scrp09005-winter-paper.md>
 

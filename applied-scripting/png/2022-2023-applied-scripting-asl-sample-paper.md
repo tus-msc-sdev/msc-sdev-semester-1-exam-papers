@@ -1,12 +1,17 @@
 # SCRP09001 Applied Scripting Languages: Sample Exam 2022/2023
 
-| File | Version |
-| --- | --- |
-| | [![pdf] Original PDF][pdf-link] |
-| | [![md] Markdown version][md-link] |
+| File        | [![md] ASL_Sample_Exam_2022_2023][md-link] | [![pdf]][pdf-link] | [![moodle]][m-link] |
+|-------------|--------------------------------------------|--------------------|---------------------|
+| **Author**  | molloyda                                   |                    |                     |
+| **Created** | Dec 1, 2022 - 11:07:33                     |                    |                     |
+|             |                                            |                    |                     |
 
-[pdf]: https://the-moodler.github.io/assets/v/latest/file-icons/p/pdf-16.png
+<!-- Reusable icon and file link references -->
+
 [md]: https://the-moodler.github.io/assets/v/latest/file-icons/m/md-16.png
+[pdf]: https://the-moodler.github.io/assets/v/latest/file-icons/p/pdf-16.png
+[moodle]: https://the-moodler.github.io/assets/v/latest/site-icons/moodle-16.png
+[m-link]: <https://moodle.midlands.tus.ie/mod/folder/view.php?id=928527>
 [pdf-link]: <../pdf/2022-2023-applied-scripting-asl-sample-paper.pdf>
 [md-link]: <../markdown/2022-2023-applied-scripting-asl-sample-paper.md>
 

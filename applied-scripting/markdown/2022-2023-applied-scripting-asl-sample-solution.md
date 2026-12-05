@@ -1,14 +1,13 @@
 # SCRP09001 Applied Scripting Languages: Sample Exam 2022/2023: Solution
 
-| File        | [![pdf] ASL_Sample_Exam_2022_2023_Solutions][o-link] | [![moodle]][m-link] |
-|-------------|------------------------------------------------------|---------------------|
-| **Created** | Nov 29, 2022 - 20:06:38                              |                     |
-|             |                                                      |                     |
-| | [![png] Page images][png-link] | |
+| File        | [![pdf] ASL_Sample_Exam_2022_2023_Solutions][o-link] | [![png]][png-link] | [![moodle]][m-link] |
+|-------------|------------------------------------------------------|--------------------|---------------------|
+| **Created** | Nov 29, 2022 - 20:06:38                              |                    |                     |
+|             |                                                      |                    |                     |
 
 <!-- Reusable icon and file link references -->
 
-[moodle]: https://the-moodler.github.io/assets/v/latest/link-icons/moodle-16.png
+[moodle]: https://the-moodler.github.io/assets/v/latest/site-icons/moodle-16.png
 [pdf]: https://the-moodler.github.io/assets/v/latest/file-icons/p/pdf-16.png
 
 [m-link]: <https://moodle.midlands.tus.ie/mod/folder/view.php?id=928527>
@@ -23,7 +22,7 @@
 > [!NOTE]
 > The answers are the examiners' official solutions as printed, under each question, with corrections and study notes added where the official code is wrong or doesn't run.
 > Tested, corrected versions: [../python/2022-2023-applied-scripting-asl-sample-solution.py](../python/2022-2023-applied-scripting-asl-sample-solution.py).
-> The paper on its own: [169-asl-sample-exam-2022-2023](169-asl-sample-exam-2022-2023-m-d928527.md).
+> The paper on its own: [169-asl-sample-exam-2022-2023](2022-2023-applied-scripting-asl-sample-paper.md).
 
 > [!TIP]
 > The code below is the official solution as printed, indentation restored. Where it doesn't run, gives the wrong answer or answers a different question, a **Correction** follows it. Corrected, tested versions of every answer are in [../python/2022-2023-applied-scripting-asl-sample-solution.py](../python/2022-2023-applied-scripting-asl-sample-solution.py), run against the module's own `air_pollution.csv` and `property_prices.txt`.
@@ -34,7 +33,7 @@
 **Sample Exam 2022/2023**
 
 |                  |                                                      |
-| ---------------- | ---------------------------------------------------- |
+|------------------|------------------------------------------------------|
 | **Module**       | SCRP09001-29426 - Applied Scripting Languages        |
 | **Examiner**     | Mr. Cormac Mac Giolla Éain (Internal)                |
 | **Time allowed** | 2 Hours                                              |
@@ -75,7 +74,7 @@ Write a Python program which repeatedly provides a menu allowing the user to enc
 **1.** Write PyTest unit tests for the functions in part (a), as follows:
 
 |          | Input                 | Output                |
-| -------- | --------------------- | --------------------- |
+|----------|-----------------------|-----------------------|
 | Encipher | Hello!                | 72 101 108 108 111 33 |
 | Decipher | 72 101 108 108 111 33 | Hello!                |
 
@@ -241,7 +240,7 @@ The file `air_pollution.csv` is available to download from Moodle. It is a comma
 Figure 3-1: Excerpt from air_pollution.csv
 
 | city        | pm10        | pm25        | population |
-| ----------- | ----------- | ----------- | ---------- |
+|-------------|-------------|-------------|------------|
 | Andacollo   | 36.5466     | 17.82104027 | 9444       |
 | Antofagasta | 34.7365     | 9.15407     | 450979     |
 | Arica       | 23.22050177 | 11.3229     | 223600     |
@@ -254,7 +253,7 @@ Figure 3-1: Excerpt from air_pollution.csv
 It contains 4 columns, as follows:
 
 | Column     | Meaning                                                        |
-| ---------- | -------------------------------------------------------------- |
+|------------|----------------------------------------------------------------|
 | city       | The name of the city associated with the readings on this line |
 | pm10       | Particles of diameter less than 10 microns                     |
 | pm25       | Particles of diameter less than 2.5 microns                    |
@@ -486,8 +485,8 @@ with open("property_prices.txt") as prices_file:
 ```
 
 > [!NOTE]
-> All three give the right answers: `D04 Y5N5` and Dublin (13 of 29). The same answers, with the same notes, are in the [2021/22 winter solutions](170-scrp09001-29426-2021-2022-exam-solutions-m-d928527.md#answer-4a): no `if result:` in 4(b), prices are whole numbers (`int()`), and `^([A-Z][a-z]+) ` with `re.MULTILINE` says "the first word of each line" more plainly.
+> All three give the right answers: `D04 Y5N5` and Dublin (13 of 29). The same answers, with the same notes, are in the [2021/22 winter solutions](2021-2022-applied-scripting-scrp09001-winter-solution.md#answer-4a): no `if result:` in 4(b), prices are whole numbers (`int()`), and `^([A-Z][a-z]+) ` with `re.MULTILINE` says "the first word of each line" more plainly.
 
 ## Appendices
 
-Pages 7-12 of the paper are the module's reference appendices "for Python version 3.8": string methods and functions, the `string` module, `random`, list/dict methods, Matplotlib, and regular expressions with the `re` module. The current copy is the [Applied Scripting exam appendix](../165-as-2026-27-exam-appendix-m-r928521.md).
+Pages 7-12 of the paper are the module's reference appendices "for Python version 3.8": string methods and functions, the `string` module, `random`, list/dict methods, Matplotlib, and regular expressions with the `re` module. The current copy is the [Applied Scripting exam appendix](2026-2027-applied-scripting-scrp09005-exam-appendix.md).

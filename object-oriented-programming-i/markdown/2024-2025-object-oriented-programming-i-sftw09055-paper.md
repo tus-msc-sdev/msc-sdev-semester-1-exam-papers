@@ -1,11 +1,10 @@
 # SFTW09055-29468 Object Oriented Programming I: Winter Examinations 2024/2025
 
-| File             | [![pdf] Exam paper][p-link] | [![url] Exam papers site][e-link] |
-|------------------|-----------------------------|-----------------------------------|
-|                  | [![md] Solution][s-link]    |                                   |
-| **Modification** | Jul 3, 2025 - 10:36         |                                   |
-|                  |                             |                                   |
-| | [![png] Page images][png-link] | |
+| File             | [![pdf] Exam paper][p-link] | [![png]][png-link] | [![url] Exam papers site][e-link] |
+|------------------|-----------------------------|--------------------|-----------------------------------|
+|                  | [![md] Solution][s-link]    |                    |                                   |
+| **Modification** | Jul 3, 2025 - 10:36         |                    |                                   |
+|                  |                             |                    |                                   |
 
 <!-- Reusable icon and file link references -->
 
@@ -53,19 +52,19 @@ Name is     Koko - is a protected species
 
 **Marking Scheme:**
 
-| Part                                   | Marks |
-|:---------------------------------------|------:|
-| **`WildAnimal` interface**             | **1** |
-| **`ProtectedSpecies` interface**       | **1** |
-| **`Ape` class**                        | **3** |
-| **`Gorilla` class**                    | **2** |
-| **`Chimpanzee` class**                 | **2** |
-| **`Cat` class**                        | **3** |
-| **`Lion` class**                       | **2** |
-| **`Tiger` class**                      | **2** |
-| **`Zoo` class**                        | **9** |
-| *`main()` method*                      | *4*   |
-| *`processAnimals(ArrayList)` method*   | *5*   |
+| Part                                 | Marks |
+|:-------------------------------------|------:|
+| **`WildAnimal` interface**           | **1** |
+| **`ProtectedSpecies` interface**     | **1** |
+| **`Ape` class**                      | **3** |
+| **`Gorilla` class**                  | **2** |
+| **`Chimpanzee` class**               | **2** |
+| **`Cat` class**                      | **3** |
+| **`Lion` class**                     | **2** |
+| **`Tiger` class**                    | **2** |
+| **`Zoo` class**                      | **9** |
+| *`main()` method*                    |   *4* |
+| *`processAnimals(ArrayList)` method* |   *5* |
 
 **UML diagram** (package `zoo_animals`):
 
@@ -164,14 +163,14 @@ The type of house owned by premiership footballers.
 
 **Marking Scheme:**
 
-| Part                         | Marks |
-|:-----------------------------|------:|
-| **`MemoryI` interface**      | **1** |
-| **`MemoryImpl` class**       | **8** |
-| **`Laptop` class**           | **4** |
-| **`innerclasses()` method**  | **3** |
-| **`HouseType` enum**         | **7** |
-| **`enums()` method**         | **2** |
+| Part                        | Marks |
+|:----------------------------|------:|
+| **`MemoryI` interface**     | **1** |
+| **`MemoryImpl` class**      | **8** |
+| **`Laptop` class**          | **4** |
+| **`innerclasses()` method** | **3** |
+| **`HouseType` enum**        | **7** |
+| **`enums()` method**        | **2** |
 
 **UML diagram** (package `misc`):
 

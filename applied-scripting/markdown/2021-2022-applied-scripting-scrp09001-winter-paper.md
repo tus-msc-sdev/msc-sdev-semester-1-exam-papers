@@ -1,15 +1,14 @@
 # SCRP09001 Applied Scripting Languages: Semester 1 Examinations 2021/2022
 
-| File             | [![pdf] SCRP09001-29426_2021_2022_Exam][o-link] | [![moodle]][m-link] |
-|------------------|-------------------------------------------------|---------------------|
-| **Created**      | Oct 9, 2023 - 14:10:19                          |                     |
-| **Modification** | Oct 9, 2023 - 14:10:19                          |                     |
-|                  |                                                 |                     |
-| | [![png] Page images][png-link] | |
+| File             | [![pdf] SCRP09001-29426_2021_2022_Exam][o-link] | [![png]][png-link] | [![moodle]][m-link] |
+|------------------|-------------------------------------------------|--------------------|---------------------|
+| **Created**      | Oct 9, 2023 - 14:10:19                          |                    |                     |
+| **Modification** | Oct 9, 2023 - 14:10:19                          |                    |                     |
+|                  |                                                 |                    |                     |
 
 <!-- Reusable icon and file link references -->
 
-[moodle]: https://the-moodler.github.io/assets/v/latest/link-icons/moodle-16.png
+[moodle]: https://the-moodler.github.io/assets/v/latest/site-icons/moodle-16.png
 [pdf]: https://the-moodler.github.io/assets/v/latest/file-icons/p/pdf-16.png
 
 [m-link]: <https://moodle.midlands.tus.ie/mod/folder/view.php?id=928527>
@@ -27,7 +26,7 @@
 **Semester 1 Examinations, December Session 2021/2022** - Faculty of Engineering & Informatics
 
 |                  |                                                                            |
-| ---------------- | -------------------------------------------------------------------------- |
+|------------------|----------------------------------------------------------------------------|
 | **Module**       | Applied Scripting Languages (SCRP09001-29426)                              |
 | **Examiners**    | Dr Kevin Curran (External), Mr Cormac Mac Giolla Éain (McClean) (Internal) |
 | **Time allowed** | 2 hours                                                                    |
@@ -36,7 +35,7 @@
 This was a practical exam: each question ends with the files to upload to Moodle.
 
 > [!NOTE]
-> Worked answers: [the official solutions](170-scrp09001-29426-2021-2022-exam-solutions-m-d928527.md), with corrections, and tested code in [../python/2021-2022-applied-scripting-scrp09001-winter-solution.py](../python/2021-2022-applied-scripting-scrp09001-winter-solution.py).
+> Worked answers: [the official solutions](2021-2022-applied-scripting-scrp09001-winter-solution.md), with corrections, and tested code in [../python/2021-2022-applied-scripting-scrp09001-winter-solution.py](../python/2021-2022-applied-scripting-scrp09001-winter-solution.py).
 
 ---
 
@@ -83,7 +82,7 @@ Generate the Python documentation for the functions in HTML format.
 In a separate file, write PyTest unit tests for the function in part (a)(ii), as follows:
 
 | Shape       | Number of Faces *f* | Number of Sides per Face *n* | Side Length *s* | Surface Area *A* |
-| ----------- | ------------------- | ---------------------------- | --------------- | ---------------- |
+|-------------|---------------------|------------------------------|-----------------|------------------|
 | Cube        | 6                   | 4                            | 5               | 150.00           |
 | Tetrahedron | 4                   | 3                            | 10              | 173.21           |
 
@@ -125,7 +124,28 @@ Do another calculation (y/n)? n
 
 Figure 1-3: Sample Documentation from Part (b)
 
-![Figure 1-3: Sample documentation from Part (b)](images/scrp09001-29426-2021-2022-exam-m-d928527/p03-2.png)
+**`calc_surface_area(f, n, s)`**
+
+Calculate the Surface Area of a Platonic Solid
+
+| Parameter | Description                  |
+|-----------|------------------------------|
+| `f`       | number of faces              |
+| `n`       | number of sides on each face |
+| `s`       | side length                  |
+
+Returns the surface area
+
+**`calc_volume(A, n, s, t)`**
+
+Calculate the Volume of a Platonic Solid
+
+| Parameter | Description                     |
+|-----------|---------------------------------|
+| `A`       | surface area                    |
+| `n`       | number of sides                 |
+| `s`       | side length                     |
+| `t`       | angle in radians at each vertex |
 
 ## Question 2
 
@@ -195,7 +215,7 @@ The file `TOP500_2021.csv` is available to download from Moodle. It is a comma-s
 Figure 3-1: Excerpt of the TOP500_2021.csv file
 
 | Name         | Year | Area     | Total Cores | Rmax [TFlop/s] |
-| ------------ | ---- | -------- | ----------- | -------------- |
+|--------------|------|----------|-------------|----------------|
 | Endeavor     | 2011 | Industry | 31524       | 1653.92        |
 |              | 2013 | Vendor   | 62944       | 1587           |
 | HPC2         | 2014 | Industry | 72000       | 3188           |
@@ -205,7 +225,7 @@ Figure 3-1: Excerpt of the TOP500_2021.csv file
 It contains 5 columns, as follows:
 
 | Column      | Meaning                                                                      |
-| ----------- | ---------------------------------------------------------------------------- |
+|-------------|------------------------------------------------------------------------------|
 | Name        | The name of the Supercomputer (blank in some cases)                          |
 | Year        | The year the Supercomputer was installed                                     |
 | Area        | The application area for the Supercomputer (e.g. Industry, Vendor, Research) |
