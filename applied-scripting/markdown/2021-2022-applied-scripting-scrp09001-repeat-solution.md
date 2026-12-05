@@ -1,5 +1,7 @@
 # SCRP09001 Applied Scripting Languages: Autumn (Repeat) Practical Exam 2021/2022: Solution
 
+[🏠 Revision home](../../README.md) · [📚 Module index](../README.md) · [🧩 Practice](../EX/README.md)
+
 | File             | [![pdf] SCRP09001-29426_2021_2022_Repeat_Solutions][o-link] | [![png]][png-link] | [![moodle]][m-link] |
 |------------------|-------------------------------------------------------------|--------------------|---------------------|
 | **Created**      | Nov 6, 2023 - 10:44:33                                      |                    |                     |

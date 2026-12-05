@@ -1,5 +1,7 @@
 # SCRP09001 Applied Scripting Languages: Sample Exam 2022/2023: Solution
 
+[🏠 Revision home](../../README.md) · [📚 Module index](../README.md) · [🧩 Practice](../EX/README.md)
+
 | File        | [![md] ASL_Sample_Exam_2022_2023_Solutions][md-link] | [![pdf]][pdf-link] | [![moodle]][m-link] |
 |-------------|------------------------------------------------------|--------------------|---------------------|
 | **Created** | Nov 29, 2022 - 20:06:38                              |                    |                     |

@@ -1,5 +1,7 @@
 # SCRP09005 Applied Scripting: Semester 2 Sample Question 1 2024/2025: Solution
 
+[🏠 Revision home](../../README.md) · [📚 Module index](../README.md) · [🧩 Practice](../EX/README.md)
+
 | File        | [![md] AS_2024_25_S2_SampleQuestion1][md-link] | [![pdf]][pdf-link] | [![moodle]][m-link] |
 |-------------|------------------------------------------------|--------------------|---------------------|
 | **Created** | Mar 31, 2025 - 08:34:41                        |                    |                     |

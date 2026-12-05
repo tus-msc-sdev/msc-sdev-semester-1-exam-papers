@@ -75,9 +75,21 @@ def main():
     text += ' |\n\n'
     text += '## Finding your way around\n\nOpen a module, choose the year and sitting, then open the paper or its solution. The file icons offer Markdown text, the original PDF and full-page PNG images where those versions exist.\n\n'
     text += 'Study solutions and personal quiz reviews are labelled separately from supplied examiner solutions. Each imported practice file records its original Moodle page and source copy.\n\n[📝 Formatting and file rules](EXAM-PAPER-RULES.md)\n'
+    text = text.replace('[Exams and solutions](', '[![md] Exams and solutions](').replace('[Quizzes and exercises](', '[![md] Quizzes and exercises](').replace('[Labs and exercises](', '[![md] Labs and exercises](')
+    text += '\n' + DEFINITIONS
     save(ROOT / 'README.md', format_markdown(text))
     module_readme('applied-scripting', 'Applied Scripting', '🐍', 29561)
     module_readme('object-oriented-programming-i', 'Object Oriented Programming I', '☕', 29567)
+    for module in ['applied-scripting', 'object-oriented-programming-i']:
+        for folder in ['markdown', 'png']:
+            for path in (ROOT / module / folder).glob('*.md'):
+                text = path.read_text(encoding='utf-8-sig')
+                nav = '[🏠 Revision home](../../README.md) · [📚 Module index](../README.md) · [🧩 Practice](../EX/README.md)'
+                if '[🏠 Revision home]' not in text:
+                    match = re.search(r'^# .+$', text, re.M)
+                    if match:
+                        text = text[:match.end()] + '\n\n' + nav + '\n\n' + text[match.end():].lstrip()
+                        save(path, text)
     print('Built root README and both module exam indexes.')
 
 

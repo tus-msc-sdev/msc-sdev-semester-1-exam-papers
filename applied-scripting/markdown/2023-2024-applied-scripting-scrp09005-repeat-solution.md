@@ -1,5 +1,7 @@
 # SCRP09005 Applied Scripting: Autumn (Repeat) Examinations 2023/2024: Solution
 
+[🏠 Revision home](../../README.md) · [📚 Module index](../README.md) · [🧩 Practice](../EX/README.md)
+
 | File        | [![pdf] SCRP09005-37758_2023_2024_Repeat_Solutions][o-link] | [![png]][png-link] | [![moodle]][m-link] |
 |-------------|-------------------------------------------------------------|--------------------|---------------------|
 | **Author**  | molloyda                                                    |                    |                     |

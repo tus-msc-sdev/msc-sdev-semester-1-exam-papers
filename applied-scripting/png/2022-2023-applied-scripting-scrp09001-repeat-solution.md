@@ -1,5 +1,7 @@
 # SCRP09001 Applied Scripting Languages: Autumn (Repeat) Examinations 2022/2023: Solution
 
+[🏠 Revision home](../../README.md) · [📚 Module index](../README.md) · [🧩 Practice](../EX/README.md)
+
 | File        | [![md] SCRP09001-29426_2022_2023_Repeat_Solutions][md-link] | [![pdf]][pdf-link] | [![moodle]][m-link] |
 |-------------|-------------------------------------------------------------|--------------------|---------------------|
 | **Author**  | molloyda                                                    |                    |                     |

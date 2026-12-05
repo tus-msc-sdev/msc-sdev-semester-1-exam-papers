@@ -1,5 +1,7 @@
 # SCRP09005 Applied Scripting: Summer Examinations 2024/2025
 
+[🏠 Revision home](../../README.md) · [📚 Module index](../README.md) · [🧩 Practice](../EX/README.md)
+
 | File        | [![pdf] SCRP09005-37759_Exam_Summer_2024_2025][o-link] | [![png]][png-link] | [![moodle]][m-link] |
 |-------------|--------------------------------------------------------|--------------------|---------------------|
 | **Author**  | molloyda                                               |                    |                     |

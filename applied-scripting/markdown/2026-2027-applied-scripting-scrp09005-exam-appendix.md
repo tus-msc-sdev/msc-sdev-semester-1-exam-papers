@@ -1,5 +1,7 @@
 # SCRP09005 Applied Scripting: Exam Appendix 2026/2027
 
+[🏠 Revision home](../../README.md) · [📚 Module index](../README.md) · [🧩 Practice](../EX/README.md)
+
 | File        | [![pdf] as_2026_27_exam_appendix][o-link] | [![png]][png-link] | [![moodle]][m-link] |
 |-------------|-------------------------------------------|--------------------|---------------------|
 | **Created** | Nov 18, 2026 - 13:52:20                   |                    |                     |

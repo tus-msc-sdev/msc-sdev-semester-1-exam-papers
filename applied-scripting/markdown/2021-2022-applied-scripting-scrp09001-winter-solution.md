@@ -1,5 +1,7 @@
 # SCRP09001 Applied Scripting Languages: Semester 1 Examinations 2021/2022: Solution
 
+[🏠 Revision home](../../README.md) · [📚 Module index](../README.md) · [🧩 Practice](../EX/README.md)
+
 | File        | [![pdf] SCRP09001-29426_2021_2022_Exam_Solutions][o-link] | [![png]][png-link] | [![moodle]][m-link] |
 |-------------|-----------------------------------------------------------|--------------------|---------------------|
 | **Created** | Dec 15, 2021 - 10:09:49                                   |                    |                     |

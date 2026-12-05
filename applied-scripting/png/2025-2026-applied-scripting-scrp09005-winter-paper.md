@@ -1,5 +1,7 @@
 # SCRP09005 Applied Scripting: Winter Examinations 2025/2026
 
+[🏠 Revision home](../../README.md) · [📚 Module index](../README.md) · [🧩 Practice](../EX/README.md)
+
 | File        | [![md] SCRP09005-37758_EXAM_Winter_2025_2026][md-link] | [![pdf]][pdf-link] | [![moodle]][m-link] |
 |-------------|--------------------------------------------------------|--------------------|---------------------|
 | **Author**  | molloyda                                               |                    |                     |

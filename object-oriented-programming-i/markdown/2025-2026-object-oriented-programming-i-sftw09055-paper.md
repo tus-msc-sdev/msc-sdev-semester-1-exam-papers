@@ -1,5 +1,7 @@
 # SFTW09055-29468 Object Oriented Programming I: Winter Examinations 2025/2026
 
+[🏠 Revision home](../../README.md) · [📚 Module index](../README.md) · [🧩 Practice](../EX/README.md)
+
 | File             | [![pdf] Exam paper][p-link] | [![png]][png-link] | [![url] Exam papers site][e-link] |
 |------------------|-----------------------------|--------------------|-----------------------------------|
 |                  | [![md] Solution][s-link]    |                    |                                   |
