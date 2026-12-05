@@ -4,6 +4,7 @@
 |-------------|------------------------------------------------|---------------------|
 | **Created** | Mar 31, 2025 - 08:34:41                        |                     |
 |             |                                                |                     |
+| | [![png] Page images][png-link] | |
 
 <!-- Reusable icon and file link references -->
 
@@ -12,6 +13,10 @@
 
 [m-link]: <https://moodle.midlands.tus.ie/mod/folder/view.php?id=928527>
 [o-link]: <../pdf/2024-2025-applied-scripting-scrp09005-sample-question-1-paper.pdf>
+
+[png]: https://the-moodler.github.io/assets/v/latest/file-icons/p/png-16.png
+
+[png-link]: <../png/2024-2025-applied-scripting-scrp09005-sample-question-1-paper.md>
 
 ---
 

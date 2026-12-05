@@ -5,6 +5,7 @@
 |                  | [![md] Questions only][q-link] |                                   |
 | **Modification** | Apr 22, 2026 - 11:01           |                                   |
 |                  |                                |                                   |
+| | [![png] Page images][png-link] | |
 
 <!-- Reusable icon and file link references -->
 
@@ -15,6 +16,10 @@
 [e-link]: <https://exat-tus-ie.ezproxy.tus.ie/exam_papers/Exam%20Papers/Engineering/MSc%20Software%20Design%20with%20Cloud%20Native%20Computing/MSc%20in%20Software%20Design%20with%20Cloud%20Native%20Computing%202025-2026%20Sem%201/Winter/SFTW09055-29468%20-%20Object%20Oriented%20Programming%20I-1chTAm_.pdf>
 [p-link]: <../pdf/2025-2026-object-oriented-programming-i-sftw09055-paper.pdf>
 [q-link]: <2025-2026-object-oriented-programming-i-sftw09055-paper.md>
+
+[png]: https://the-moodler.github.io/assets/v/latest/file-icons/p/png-16.png
+
+[png-link]: <../png/2025-2026-object-oriented-programming-i-sftw09055-paper.md>
 
 ---
 

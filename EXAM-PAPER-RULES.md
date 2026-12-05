@@ -9,13 +9,15 @@ How every exam paper in this repo is turned into markdown, and how its solution 
 
 ## 📁 Files
 
-Two folders only, no deeper levels: `pdf/` and `markdown/`.
+Use `pdf/` for the originals, `markdown/` for text and solutions, and `png/` for full-page image viewers. Store the numbered images under `png/images/<pdf-name>/`. The converter also supports the existing Object Oriented Programming II PDFs stored directly in their module folder.
 
 | File | Folder | Name |
 | --- | --- | --- |
 | The paper (PDF) | `pdf/` | `<year>-<module>-<code>-paper.pdf` |
 | The paper (markdown) | `markdown/` | `<year>-<module>-<code>-paper.md` |
 | The solution | `markdown/` | `<year>-<module>-<code>-solution.md` |
+| The image viewer | `png/` | Same basename as the PDF, ending in `.md` |
+| Whole-page images | `png/images/<pdf-name>/` | `page-01.png`, `page-02.png`, and so on |
 
 - `<year>` is the academic year the paper prints, e.g. `2023-2024` for Winter Examinations 2023/2024.
 - `<module>` is the module name in lower case with dashes, e.g. `object-oriented-programming-i`.

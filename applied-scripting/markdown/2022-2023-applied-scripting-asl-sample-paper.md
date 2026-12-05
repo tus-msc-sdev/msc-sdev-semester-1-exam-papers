@@ -5,6 +5,7 @@
 | **Author**  | molloyda                                   |                     |
 | **Created** | Dec 1, 2022 - 11:07:33                     |                     |
 |             |                                            |                     |
+| | [![png] Page images][png-link] | |
 
 <!-- Reusable icon and file link references -->
 
@@ -13,6 +14,10 @@
 
 [m-link]: <https://moodle.midlands.tus.ie/mod/folder/view.php?id=928527>
 [o-link]: <../pdf/2022-2023-applied-scripting-asl-sample-paper.pdf>
+
+[png]: https://the-moodler.github.io/assets/v/latest/file-icons/p/png-16.png
+
+[png-link]: <../png/2022-2023-applied-scripting-asl-sample-paper.md>
 
 ---
 

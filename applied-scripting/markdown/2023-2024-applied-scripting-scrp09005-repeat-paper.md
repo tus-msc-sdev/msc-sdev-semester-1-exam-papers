@@ -5,6 +5,7 @@
 | **Author**  | molloyda                                               |                     |
 | **Created** | Sep 5, 2024 - 10:51:35                                 |                     |
 |             |                                                        |                     |
+| | [![png] Page images][png-link] | |
 
 <!-- Reusable icon and file link references -->
 
@@ -13,6 +14,10 @@
 
 [m-link]: <https://moodle.midlands.tus.ie/mod/folder/view.php?id=928527>
 [o-link]: <../pdf/2023-2024-applied-scripting-scrp09005-repeat-paper.pdf>
+
+[png]: https://the-moodler.github.io/assets/v/latest/file-icons/p/png-16.png
+
+[png-link]: <../png/2023-2024-applied-scripting-scrp09005-repeat-paper.md>
 
 ---
 

@@ -1,18 +1,20 @@
 # SCRP09001 Applied Scripting Languages: Autumn (Repeat) Practical Exam 2021/2022
 
-| File             | [![pdf] SCRP09001-29426_2021_2022_Repeat_Exam][o-link] | [![moodle]][m-link] |
-|------------------|--------------------------------------------------------|---------------------|
-| **Created**      | Oct 9, 2023 - 14:48:56                                 |                     |
-| **Modification** | Oct 9, 2023 - 14:48:56                                 |                     |
-|                  |                                                        |                     |
+| File             | [![pdf] SCRP09001-29426_2021_2022_Repeat_Exam][o-link] | [![png]][png-link] | [![moodle]][m-link] |
+|------------------|--------------------------------------------------------|--------------------|---------------------|
+| **Created**      | Oct 9, 2023 - 14:48:56                                 |                    |                     |
+| **Modification** | Oct 9, 2023 - 14:48:56                                 |                    |                     |
+|                  |                                                        |                    |                     |
 
 <!-- Reusable icon and file link references -->
 
-[moodle]: https://the-moodler.github.io/assets/v/latest/link-icons/moodle-16.png
+[moodle]: https://the-moodler.github.io/assets/v/latest/site-icons/moodle-16.png
 [pdf]: https://the-moodler.github.io/assets/v/latest/file-icons/p/pdf-16.png
+[png]: https://the-moodler.github.io/assets/v/latest/file-icons/p/png-16.png
 
 [m-link]: <https://moodle.midlands.tus.ie/mod/folder/view.php?id=928527>
 [o-link]: <../pdf/2021-2022-applied-scripting-scrp09001-repeat-paper.pdf>
+[png-link]: <../png/2021-2022-applied-scripting-scrp09001-repeat-paper.md>
 
 ---
 
@@ -22,7 +24,7 @@
 **Semester 1 (Repeat 100% Continuous Assessment), Autumn Session 2021/2022 - Practical Exam** - Faculty of Engineering & Informatics
 
 |                  |                                                           |
-| ---------------- | --------------------------------------------------------- |
+|------------------|-----------------------------------------------------------|
 | **Module**       | Applied Scripting Languages (SCRP09001-29426)             |
 | **Examiners**    | Dr Kevin Curran (External), Mr Cormac McClean (Internal)  |
 | **Time allowed** | 2 hours                                                   |
@@ -76,7 +78,7 @@ Generate the Python documentation for the functions in HTML format.
 In a separate file, write a unit test for each of the two functions in part (a), as follows:
 
 | Horizontal Radius *a* | Vertical Radius *c* | Ellipticity *e* | Surface Area *A* |
-| --------------------- | ------------------- | --------------- | ---------------- |
+|-----------------------|---------------------|-----------------|------------------|
 | 6                     | 0.6                 | 0.995           | 232.999          |
 
 As well as importing the functions from part (a), you'll also need to import the `approx` function from pytest.
@@ -120,9 +122,9 @@ A keyword cipher is a substitution cipher where the cipher alphabet is created b
 
 Figure 2-1: Cipher Alphabet using keyword "zealously"
 
-| alphabet            | a   | b   | c   | d   | e   | f   | g   | h   | i   | j   | k   | l   | m   | n   | o   | p   | q   | r   | s   | t   | u   | v   | w   | x   | y   | z   |
-| ------------------- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **cipher alphabet** | z   | e   | a   | l   | o   | u   | s   | y   | b   | c   | d   | f   | g   | h   | i   | j   | k   | m   | n   | p   | q   | r   | t   | v   | w   | x   |
+| alphabet            | a | b | c | d | e | f | g | h | i | j | k | l | m | n | o | p | q | r | s | t | u | v | w | x | y | z |
+|---------------------|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| **cipher alphabet** | z | e | a | l | o | u | s | y | b | c | d | f | g | h | i | j | k | m | n | p | q | r | t | v | w | x |
 
 Write a Python program which implements the keyword cipher, as follows:
 
@@ -205,7 +207,7 @@ The file `air_pollution.csv` is available to download from Moodle. It is a comma
 Figure 3-1: Excerpt from air_pollution.csv
 
 | city        | pm10        | pm25        | population | color_pm25 | color_pm10 |
-| ----------- | ----------- | ----------- | ---------- | ---------- | ---------- |
+|-------------|-------------|-------------|------------|------------|------------|
 | Andacollo   | 36.5466     | 17.82104027 | 9444       | orange     | darkred    |
 | Antofagasta | 34.7365     | 9.15407     | 450979     | green      | darkred    |
 | Arica       | 23.22050177 | 11.3229     | 223600     | yellow     | yellow     |
@@ -216,7 +218,7 @@ Figure 3-1: Excerpt from air_pollution.csv
 It contains 6 columns, as follows:
 
 | Column     | Meaning                                                        |
-| ---------- | -------------------------------------------------------------- |
+|------------|----------------------------------------------------------------|
 | city       | The name of the city associated with the readings on this line |
 | pm10       | Particles of diameter less than 10 microns                     |
 | pm25       | Particles of diameter less than 2.5 microns                    |

@@ -5,6 +5,7 @@
 | **Author**  | molloyda                                                    |                     |
 | **Created** | Oct 30, 2024 - 10:31:07                                     |                     |
 |             |                                                             |                     |
+| | [![png] Page images][png-link] | |
 
 <!-- Reusable icon and file link references -->
 
@@ -13,6 +14,10 @@
 
 [m-link]: <https://moodle.midlands.tus.ie/mod/folder/view.php?id=928527>
 [o-link]: <../pdf/2024-2025-applied-scripting-scrp09005-winter-solution.pdf>
+
+[png]: https://the-moodler.github.io/assets/v/latest/file-icons/p/png-16.png
+
+[png-link]: <../png/2024-2025-applied-scripting-scrp09005-winter-solution.md>
 
 ---
 

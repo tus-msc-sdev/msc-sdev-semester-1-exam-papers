@@ -4,6 +4,7 @@
 |-------------|-----------------------------------------------------------|---------------------|
 | **Created** | Dec 15, 2021 - 10:09:49                                   |                     |
 |             |                                                           |                     |
+| | [![png] Page images][png-link] | |
 
 <!-- Reusable icon and file link references -->
 
@@ -12,6 +13,10 @@
 
 [m-link]: <https://moodle.midlands.tus.ie/mod/folder/view.php?id=928527>
 [o-link]: <../pdf/2021-2022-applied-scripting-scrp09001-winter-solution.pdf>
+
+[png]: https://the-moodler.github.io/assets/v/latest/file-icons/p/png-16.png
+
+[png-link]: <../png/2021-2022-applied-scripting-scrp09001-winter-solution.md>
 
 ---
 
