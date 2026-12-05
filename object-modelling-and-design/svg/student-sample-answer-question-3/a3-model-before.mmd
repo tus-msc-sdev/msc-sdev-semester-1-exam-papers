@@ -1,0 +1,12 @@
+classDiagram
+    class Model {
+        -medicalStaffList : List~IMedicalStaff~
+        +getCurrentCertifications() List~IMedicalCertification~
+        -isCurrent(cert : IMedicalCertification) Boolean
+    }
+    class IMedicalStaff {
+        <<interface>>
+        +StaffID : Integer
+        +CertificationList : List~IMedicalCertification~
+    }
+    Model "1" --> "0..*" IMedicalStaff : medicalStaffList

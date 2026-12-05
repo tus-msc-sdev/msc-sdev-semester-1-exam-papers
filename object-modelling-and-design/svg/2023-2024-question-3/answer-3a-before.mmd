@@ -1,0 +1,23 @@
+classDiagram
+    class IPerson {
+        <<interface>>
+    }
+    class Person {
+        -name : String
+        -Address : String
+        -SocialSecurityNumber : String
+        -DateOfBirth : Date
+        -PhoneNumber : String
+    }
+    class IFluVaccination {
+        <<interface>>
+    }
+    class FluVaccination {
+        -Name : String
+        -Manufacturer : String
+        -DateAdministered : Date
+        -DosageInML : Integer
+    }
+    Person ..|> IPerson
+    FluVaccination ..|> IFluVaccination
+    Person "1" -- "0..*" FluVaccination : is administered

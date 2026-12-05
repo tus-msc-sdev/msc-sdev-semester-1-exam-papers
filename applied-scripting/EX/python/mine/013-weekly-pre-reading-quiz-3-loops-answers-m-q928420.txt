@@ -1,0 +1,388 @@
+Weekly Pre-Reading Quiz 3: Loops
+(quiz read from the copy inside this script)
+
+======================================================================
+QUESTION 1
+======================================================================
+A user "aladdin" with password "open_sesame" is prompted for his/her username and password and they are stored in variables username and password.
+What is the correct code to check if the user has entered both correctly?
+
+  [ ] (a) if username == "aladdin" or password == "open_sesame":
+  [x] (b) if username == "aladdin" and password == "open_sesame":
+  [ ] (c) if username = "aladdin" or password = "open_sesame":
+  [ ] (d) if username = "aladdin" and password = "open_sesame":
+
+Output:
+  case                                        expected  a      b      c            d
+  username='aladdin', password='open_sesame'  True      True   True   SyntaxError  SyntaxError
+  username='aladdin', password='wrong'        False     True   False  SyntaxError  SyntaxError
+  username='wrong', password='open_sesame'    False     True   False  SyntaxError  SyntaxError
+  username='wrong', password='wrong'          False     False  False  SyntaxError  SyntaxError
+
+======================================================================
+QUESTION 2
+======================================================================
+What is the correct code to check if the user has entered an incorrect username or password?
+
+  [ ] (a) if username == "aladdin" and password == "open_sesame":
+  [x] (b) if username != "aladdin" or password != "open_sesame":
+  [ ] (c) if username != "aladdin" and password != "open_sesame":
+  [ ] (d) if username == "aladdin" or password == "open_sesame":
+
+Output:
+  case                                        expected  a      b      c      d
+  username='aladdin', password='open_sesame'  False     True   False  False  True
+  username='aladdin', password='wrong'        True      False  True   False  True
+  username='wrong', password='open_sesame'    True      False  True   False  True
+  username='wrong', password='wrong'          True      False  True   True   False
+
+======================================================================
+QUESTION 3
+======================================================================
+What's the correct way to repeat a code block until the correct username and password are entered?
+
+  [ ] (a) while username == "aladdin" or password == "open_sesame":
+  [ ] (b) while username == "aladdin" and password == "open_sesame":
+  [x] (c) while username != "aladdin" or password != "open_sesame":
+  [ ] (d) while username != "aladdin" and password != "open_sesame":
+
+Output:
+  case                                        expected  a      b      c      d
+  username='aladdin', password='open_sesame'  False     True   True   False  False
+  username='aladdin', password='wrong'        True      True   False  True   False
+  username='wrong', password='open_sesame'    True      True   False  True   False
+  username='wrong', password='wrong'          True      False  False  True   True
+
+======================================================================
+QUESTION 4
+======================================================================
+The variable count is initialised to zero.
+What's the correct way to use it to repeat a code block 3 times using a while loop?
+
+  [ ] (a) if count < 3:
+  [ ] (b) while count < 4:
+  [x] (c) while count < 3:
+  [ ] (d) while count <= 3:
+
+Output:
+  (a) if count < 3:                                -> body ran 1 times
+  (b) while count < 4:                             -> body ran 4 times
+  (c) while count < 3:                             -> body ran 3 times
+  (d) while count <= 3:                            -> body ran 4 times
+
+======================================================================
+QUESTION 5
+======================================================================
+What is the effect of the break statement within a loop?
+
+  [ ] (a) It doesn't exist in Python
+  [ ] (b) It terminates the program
+  [ ] (c) It moves program control back to the top of the current loop
+  [x] (d) It terminates the current loop and moves program control to the next statement after the loop
+
+Output:
+  (break) for i in range(5):
+              if i == 2:
+                  break
+              print("loop", i)
+          print("after the loop")
+          -> loop 0
+             loop 1
+             after the loop
+
+======================================================================
+QUESTION 6
+======================================================================
+What is the effect of an else attached to a while loop block, e.g.
+while condition: some code else: more code
+
+  [ ] (a) The code associated with the else is executed instead of the while loop
+  [ ] (b) It's not valid
+  [ ] (c) The code associated with the else is always executed after the while loop has completed
+  [x] (d) The code associated with the else is executed after the while loop has completed, unless the loop was terminated with a break statement
+
+Output:
+  (finishes) count = 0
+             while count < 3:
+                 count += 1
+                 print("loop", count)
+             else:
+                 print("else ran")
+             -> loop 1
+                loop 2
+                loop 3
+                else ran
+  (break) count = 0
+          while count < 3:
+              count += 1
+              print("loop", count)
+              if count == 2:
+                  break
+          else:
+              print("else ran")
+          print("done")
+          -> loop 1
+             loop 2
+             done
+
+======================================================================
+QUESTION 7
+======================================================================
+The variable play_again stores a boolean value (True or False). The program needs to repeat a block of code as long as the value of play_again is True.
+Which of the following statements is not logically correct for this purpose?
+
+  [x] (a) while not play_again:
+  [ ] (b) while play_again == True:
+  [ ] (c) while not play_again == False:
+  [ ] (d) while play_again:
+
+Output:
+  case              expected  a      b      c      d
+  play_again=True   True      False  True   True   True
+  play_again=False  False     True   False  False  False
+
+======================================================================
+QUESTION 8
+======================================================================
+An infinite loop repeats a block of code indefinitely (until or unless a statement in the loop block instructs it to stop).
+What is the correct way to implement an infinite loop in Python?
+
+  [x] (a) while True:
+  [ ] (b) while true:
+  [ ] (c) while False:
+  [ ] (d) while:
+
+Output:
+  (a) while True:                                  -> True
+  (b) while true:                                  -> NameError: name 'true' is not defined
+  (c) while False:                                 -> False
+  (d) while:                                       -> SyntaxError: invalid syntax
+
+======================================================================
+QUESTION 9
+======================================================================
+The variable point stores an integer.
+Which of the following statements is the correct way to repeat a block of code until the value of total is equal to point:
+
+  [ ] (a) if total != point:
+  [ ] (b) if total == point:
+  [x] (c) while total != point:
+  [ ] (d) while total == point:
+
+Output:
+  case              expected  a  b  c  d
+  total=3, point=7  7         4  3  7  3
+  total=3, point=5  5         4  3  5  3
+
+======================================================================
+QUESTION 10
+======================================================================
+Which of the following statements is the correct way to repeat a block of code until the value of total is equal to the value of point or the value of total is equal to 7:
+
+  [ ] (a) while total == 7 or total == point:
+  [ ] (b) if total != 7 and total != point:
+  [x] (c) while total != 7 and total != point:
+  [ ] (d) while total != 7 or total != point:
+
+Output:
+  case              expected  a  b  c  d
+  total=3, point=5  5         3  4  5  RuntimeError
+  total=3, point=9  7         3  4  7  RuntimeError
+
+======================================================================
+QUESTION 11
+======================================================================
+A block of code needs to be repeated 5 times.
+What is the correct code to do this using a for loop?
+
+  [ ] (a) for i in range(6):
+  [ ] (b) for i in range(4):
+  [ ] (c) for (int i=0; i<5; i++)
+  [x] (d) for i in range(5):
+
+Output:
+  (a) for i in range(6):                           -> body ran 6 times
+  (b) for i in range(4):                           -> body ran 4 times
+  (c) for (int i=0; i<5; i++)                      -> SyntaxError: invalid syntax. Perhaps you forgot a comma?
+  (d) for i in range(5):                           -> body ran 5 times
+
+======================================================================
+QUESTION 12
+======================================================================
+What is the value of the variable i after the following for loop has completed?
+for i in range(10): print(i)
+
+  [x] (a) 9
+  [ ] (b) 10
+  [ ] (c) 11
+  [ ] (d) None
+
+Output:
+  code: for i in range(10):      print(i)            -> 0
+           1
+           2
+           3
+           4
+           5
+           6
+           7
+           8
+           9
+           i afterwards = 9
+
+======================================================================
+QUESTION 13
+======================================================================
+What is the last line of output display from the following section of code?
+for i in range(10): print(i) else: print("Finished")
+
+  [ ] (a) Error
+  [ ] (b) 9
+  [x] (c) Finished
+  [ ] (d) 10
+
+Output:
+  code: for i in range(10):
+            print(i)
+        else:
+            print("Finished")
+        -> 0
+           1
+           2
+           3
+           4
+           5
+           6
+           7
+           8
+           9
+           Finished
+
+======================================================================
+QUESTION 14
+======================================================================
+The variable variable_name contains a string.
+What is the correct for loop statement to process each character of the string, one at a time?
+
+  [ ] (a) for character: variable_name
+  [ ] (b) for i=0; i < len(variable_name); i++
+  [ ] (c) foreach character in variable_name:
+  [x] (d) for character in variable_name:
+
+Output:
+  (a) for character: variable_name                 -> SyntaxError: invalid syntax
+  (b) for i=0; i < len(variable_name); i++         -> SyntaxError: invalid syntax
+  (c) foreach character in variable_name:          -> SyntaxError: invalid syntax
+  (d) for character in variable_name:              -> ['c', 'a', 't']
+
+======================================================================
+QUESTION 15
+======================================================================
+A variable name can only consist of letters, numbers (digits) and the underscore character _
+The variable character stores a single character. What is the correct code to check for a valid character?
+
+  [x] (a) if character.isalnum() or character == "_":
+  [ ] (b) if not character.isalnum() and character == "_":
+  [ ] (c) if character.isalnum() and character == "_":
+  [ ] (d) if not character.isalnum() or character == "_":
+
+Output:
+  case           expected  a      b      c      d
+  character='a'  True      True   False  False  False
+  character='Z'  True      True   False  False  False
+  character='7'  True      True   False  False  False
+  character='_'  True      True   True   False  True
+  character='-'  False     False  False  False  True
+  character=' '  False     False  False  False  True
+  character='@'  False     False  False  False  True
+
+======================================================================
+QUESTION 16
+======================================================================
+A variable name can only consist of letters, numbers (digits) and the underscore character _
+The variable character stores a single character. What is the correct code to check for an invalid character?
+
+  [ ] (a) if not character.isalnum() or character == "_":
+  [x] (b) if not character.isalnum() and character != "_":
+  [ ] (c) if not character.isalnum() or character != "_":
+  [ ] (d) if not character.isalnum() and character == "_":
+
+Output:
+  case           expected  a      b      c     d
+  character='a'  False     False  False  True  False
+  character='Z'  False     False  False  True  False
+  character='7'  False     False  False  True  False
+  character='_'  False     True   False  True  True
+  character='-'  True      True   True   True  False
+  character=' '  True      True   True   True  False
+  character='@'  True      True   True   True  False
+
+======================================================================
+QUESTION 17
+======================================================================
+The variable character contains a single character. What is the correct code to check if the character is a lowercase letter?
+
+  [ ] (a) if character.lower():
+  [x] (b) if character.islower():
+  [ ] (c) if character.isalnum():
+  [ ] (d) if character.isalpha():
+
+Output:
+  case           expected  a     b      c      d
+  character='a'  True      True  True   True   True
+  character='A'  False     True  False  True   True
+  character='5'  False     True  False  True   False
+  character='_'  False     True  False  False  False
+
+======================================================================
+QUESTION 18
+======================================================================
+What is the correct way to import the variable ascii_lowercase from the module string?
+
+  [x] (a) from string import ascii_lowercase
+  [ ] (b) import string.ascii_lowercase
+  [ ] (c) from ascii_lowercase import string
+  [ ] (d) import ascii_lowercase from string
+
+Output:
+  (a) from string import ascii_lowercase           -> abcdefghijklmnopqrstuvwxyz
+  (b) import string.ascii_lowercase                -> ModuleNotFoundError: No module named 'string.ascii_lowercase'
+  (c) from ascii_lowercase import string           -> ModuleNotFoundError: No module named 'ascii_lowercase'
+  (d) import ascii_lowercase from string           -> SyntaxError: Did you mean to use 'from ... import ...' instead?
+
+======================================================================
+QUESTION 19
+======================================================================
+The string ascii_lowercase contains the letters of the alphabet in lowercase, i.e. "abcdefg...xyz".
+Assuming the variable character contains a lowercase letter, the program needs to determine the position of the letter in the alphabet.
+Which of the following is not the correct statement to do this?
+
+  [x] (a) index = ascii_lowercase.count(character)
+  [ ] (b) index = ascii_lowercase.find(character)
+  [ ] (c) index = ascii_lowercase.index(character)
+
+Output:
+  case           expected  a  b   c
+  character='a'  0         1  0   0
+  character='d'  3         1  3   3
+  character='z'  25        1  25  25
+
+======================================================================
+QUESTION 20
+======================================================================
+The variable index stores an integer representing the position of a letter in the alphabet, where index 0 corresponds to a, index 1 is b, and so on.
+Which of the following provides the letter at the opposite end of the alphabet, i.e. a -> z, b -> y, c -> x, ..., z -> a?
+
+  [ ] (a) ascii_lowercase[index]
+  [ ] (b) ascii_lowercase[index-25]
+  [x] (c) ascii_lowercase[25-index]
+  [ ] (d) ascii_lowercase[26-index]
+
+Output:
+  case      expected  a    b    c    d
+  index=0   'z'       'a'  'b'  'z'  IndexError
+  index=1   'y'       'b'  'c'  'y'  'z'
+  index=2   'x'       'c'  'd'  'x'  'y'
+  index=12  'n'       'm'  'n'  'n'  'o'
+  index=25  'a'       'z'  'a'  'a'  'b'
+

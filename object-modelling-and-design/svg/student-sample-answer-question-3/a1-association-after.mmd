@@ -1,0 +1,21 @@
+classDiagram
+    class MedicalStaff {
+        -staffID : Integer$
+        -name : String
+        -address : String
+        -qualifications : String
+        -dateHired : Date
+        -certificationList : List~IMedicalCertification~$
+    }
+    class MedicalCertification {
+        -certificationID : Integer$
+        -staffID : Integer$
+        -name : String
+        -dateIssued : Date
+        -expiryDate : Date
+        -status : String
+        -certifyingBody : String
+    }
+    MedicalStaff "1" --> "1..*" MedicalCertification : certificationList
+    style MedicalStaff fill:#cfe2ff,stroke:#0b5ed7,stroke-width:3px,color:#000
+    style MedicalCertification fill:#cfe2ff,stroke:#0b5ed7,stroke-width:3px,color:#000

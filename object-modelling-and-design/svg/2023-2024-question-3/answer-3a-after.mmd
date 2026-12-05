@@ -1,0 +1,35 @@
+classDiagram
+    class IPerson {
+        <<interface>>
+        +getPersonDetails() List~String~$
+        +showPersonDetails() List~String~$
+    }
+    class Person {
+        -name : String
+        -Address : String
+        -SocialSecurityNumber : String
+        -DateOfBirth : Date
+        -PhoneNumber : String
+        +getPersonDetails() List~String~$
+        +showPersonDetails() List~String~$
+    }
+    class IFluVaccination {
+        <<interface>>
+        +administerVaccination() List~String~$
+        +searchUnvaccinated() Boolean$
+    }
+    class FluVaccination {
+        -Name : String
+        -Manufacturer : String
+        -DateAdministered : Date
+        -DosageInML : Integer
+        +administerVaccination() List~String~$
+        +searchUnvaccinated() Boolean$
+    }
+    Person ..|> IPerson
+    FluVaccination ..|> IFluVaccination
+    Person "1" -- "0..*" FluVaccination : administerVaccination
+    style IPerson fill:#cfe2ff,stroke:#0b5ed7,stroke-width:3px,color:#000
+    style Person fill:#cfe2ff,stroke:#0b5ed7,stroke-width:3px,color:#000
+    style IFluVaccination fill:#cfe2ff,stroke:#0b5ed7,stroke-width:3px,color:#000
+    style FluVaccination fill:#cfe2ff,stroke:#0b5ed7,stroke-width:3px,color:#000

@@ -1,0 +1,15 @@
+classDiagram
+    class MedicalStaff {
+        -name : String
+        -address : String
+        -qualifications : String
+        -dateHired : Date
+    }
+    class MedicalCertification {
+        -name : String
+        -dateIssued : Date
+        -expiryDate : Date
+        -status : String
+        -certifyingBody : String
+    }
+    MedicalCertification "1..N" -- "1" MedicalStaff : certifies

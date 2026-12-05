@@ -1,0 +1,30 @@
+classDiagram
+    namespace ClientLayer {
+        class FormContainer {
+            -theModel : IModel
+            +getModel() IModel
+        }
+        class FormLogin {
+            -theModel : IModel
+        }
+        class FormAdministrator {
+            -theModel : IModel
+        }
+    }
+    namespace BusinessRules {
+        class IModel {
+            <<interface>>
+        }
+        class Model {
+            -userList : List~IUser~
+            -dataLayer : IDataLayer
+            +getDataLayer() IDataLayer
+            +addUser(theUser : IUser)
+            +login(aUserName : String, aPass : String) Boolean
+        }
+    }
+    FormContainer ..> FormLogin : instantiate
+    FormLogin ..> FormAdministrator : instantiate
+    Model ..|> IModel
+    FormLogin --> IModel
+    FormAdministrator --> IModel

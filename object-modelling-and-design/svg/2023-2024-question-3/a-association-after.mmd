@@ -1,0 +1,35 @@
+classDiagram
+    class IPerson {
+        <<interface>>
+        +getPersonID() Integer$
+        +getFluVaccinationList() List~IFluVaccination~$
+    }
+    class Person {
+        -personID : Integer$
+        -name : String
+        -Address : String
+        -SocialSecurityNumber : String
+        -DateOfBirth : Date
+        -PhoneNumber : String
+        -fluVaccinationList : List~IFluVaccination~$
+    }
+    class IFluVaccination {
+        <<interface>>
+        +getFluVaccinationID() Integer$
+        +getPersonID() Integer$
+    }
+    class FluVaccination {
+        -fluVaccinationID : Integer$
+        -personID : Integer$
+        -Name : String
+        -Manufacturer : String
+        -DateAdministered : Date
+        -DosageInML : Integer
+    }
+    Person ..|> IPerson
+    FluVaccination ..|> IFluVaccination
+    Person "1" --> "0..*" FluVaccination : has
+    style IPerson fill:#cfe2ff,stroke:#0b5ed7,stroke-width:3px,color:#000
+    style Person fill:#cfe2ff,stroke:#0b5ed7,stroke-width:3px,color:#000
+    style IFluVaccination fill:#cfe2ff,stroke:#0b5ed7,stroke-width:3px,color:#000
+    style FluVaccination fill:#cfe2ff,stroke:#0b5ed7,stroke-width:3px,color:#000

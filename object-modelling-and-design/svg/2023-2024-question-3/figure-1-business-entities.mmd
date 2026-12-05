@@ -1,0 +1,40 @@
+classDiagram
+    namespace BusinessRules {
+        class Model
+    }
+    namespace BusinessEntities {
+        class IHseUser {
+            <<interface>>
+        }
+        class IPerson {
+            <<interface>>
+        }
+        class IFluVaccination {
+            <<interface>>
+        }
+        class User {
+            -UserName : String
+            -Password : String
+            -EmployeeNumber : String
+        }
+        class Person {
+            -name : String
+            -Address : String
+            -SocialSecurityNumber : String
+            -DateOfBirth : Date
+            -PhoneNumber : String
+        }
+        class FluVaccination {
+            -Name : String
+            -Manufacturer : String
+            -DateAdministered : Date
+            -DosageInML : Integer
+        }
+    }
+    User ..|> IHseUser
+    Person ..|> IPerson
+    FluVaccination ..|> IFluVaccination
+    Model --> IHseUser
+    Model --> IPerson
+    Model --> IFluVaccination
+    Person "1" -- "0..*" FluVaccination : is administered

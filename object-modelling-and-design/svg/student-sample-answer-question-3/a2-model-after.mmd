@@ -1,0 +1,21 @@
+classDiagram
+    class Model {
+        -medicalStaffList : List~IMedicalStaff~
+        -medicalCertificationList : List~IMedicalCertification~
+        -populateMedicalStaff()
+        +addNewMedicalCertification(...) Boolean
+        +findMedicalStaff(staffID : Integer) IMedicalStaff
+        +getCurrentCertifications() List~IMedicalCertification~$
+        -isCurrent(cert : IMedicalCertification) Boolean$
+    }
+    class IMedicalCertification {
+        <<interface>>
+        +CertificationID : Integer
+        +StaffID : Integer
+        +Name : String$
+        +ExpiryDate : Date$
+        +Status : String$
+    }
+    Model "1" --> "0..*" IMedicalCertification : medicalCertificationList
+    style Model fill:#cfe2ff,stroke:#0b5ed7,stroke-width:3px,color:#000
+    style IMedicalCertification fill:#cfe2ff,stroke:#0b5ed7,stroke-width:3px,color:#000

@@ -1,0 +1,39 @@
+classDiagram
+    namespace BusinessRules {
+        class Model
+    }
+    namespace BusinessEntities {
+        class IHseUser {
+            <<interface>>
+        }
+        class IMedicalTeam {
+            <<interface>>
+        }
+        class IMedicalStaff {
+            <<interface>>
+        }
+        class User {
+            -UserName : String
+            -Password : String
+            -EmployeeNumber : String
+        }
+        class MedicalTeam {
+            -name : String
+            -dateCreated : String
+            -description : String
+            -status : String
+        }
+        class MedicalStaff {
+            -name : String
+            -address : String
+            -qualifications : Sring
+            -dateHired : Date
+        }
+    }
+    User ..|> IHseUser
+    MedicalTeam ..|> IMedicalTeam
+    MedicalStaff ..|> IMedicalStaff
+    Model --> IHseUser
+    Model --> IMedicalTeam
+    Model --> IMedicalStaff
+    MedicalTeam "0..1" -- "0..*" MedicalStaff : has assigned

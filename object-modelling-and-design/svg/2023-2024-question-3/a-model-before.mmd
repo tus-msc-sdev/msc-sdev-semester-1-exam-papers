@@ -1,0 +1,12 @@
+classDiagram
+    class Model {
+        -userList : List~IUser~
+        -dataLayer : IDataLayer
+        +getDataLayer() IDataLayer
+        +addUser(theUser : IUser)
+        +login(aUserName : String, aPass : String) Boolean
+    }
+    class IModel {
+        <<interface>>
+    }
+    Model ..|> IModel

@@ -1,0 +1,18 @@
+classDiagram
+    class Model {
+        -medicalStaffList : List~IMedicalStaff~
+        +getCurrentCertifications() List~IMedicalCertification~
+        +searchUncertifiedStaff() List~IMedicalStaff~$
+        -hasCurrentCertification(staff : IMedicalStaff) Boolean$
+        -isCurrent(cert : IMedicalCertification) Boolean
+    }
+    class IMedicalStaff {
+        <<interface>>
+        +StaffID : Integer
+        +Name : String$
+        +Qualifications : String$
+        +CertificationList : List~IMedicalCertification~
+    }
+    Model "1" --> "0..*" IMedicalStaff : medicalStaffList
+    style Model fill:#cfe2ff,stroke:#0b5ed7,stroke-width:3px,color:#000
+    style IMedicalStaff fill:#cfe2ff,stroke:#0b5ed7,stroke-width:3px,color:#000

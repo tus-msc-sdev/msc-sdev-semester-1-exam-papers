@@ -1,0 +1,19 @@
+classDiagram
+    class Form {
+        <<WinForms>>
+    }
+    class FormAdministrator {
+        -theModel : IModel
+    }
+    class MedicalCertificateForm {
+        -theModel : IModel
+    }
+    class MedicalCertificationFactory {
+        <<static>>
+        +GetMedicalCertification(...) IMedicalCertification$
+        +SetMedicalCertification(aCert : IMedicalCertification)$
+    }
+    Form <|-- MedicalCertificateForm
+    FormAdministrator ..> MedicalCertificateForm : instantiate
+    style MedicalCertificateForm fill:#fff3b0,stroke:#b58900,stroke-width:3px,color:#000
+    style MedicalCertificationFactory fill:#fff3b0,stroke:#b58900,stroke-width:3px,color:#000

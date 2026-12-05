@@ -1,0 +1,15 @@
+ie.tus.datatypes DataTypeTest
+ie.ait.statics class A
+ie.ait.ainheritance InstanceDemo
+ie.ait.classdesign ChangeTest
+ie.ait.ainheritance Person
+ie.tus.datatypes class InitTest
+ie.ait.switchs public class SwitchTests
+ie.ait.ainheritance Manager2
+IfTests
+ie.ait.mcq3test3 Base2
+Cheetah
+SubSubAlpha
+ie.ait.statics Alias
+ZooKeeper.java
+DogShow

@@ -1,0 +1,23 @@
+classDiagram
+    class Model {
+        -userList : List~IUser~
+        -medicalStaffList : List~IMedicalStaff~$
+        -medicalCertificationList : List~IMedicalCertification~$
+        -dataLayer : IDataLayer
+        +getDataLayer() IDataLayer
+        +addUser(theUser : IUser)
+        +login(aUserName : String, aPass : String) Boolean
+        -populateMedicalStaff()$
+        +addNewMedicalCertification(...) Boolean$
+        +findMedicalStaff(staffID : Integer) IMedicalStaff$
+    }
+    class IModel {
+        <<interface>>
+        +MedicalStaffList : List~IMedicalStaff~$
+        +MedicalCertificationList : List~IMedicalCertification~$
+        +addNewMedicalCertification(...) Boolean$
+        +findMedicalStaff(staffID : Integer) IMedicalStaff$
+    }
+    Model ..|> IModel
+    style Model fill:#cfe2ff,stroke:#0b5ed7,stroke-width:3px,color:#000
+    style IModel fill:#cfe2ff,stroke:#0b5ed7,stroke-width:3px,color:#000

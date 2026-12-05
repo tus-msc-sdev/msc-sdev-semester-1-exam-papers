@@ -1,0 +1,37 @@
+classDiagram
+    class Model {
+        -userList : List~IUser~
+        -dataLayer : IDataLayer
+        +getDataLayer() IDataLayer
+        +addUser(theUser : IUser)
+        +login(aUserName : String, aPass : String) Boolean
+        +searchUnvaccinated() List~IPerson~$
+        +getAllUsers() List~IPerson~$
+        +getVaccinesForUser(personID : Integer) List~IFluVaccination~$
+        +loadVaccinesForEveryUser()$
+    }
+    class IModel {
+        <<interface>>
+        +searchUnvaccinated() List~IPerson~$
+        +getAllUsers() List~IPerson~$
+        +getVaccinesForUser(personID : Integer) List~IFluVaccination~$
+        +loadVaccinesForEveryUser()$
+    }
+    class FormAdministrator {
+        -theModel : IModel
+    }
+    class DisplayPersonDetailsForm {
+        -theModel : IModel
+    }
+    class SearchUnvaccinatedForm {
+        -theModel : IModel
+    }
+    Model ..|> IModel
+    FormAdministrator ..> DisplayPersonDetailsForm : instantiate
+    FormAdministrator ..> SearchUnvaccinatedForm : instantiate
+    DisplayPersonDetailsForm --> IModel
+    SearchUnvaccinatedForm --> IModel
+    style Model fill:#cfe2ff,stroke:#0b5ed7,stroke-width:3px,color:#000
+    style IModel fill:#cfe2ff,stroke:#0b5ed7,stroke-width:3px,color:#000
+    style DisplayPersonDetailsForm fill:#fff3b0,stroke:#b58900,stroke-width:3px,color:#000
+    style SearchUnvaccinatedForm fill:#fff3b0,stroke:#b58900,stroke-width:3px,color:#000

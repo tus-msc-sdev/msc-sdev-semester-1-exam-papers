@@ -1,0 +1,14 @@
+classDiagram
+    class Model {
+        -medicalStaffList : List~IMedicalStaff~
+        -medicalCertificationList : List~IMedicalCertification~
+        -populateMedicalStaff()
+        +addNewMedicalCertification(...) Boolean
+        +findMedicalStaff(staffID : Integer) IMedicalStaff
+    }
+    class IMedicalCertification {
+        <<interface>>
+        +CertificationID : Integer
+        +StaffID : Integer
+    }
+    Model "1" --> "0..*" IMedicalCertification : medicalCertificationList
