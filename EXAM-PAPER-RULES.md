@@ -1,0 +1,104 @@
+# 📝 Exam paper markdown rules
+
+How every exam paper in this repo is turned into markdown, and how its solution file is set out. The goal is one shape for every paper, so a question and its answer always sit at the same heading level with the same number.
+
+**Contents:** [Files](#-files) · [Headings](#-headings) · [What to drop](#-what-to-drop) · [Content](#-content) · [Solution files](#-solution-files) · [Workflow](#-workflow) · [More reading](#-more-reading)
+
+> [!IMPORTANT]
+> In the solution, every question heading is followed by a matching answer heading at the same level: `## Question 1` → `## Answer 1`, `### Question 1.a` → `### Answer 1.a`, `#### Question 1.a.1` → `#### Answer 1.a.1`. No Roman numerals anywhere in a heading.
+
+## 📁 Files
+
+Two folders only, no deeper levels: `pdf/` and `markdown/`.
+
+| File | Folder | Name |
+| --- | --- | --- |
+| The paper (PDF) | `pdf/` | `<year>-<module>-<code>-paper.pdf` |
+| The paper (markdown) | `markdown/` | `<year>-<module>-<code>-paper.md` |
+| The solution | `markdown/` | `<year>-<module>-<code>-solution.md` |
+
+- `<year>` is the academic year the paper prints, e.g. `2023-2024` for Winter Examinations 2023/2024.
+- `<module>` is the module name in lower case with dashes, e.g. `object-oriented-programming-i`.
+- `<code>` is the module code in lower case, e.g. `sftw09055` (not the paper's own number after it, such as -29468).
+- Add the sitting after the year (`2024-2025-summer-…`) only when the same module has more than one sitting a year, and `repeat` for a repeat paper (`2024-2025-repeat-…`). If the paper prints its exact date, that can go in instead of the year.
+- Example: `2023-2024-object-oriented-programming-i-sftw09055-paper.md`.
+- One paper per file. Never merge two years into one file.
+
+## 🔢 Headings
+
+| On the paper | In the paper and the solution | Added in the solution | Level |
+| --- | --- | --- | --- |
+| Title | `# <CODE> <Module>: <Sitting> Examinations <Year>` | `# <CODE> <Module>: <Sitting> Examinations <Year>: Solution` (replaces the H1) | H1 |
+| Front page | `## Exam Paper Details` | nothing | H2 |
+| QUESTION 1 | `## Question 1` | `## Answer 1` | H2 |
+| Q 1(a) | `### Question 1.a` | `### Answer 1.a` | H3 |
+| Q 1(a)(i) or 1(a)1 | `#### Question 1.a.1` | `#### Answer 1.a.1` | H4 |
+| MCQ 5 inside Question 1 | `### Question 1.5` | `### Answer 1.5` | H3 |
+
+- Roman numerals become Arabic numbers: (i) → 1, (ii) → 2, (iv) → 4.
+- Part letters are lower case and joined with dots: `1.a`, never `1(a)`, `1A` or `1 a`.
+- A question numbered on the paper (an MCQ, a numbered sub-question) keeps the paper's own number at the next level down: `1.5`.
+- Only one H1 per file, and every heading is unique (that's why each repeats its full number).
+- Marks go on their own bold line straight under the heading: `**[Total Marks: 25]**` under a question, `**[10 Marks]**` under a part.
+- A `---` line separates the front page from Question 1.
+
+## 🧹 What to drop
+
+| From the OCR | Do this |
+| --- | --- |
+| `## Page N` blocks | remove; the questions carry the structure |
+| Page headers and footers (`Page 3 of 7`, module line) | remove |
+| `[End of Question N]`, `[END OF EXAM]` | remove |
+| Bullet glyphs (Word's symbol-font bullets, `o`, `▪`) | real nested markdown lists |
+| Bare `Q 1` labels under a question | remove |
+| "on the next page", "see page 7" | "below" |
+| Line breaks inside a sentence | join into one line |
+
+## ✍️ Content
+
+- **Front page:** `## Exam Paper Details` with the university, sitting, module, a Programme(s) table (add a Lecturer column if the paper names one), Year of Study, an Examiner(s) table, Time Allowed, Instructions, the standard notices and the requirements. End with `Source: [<pdf name>](<pdf name>)`.
+- **Text is the paper's:** copy the wording exactly. Keep the paper's typos and mark them `(sic)`, e.g. *QualityJorrnalism* (sic). Keep italics and bold where the paper uses them.
+- **Lists:** "Extra instructions" become nested lists; numbered steps stay numbered (Arabic).
+- **Sample output:** a `text` code block, spacing as printed.
+- **Code shown as a picture:** transcribe it into a `java` (or the right language) code block. If the question refers to line numbers, say which line the listing starts at, or keep the numbers when they're part of the question.
+- **UML diagrams:** a `mermaid` `classDiagram`, with the package named above it. What Mermaid can't draw goes in a short "Notes on the diagram" list under it: class visibility (`+`, `~`, `-`), nested (inner) classes, static members, and the diagram's own notes, quoted.
+- **Marking schemes:** a table of part and marks; sub-marks in brackets on `-` rows under their part.
+- **MCQs:** the question text, any code, then `*Please select N option(s)*`, then the options as a list lettered `(a)`, `(b)`, `(c)`… from the top. Code options go in backticks.
+
+## 🧾 Solution files
+
+- The solution starts as a complete copy of the paper's markdown, renamed `-paper` → `-solution`.
+- H1 is the paper's title with `: Solution` on the end.
+- Straight under it, a note that these are study answers, not the examiner's:
+
+  ```markdown
+  > [!NOTE]
+  > Study answers written for revision, not official solutions from the examiners.
+  ```
+
+- Each question keeps its heading and text, and its answer goes straight under it at the same level: `### Question 1.a` is followed by `### Answer 1.a`. A question with no parts gets `## Answer 1` after its text.
+- MCQ answers give the letter(s) first, then the reason: `**(c)** It must have exactly one abstract method...`.
+- Code answers go in fenced blocks with a language tag.
+
+## 🔁 Workflow
+
+1. Put the PDF in `pdf/` under its new name, then convert it with the OCR tool (text layer where there is one, RapidOCR for picture-only pages):
+
+   ```powershell
+   & C:\Users\user\GitHub\the-moodler\the-moodler-ts\server\.venv-ocr\Scripts\python.exe C:\Users\user\GitHub\the-moodler\the-moodler-ts\server\ocr\ocr_pdf.py pdf\<name>-paper.pdf markdown\<name>-paper.md <scratch image folder>
+   ```
+
+2. Commit the raw OCR markdown on its own, so the clean-up shows as a diff.
+3. Review the markdown against the PDF page by page and rewrite it to these rules. Pictures (UML, code, MCQ boxes) have no text layer, so they're transcribed by hand.
+4. Mark reviews the diff before the clean-up is committed.
+5. Copy the finished paper to `-solution.md`, commit the copy, then write the answers into it.
+
+> [!TIP]
+> The three Object Oriented Programming I papers (SFTW09055, 2023/24 to 2025/26, in `markdown/`) are the worked examples of every rule here.
+
+## 📚 More reading
+
+| Doc | What's in it |
+| --- | --- |
+| [_index/index.md](_index/index.md) | Every folder on the exam papers site, with file counts and sizes |
+| [The Moodler's exam-papers README](../the-moodler/the-moodler-ts/exam-papers/README.md) | The extension and server that download the papers here |
