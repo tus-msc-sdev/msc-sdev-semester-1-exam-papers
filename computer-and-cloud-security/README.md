@@ -8,9 +8,9 @@ Past exam paper for COMP09004-29490 Computer and Cloud Security (MSc in Software
 
 ## 📝 Exam papers
 
-| Year      | Sitting | Examiner         | Format          | Paper                                                                      | Solution                                                                         | PDF                                                                  |
-|-----------|---------|------------------|-----------------|----------------------------------------------------------------------------|----------------------------------------------------------------------------------|----------------------------------------------------------------------|
-| 2024-2025 | Summer  | Ms. Sharon Gurry | 4 of 5, 3 hours | [Paper](markdown/2024-2025-computer-and-cloud-security-comp09004-paper.md) | [Solution](markdown/2024-2025-computer-and-cloud-security-comp09004-solution.md) | [PDF](pdf/2024-2025-computer-and-cloud-security-comp09004-paper.pdf) |
+| Year      | Sitting | Examiner         | Format          | Paper                                                                                 | Solution                                                                                        | PDF                                                                         | Pages                                                                        |
+|-----------|---------|------------------|-----------------|---------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------|------------------------------------------------------------------------------|
+| 2024-2025 | Summer  | Ms. Sharon Gurry | 4 of 5, 3 hours | [![md-exam] Paper](markdown/2024-2025-computer-and-cloud-security-comp09004-paper.md) | [![md-solution] Solution](markdown/2024-2025-computer-and-cloud-security-comp09004-solution.md) | [![pdf] PDF](pdf/2024-2025-computer-and-cloud-security-comp09004-paper.pdf) | [![png] Pages](png/2024-2025-computer-and-cloud-security-comp09004-paper.md) |
 
 > [!NOTE]
 > Only the 24-25 paper is here so far. The exam site also has this module for 2021-22, 2022-23 and 2023-24. The solution is study answers, not the examiner's.
@@ -35,3 +35,10 @@ Past exam paper for COMP09004-29490 Computer and Cloud Security (MSc in Software
 | [Revision home](../README.md)                                                   | Every module in this repo                                |
 | [Container Design and Deployment](../container-design-and-deployment/README.md) | Virtualisation, hypervisors and containers in more depth |
 | [EXAM-PAPER-RULES.md](../EXAM-PAPER-RULES.md)                                   | How the papers and solutions are set out                 |
+
+<!-- Moodler icons. md-exam and md-solution use the plain markdown icon until their own icons are made. -->
+
+[md-exam]: https://the-moodler.github.io/assets/v/latest/file-icons/m/md-16.png
+[md-solution]: https://the-moodler.github.io/assets/v/latest/file-icons/m/md-16.png
+[pdf]: https://the-moodler.github.io/assets/v/latest/file-icons/p/pdf-16.png
+[png]: https://the-moodler.github.io/assets/v/latest/file-icons/p/png-16.png

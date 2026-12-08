@@ -8,9 +8,9 @@ Past exam paper for SFTW06034-32854 Software Development for Cloud 2.2 (BSc and 
 
 ## 📝 Exam papers
 
-| Year      | Sitting | Examiner         | Format          | Paper                                                                             | Solution                                                                                | PDF                                                                         |
-|-----------|---------|------------------|-----------------|-----------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------|-----------------------------------------------------------------------------|
-| 2025-2026 | Summer  | Dr. Declan Byrne | 3 of 4, 2 hours | [Paper](markdown/2025-2026-software-development-for-cloud-2-2-sftw06034-paper.md) | [Solution](markdown/2025-2026-software-development-for-cloud-2-2-sftw06034-solution.md) | [PDF](pdf/2025-2026-software-development-for-cloud-2-2-sftw06034-paper.pdf) |
+| Year      | Sitting | Examiner         | Format          | Paper                                                                                        | Solution                                                                                               | PDF                                                                                | Pages                                                                               |
+|-----------|---------|------------------|-----------------|----------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
+| 2025-2026 | Summer  | Dr. Declan Byrne | 3 of 4, 2 hours | [![md-exam] Paper](markdown/2025-2026-software-development-for-cloud-2-2-sftw06034-paper.md) | [![md-solution] Solution](markdown/2025-2026-software-development-for-cloud-2-2-sftw06034-solution.md) | [![pdf] PDF](pdf/2025-2026-software-development-for-cloud-2-2-sftw06034-paper.pdf) | [![png] Pages](png/2025-2026-software-development-for-cloud-2-2-sftw06034-paper.md) |
 
 > [!NOTE]
 > Only the 25-26 paper is here so far. The exam site also has this module for 2021-22 to 2024-25. The solution is study answers, not the examiner's.
@@ -36,3 +36,10 @@ Past exam paper for SFTW06034-32854 Software Development for Cloud 2.2 (BSc and 
 | [Software Development for Cloud 3](../software-development-for-cloud-3/README.md)     | The year 3 module                        |
 | [Applied Scripting](../applied-scripting/README.md)                                   | More Python papers                       |
 | [EXAM-PAPER-RULES.md](../EXAM-PAPER-RULES.md)                                         | How the papers and solutions are set out |
+
+<!-- Moodler icons. md-exam and md-solution use the plain markdown icon until their own icons are made. -->
+
+[md-exam]: https://the-moodler.github.io/assets/v/latest/file-icons/m/md-16.png
+[md-solution]: https://the-moodler.github.io/assets/v/latest/file-icons/m/md-16.png
+[pdf]: https://the-moodler.github.io/assets/v/latest/file-icons/p/pdf-16.png
+[png]: https://the-moodler.github.io/assets/v/latest/file-icons/p/png-16.png

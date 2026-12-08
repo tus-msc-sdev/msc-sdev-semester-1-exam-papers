@@ -8,9 +8,9 @@ Past exam paper for SFTW08054-23857 Networks and Cloud Architecture (Higher Dipl
 
 ## 📝 Exam papers
 
-| Year      | Sitting | Examiner           | Format          | Paper                                                                          | Solution                                                                             | PDF                                                                      |
-|-----------|---------|--------------------|-----------------|--------------------------------------------------------------------------------|--------------------------------------------------------------------------------------|--------------------------------------------------------------------------|
-| 2024-2025 | Summer  | Dr. Jackie Stewart | 3 of 4, 2 hours | [Paper](markdown/2024-2025-networks-and-cloud-architecture-sftw08054-paper.md) | [Solution](markdown/2024-2025-networks-and-cloud-architecture-sftw08054-solution.md) | [PDF](pdf/2024-2025-networks-and-cloud-architecture-sftw08054-paper.pdf) |
+| Year      | Sitting | Examiner           | Format          | Paper                                                                                     | Solution                                                                                            | PDF                                                                             | Pages                                                                            |
+|-----------|---------|--------------------|-----------------|-------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------|----------------------------------------------------------------------------------|
+| 2024-2025 | Summer  | Dr. Jackie Stewart | 3 of 4, 2 hours | [![md-exam] Paper](markdown/2024-2025-networks-and-cloud-architecture-sftw08054-paper.md) | [![md-solution] Solution](markdown/2024-2025-networks-and-cloud-architecture-sftw08054-solution.md) | [![pdf] PDF](pdf/2024-2025-networks-and-cloud-architecture-sftw08054-paper.pdf) | [![png] Pages](png/2024-2025-networks-and-cloud-architecture-sftw08054-paper.md) |
 
 > [!NOTE]
 > Only the 24-25 paper is here so far. The exam site also has this module for 2021-22, 2022-23 and 2023-24. The solution is study answers, not the examiner's.
@@ -34,3 +34,10 @@ Past exam paper for SFTW08054-23857 Networks and Cloud Architecture (Higher Dipl
 | [Revision home](../README.md)                                                                       | Every module in this repo                 |
 | [Computer Architecture and Cloud Computing](../computer-architecture-and-cloud-computing/README.md) | More cloud models, paging and concurrency |
 | [EXAM-PAPER-RULES.md](../EXAM-PAPER-RULES.md)                                                       | How the papers and solutions are set out  |
+
+<!-- Moodler icons. md-exam and md-solution use the plain markdown icon until their own icons are made. -->
+
+[md-exam]: https://the-moodler.github.io/assets/v/latest/file-icons/m/md-16.png
+[md-solution]: https://the-moodler.github.io/assets/v/latest/file-icons/m/md-16.png
+[pdf]: https://the-moodler.github.io/assets/v/latest/file-icons/p/pdf-16.png
+[png]: https://the-moodler.github.io/assets/v/latest/file-icons/p/png-16.png

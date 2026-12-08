@@ -8,9 +8,9 @@ Past exam paper for SFTW09022-12568 Computer Architecture and Cloud Computing (M
 
 ## 📝 Exam papers
 
-| Year      | Sitting | Examiner                             | Format          | Paper                                                                                    | Solution                                                                                       | PDF                                                                                |
-|-----------|---------|--------------------------------------|-----------------|------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------|
-| 2025-2026 | Winter  | Niall Murray, Thiago Braga Rodrigues | 3 of 4, 2 hours | [Paper](markdown/2025-2026-computer-architecture-and-cloud-computing-sftw09022-paper.md) | [Solution](markdown/2025-2026-computer-architecture-and-cloud-computing-sftw09022-solution.md) | [PDF](pdf/2025-2026-computer-architecture-and-cloud-computing-sftw09022-paper.pdf) |
+| Year      | Sitting | Examiner                             | Format          | Paper                                                                                               | Solution                                                                                                      | PDF                                                                                       | Pages                                                                                      |
+|-----------|---------|--------------------------------------|-----------------|-----------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------|
+| 2025-2026 | Winter  | Niall Murray, Thiago Braga Rodrigues | 3 of 4, 2 hours | [![md-exam] Paper](markdown/2025-2026-computer-architecture-and-cloud-computing-sftw09022-paper.md) | [![md-solution] Solution](markdown/2025-2026-computer-architecture-and-cloud-computing-sftw09022-solution.md) | [![pdf] PDF](pdf/2025-2026-computer-architecture-and-cloud-computing-sftw09022-paper.pdf) | [![png] Pages](png/2025-2026-computer-architecture-and-cloud-computing-sftw09022-paper.md) |
 
 > [!NOTE]
 > Only the 25-26 paper is here so far. The exam site also has this module for 2021-22 to 2024-25. The solution is study answers, not the examiner's.
@@ -34,3 +34,10 @@ Past exam paper for SFTW09022-12568 Computer Architecture and Cloud Computing (M
 | [Revision home](../README.md)                                                   | Every module in this repo                             |
 | [Networks and Cloud Architecture](../networks-and-cloud-architecture/README.md) | Cloud models and hypervisors from the networking side |
 | [EXAM-PAPER-RULES.md](../EXAM-PAPER-RULES.md)                                   | How the papers and solutions are set out              |
+
+<!-- Moodler icons. md-exam and md-solution use the plain markdown icon until their own icons are made. -->
+
+[md-exam]: https://the-moodler.github.io/assets/v/latest/file-icons/m/md-16.png
+[md-solution]: https://the-moodler.github.io/assets/v/latest/file-icons/m/md-16.png
+[pdf]: https://the-moodler.github.io/assets/v/latest/file-icons/p/pdf-16.png
+[png]: https://the-moodler.github.io/assets/v/latest/file-icons/p/png-16.png
