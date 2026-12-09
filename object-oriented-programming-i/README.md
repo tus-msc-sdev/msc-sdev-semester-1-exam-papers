@@ -6,11 +6,11 @@ Choose **Read** for searchable Markdown, **PDF** for the original, or **Pages** 
 
 ## Exam papers
 
-| Year      | Exam      | Sitting | Paper                                                                                                                                                                                                                                              | Solution                                                                             |
-|-----------|-----------|---------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------|
-| 2025/2026 | SFTW09055 | Winter  | [![md] Read](markdown/2025-2026-object-oriented-programming-i-sftw09055-paper.md) · [![pdf] PDF](pdf/2025-2026-object-oriented-programming-i-sftw09055-paper.pdf) · [![png] Pages](png/2025-2026-object-oriented-programming-i-sftw09055-paper.md) | [![md] Read](markdown/2025-2026-object-oriented-programming-i-sftw09055-solution.md) |
-| 2024/2025 | SFTW09055 | Winter  | [![md] Read](markdown/2024-2025-object-oriented-programming-i-sftw09055-paper.md) · [![pdf] PDF](pdf/2024-2025-object-oriented-programming-i-sftw09055-paper.pdf) · [![png] Pages](png/2024-2025-object-oriented-programming-i-sftw09055-paper.md) | [![md] Read](markdown/2024-2025-object-oriented-programming-i-sftw09055-solution.md) |
-| 2023/2024 | SFTW09055 | Winter  | [![md] Read](markdown/2023-2024-object-oriented-programming-i-sftw09055-paper.md) · [![pdf] PDF](pdf/2023-2024-object-oriented-programming-i-sftw09055-paper.pdf) · [![png] Pages](png/2023-2024-object-oriented-programming-i-sftw09055-paper.md) | [![md] Read](markdown/2023-2024-object-oriented-programming-i-sftw09055-solution.md) |
+| Year      | Exam      | Sitting | Paper                                                                                                                                                                                                                                                   | Solution                                                                                      |
+|-----------|-----------|---------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------|
+| 2025/2026 | SFTW09055 | Winter  | [![md-exam] Read](markdown/2025-2026-object-oriented-programming-i-sftw09055-paper.md) · [![pdf] PDF](pdf/2025-2026-object-oriented-programming-i-sftw09055-paper.pdf) · [![png] Pages](png/2025-2026-object-oriented-programming-i-sftw09055-paper.md) | [![md-solution] Read](markdown/2025-2026-object-oriented-programming-i-sftw09055-solution.md) |
+| 2024/2025 | SFTW09055 | Winter  | [![md-exam] Read](markdown/2024-2025-object-oriented-programming-i-sftw09055-paper.md) · [![pdf] PDF](pdf/2024-2025-object-oriented-programming-i-sftw09055-paper.pdf) · [![png] Pages](png/2024-2025-object-oriented-programming-i-sftw09055-paper.md) | [![md-solution] Read](markdown/2024-2025-object-oriented-programming-i-sftw09055-solution.md) |
+| 2023/2024 | SFTW09055 | Winter  | [![md-exam] Read](markdown/2023-2024-object-oriented-programming-i-sftw09055-paper.md) · [![pdf] PDF](pdf/2023-2024-object-oriented-programming-i-sftw09055-paper.pdf) · [![png] Pages](png/2023-2024-object-oriented-programming-i-sftw09055-paper.md) | [![md-solution] Read](markdown/2023-2024-object-oriented-programming-i-sftw09055-solution.md) |
 
 ## How to use the solutions
 
@@ -94,7 +94,11 @@ The solution files contain revision answers, rather than official examiner marki
 | Arrays                         | [![md] Questions](EX/markdown/arrays-questions-m-d959606.md)                                      | [![md] Solution](EX/markdown/arrays-solutions-m-d959606.md)     |
 | Exceptions                     | [![md] Questions](EX/markdown/exceptions-q-and-ans-m-r959608.md) (combined questions and answers) | [![md] Solution](EX/markdown/exceptions-q-and-ans-m-r959608.md) |
 
+<!-- md-exam and md-solution use the plain markdown icon until their own icons are made. -->
+
 [md]: https://the-moodler.github.io/assets/v/latest/file-icons/m/md-16.png
+[md-exam]: https://the-moodler.github.io/assets/v/latest/file-icons/m/md-16.png
+[md-solution]: https://the-moodler.github.io/assets/v/latest/file-icons/m/md-16.png
 [pdf]: https://the-moodler.github.io/assets/v/latest/file-icons/p/pdf-16.png
 [png]: https://the-moodler.github.io/assets/v/latest/file-icons/p/png-16.png
 [py]: https://the-moodler.github.io/assets/v/latest/file-icons/p/py-16.png
