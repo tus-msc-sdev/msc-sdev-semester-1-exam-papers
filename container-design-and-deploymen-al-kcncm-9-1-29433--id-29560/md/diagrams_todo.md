@@ -1,0 +1,93 @@
+# Slides/pages with pictures or diagram-like drawings
+
+Candidates for redrawing as Mermaid.
+
+- 26-lecture-5-1-container-design-and-packaging, slide/page 2 - 3 picture(s)
+- 26-lecture-5-1-container-design-and-packaging, slide/page 4 - diagram written as Mermaid automatically: check it
+- 26-lecture-5-1-container-design-and-packaging, slide/page 6 - 1 picture(s)
+- 26-lecture-5-1-container-design-and-packaging, slide/page 7 - 1 picture(s)
+- 26-lecture-5-1-container-design-and-packaging, slide/page 8 - 1 picture(s)
+- 26-lecture-5-1-container-design-and-packaging, slide/page 10 - 3 picture(s)
+- 26-lecture-5-1-container-design-and-packaging, slide/page 13 - 1 picture(s)
+- 26-lecture-5-1-container-design-and-packaging, slide/page 14 - 1 picture(s)
+- 26-lecture-5-1-container-design-and-packaging, slide/page 15 - 1 picture(s)
+- 26-lecture-5-1-container-design-and-packaging, slide/page 16 - 1 picture(s)
+- 26-lecture-5-1-container-design-and-packaging, slide/page 17 - 1 picture(s)
+- 26-lecture-5-1-container-design-and-packaging, slide/page 18 - 1 picture(s)
+- 26-lecture-5-1-container-design-and-packaging, slide/page 19 - 2 picture(s)
+- 26-lecture-5-1-container-design-and-packaging, slide/page 20 - diagram written as Mermaid automatically: check it
+- 26-lecture-5-1-container-design-and-packaging, slide/page 30 - 1 picture(s)
+- 27-lecture-5-2-designing-container-images, slide/page 2 - 2 picture(s)
+- 27-lecture-5-2-designing-container-images, slide/page 5 - diagram written as Mermaid automatically: check it
+- 27-lecture-5-2-designing-container-images, slide/page 6 - diagram written as Mermaid automatically: check it
+- 27-lecture-5-2-designing-container-images, slide/page 12 - diagram written as Mermaid automatically: check it
+- 27-lecture-5-2-designing-container-images, slide/page 16 - diagram written as Mermaid automatically: check it
+- 27-lecture-5-2-designing-container-images, slide/page 17 - diagram written as Mermaid automatically: check it
+- 27-lecture-5-2-designing-container-images, slide/page 18 - diagram written as Mermaid automatically: check it
+- 27-lecture-5-2-designing-container-images, slide/page 21 - diagram written as Mermaid automatically: check it
+- 29-lecture-5-3-container-state-and-persistence, slide/page 2 - 1 picture(s)
+- 29-lecture-5-3-container-state-and-persistence, slide/page 3 - diagram written as Mermaid automatically: check it
+- 29-lecture-5-3-container-state-and-persistence, slide/page 5 - diagram written as Mermaid automatically: check it
+- 29-lecture-5-3-container-state-and-persistence, slide/page 11 - diagram written as Mermaid automatically: check it
+- 29-lecture-5-3-container-state-and-persistence, slide/page 13 - diagram written as Mermaid automatically: check it
+- 29-lecture-5-3-container-state-and-persistence, slide/page 15 - diagram written as Mermaid automatically: check it
+- 29-lecture-5-3-container-state-and-persistence, slide/page 16 - diagram written as Mermaid automatically: check it
+- 30-lecture-5-4-contaner-networking-fundamentals, slide/page 2 - 2 picture(s)
+- 30-lecture-5-4-contaner-networking-fundamentals, slide/page 3 - diagram written as Mermaid automatically: check it
+- 30-lecture-5-4-contaner-networking-fundamentals, slide/page 4 - diagram written as Mermaid automatically: check it
+- 30-lecture-5-4-contaner-networking-fundamentals, slide/page 5 - diagram written as Mermaid automatically: check it
+- 30-lecture-5-4-contaner-networking-fundamentals, slide/page 6 - diagram written as Mermaid automatically: check it
+- 30-lecture-5-4-contaner-networking-fundamentals, slide/page 9 - diagram written as Mermaid automatically: check it
+- 30-lecture-5-4-contaner-networking-fundamentals, slide/page 11 - diagram written as Mermaid automatically: check it
+- 30-lecture-5-4-contaner-networking-fundamentals, slide/page 13 - diagram written as Mermaid automatically: check it
+- 31-tutorial-5-1-containers-in-practice, slide/page 2 - 3 picture(s)
+- 31-tutorial-5-1-containers-in-practice, slide/page 6 - 2 picture(s)
+- 31-tutorial-5-1-containers-in-practice, slide/page 7 - 1 picture(s)
+- 31-tutorial-5-1-containers-in-practice, slide/page 8 - 1 picture(s)
+- 31-tutorial-5-1-containers-in-practice, slide/page 9 - 1 picture(s)
+- 31-tutorial-5-1-containers-in-practice, slide/page 10 - 2 picture(s)
+- 31-tutorial-5-1-containers-in-practice, slide/page 11 - 1 picture(s)
+- 31-tutorial-5-1-containers-in-practice, slide/page 12 - 1 picture(s)
+- 31-tutorial-5-1-containers-in-practice, slide/page 13 - 1 picture(s)
+- 31-tutorial-5-1-containers-in-practice, slide/page 14 - diagram written as Mermaid automatically: check it
+- 31-tutorial-5-1-containers-in-practice, slide/page 16 - diagram written as Mermaid automatically: check it
+- 32-tutorial-5-2-containerising-coupon-service, slide/page 2 - 3 picture(s)
+- 32-tutorial-5-2-containerising-coupon-service, slide/page 4 - diagram written as Mermaid automatically: check it
+- 32-tutorial-5-2-containerising-coupon-service, slide/page 5 - diagram written as Mermaid automatically: check it
+- 32-tutorial-5-2-containerising-coupon-service, slide/page 6 - diagram written as Mermaid automatically: check it
+- 32-tutorial-5-2-containerising-coupon-service, slide/page 9 - 1 picture(s)
+- 32-tutorial-5-2-containerising-coupon-service, slide/page 10 - 1 picture(s)
+- 32-tutorial-5-2-containerising-coupon-service, slide/page 11 - 1 picture(s)
+- 32-tutorial-5-2-containerising-coupon-service, slide/page 12 - 1 picture(s)
+- 32-tutorial-5-2-containerising-coupon-service, slide/page 13 - 1 picture(s)
+- 32-tutorial-5-2-containerising-coupon-service, slide/page 14 - 2 picture(s)
+- 32-tutorial-5-2-containerising-coupon-service, slide/page 15 - 1 picture(s)
+- 32-tutorial-5-2-containerising-coupon-service, slide/page 16 - diagram written as Mermaid automatically: check it
+- 33-tutorial-5-3-state-and-persistence-in-practice, slide/page 2 - 1 picture(s)
+- 33-tutorial-5-3-state-and-persistence-in-practice, slide/page 5 - 1 picture(s)
+- 33-tutorial-5-3-state-and-persistence-in-practice, slide/page 6 - 1 picture(s)
+- 33-tutorial-5-3-state-and-persistence-in-practice, slide/page 7 - 1 picture(s)
+- 33-tutorial-5-3-state-and-persistence-in-practice, slide/page 8 - 1 picture(s)
+- 33-tutorial-5-3-state-and-persistence-in-practice, slide/page 9 - 1 picture(s)
+- 33-tutorial-5-3-state-and-persistence-in-practice, slide/page 10 - 1 picture(s)
+- 33-tutorial-5-3-state-and-persistence-in-practice, slide/page 11 - 2 picture(s)
+- 33-tutorial-5-3-state-and-persistence-in-practice, slide/page 13 - diagram written as Mermaid automatically: check it
+- 33-tutorial-5-3-state-and-persistence-in-practice, slide/page 15 - 1 picture(s)
+- 34-tutorial-5-4-container-networking-in-practice, slide/page 2 - 1 picture(s)
+- 34-tutorial-5-4-container-networking-in-practice, slide/page 5 - diagram written as Mermaid automatically: check it
+- 34-tutorial-5-4-container-networking-in-practice, slide/page 7 - 1 picture(s)
+- 34-tutorial-5-4-container-networking-in-practice, slide/page 8 - 1 picture(s)
+- 34-tutorial-5-4-container-networking-in-practice, slide/page 9 - 1 picture(s)
+- 34-tutorial-5-4-container-networking-in-practice, slide/page 10 - 1 picture(s)
+- 34-tutorial-5-4-container-networking-in-practice, slide/page 11 - 2 picture(s)
+- 34-tutorial-5-4-container-networking-in-practice, slide/page 12 - 1 picture(s)
+- 35-lecture-6-multi-container-applications, slide/page 2 - 1 picture(s)
+- 35-lecture-6-multi-container-applications, slide/page 4 - diagram written as Mermaid automatically: check it
+- 35-lecture-6-multi-container-applications, slide/page 6 - diagram written as Mermaid automatically: check it
+- 35-lecture-6-multi-container-applications, slide/page 9 - diagram written as Mermaid automatically: check it
+- 35-lecture-6-multi-container-applications, slide/page 11 - diagram written as Mermaid automatically: check it
+- 35-lecture-6-multi-container-applications, slide/page 12 - diagram written as Mermaid automatically: check it
+- 35-lecture-6-multi-container-applications, slide/page 13 - diagram written as Mermaid automatically: check it
+- 35-lecture-6-multi-container-applications, slide/page 18 - diagram written as Mermaid automatically: check it
+- 35-lecture-6-multi-container-applications, slide/page 20 - diagram written as Mermaid automatically: check it
+- 35-lecture-6-multi-container-applications, slide/page 22 - diagram written as Mermaid automatically: check it
