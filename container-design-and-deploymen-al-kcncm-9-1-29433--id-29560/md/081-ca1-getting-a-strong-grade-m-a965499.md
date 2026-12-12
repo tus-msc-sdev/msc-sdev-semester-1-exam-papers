@@ -23,13 +23,24 @@
 Focus on the quality of the engineering investigation — not the quantity of configuration screenshots.
 
 ```mermaid
-flowchart TD
-    A["Evidence<br/>Measure what happened"]
-    B["Interpretation<br/>Explain what it means"]
-    C["Judgement<br/>Evaluate why it matters"]
+flowchart LR
+    A["📏 <b>Evidence</b><br/>Measure what happened"]
+    B["💡 <b>Interpretation</b><br/>Explain what it means"]
+    C["⚖️ <b>Judgement</b><br/>Evaluate why it matters"]
+    A ~~~ B ~~~ C
+
+    classDef a fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a,stroke-width:2px
+    classDef b fill:#eef2ff,stroke:#a5b4fc,color:#312e81,stroke-width:2px
+    classDef c fill:#ecfdf5,stroke:#6ee7b7,color:#065f46,stroke-width:2px
+    class A a
+    class B b
+    class C c
 ```
 
-**A strong submission does more than show that the system worked.**
+> [!NOTE]
+> A strong submission does more than show that the system worked.
+
+---
 
 ## What the Markers Are Looking For
 
@@ -37,10 +48,13 @@ flowchart TD
 - A fair, controlled and repeatable investigation method
 - A technically credible implementation
 - Relevant evidence that supports the claims being made
-- Critical evaluation of what improved - and what did not
+- Critical evaluation of what improved — and what did not
 - Clear, professional communication across both deliverables
 
-**The highest marks come from evidence and evaluation, not from configuration alone.**
+> [!IMPORTANT]
+> The highest marks come from evidence and evaluation, not from configuration alone.
+
+---
 
 ## 1. Justify Your Decisions
 
@@ -51,7 +65,10 @@ flowchart TD
 - Acknowledge trade-offs rather than presenting one design as perfect
 - Keep implementation detail only where it supports your reasoning
 
-**A strong answer explains WHY - not just WHAT.**
+> [!NOTE]
+> A strong answer explains WHY — not just WHAT.
+
+---
 
 ## 2. Design a Fair Investigation
 
@@ -60,9 +77,12 @@ flowchart TD
 - Keep important conditions consistent when comparing results
 - Choose metrics that relate directly to the question being investigated
 - Record enough detail for the test to be repeated
-- Plan failure or stress experiments deliberately - do not improvise them afterwards
+- Plan failure or stress experiments deliberately — do not improvise them afterwards
 
-**Ask: What changed? What stayed constant? What did I measure? Why?**
+> [!TIP]
+> Ask: What changed? What stayed constant? What did I measure? Why?
+
+---
 
 ## 3. Use Evidence Well
 
@@ -73,9 +93,12 @@ flowchart TD
 - Explain the relationship between the workload, the observed metric and the outcome
 - Interpret unexpected results instead of hiding them
 
-**Do not write “the graph shows...” and stop there - explain what the graph means.**
+> [!WARNING]
+> Do not write "the graph shows…" and stop there — explain what the graph means.
 
-## 4. Evaluate - Do Not Just Describe
+---
+
+## 4. Evaluate — Do Not Just Describe
 
 - State clearly what the evidence allows you to conclude
 - Distinguish improvement from complete success
@@ -84,36 +107,33 @@ flowchart TD
 - Consider trade-offs such as cost, complexity, security and sustainability
 - Propose a realistic next improvement and justify why it should come next
 
-**The question is not “Did it work?” - it is “What did we learn about the system?”**  
+> [!NOTE]
+> The question is not "Did it work?" — it is "What did we learn about the system?"
+
+---
 
 ## 5. Make the Report and Screencast Work Together
 
-**Report**  
+| 📄 **Report** | 🎬 **Screencast — max 6 minutes** |
+|---|---|
+| Provide the detailed method and evidence | Frame the problem briefly |
+| Explain decisions and assumptions | Show only the strongest evidence |
+| Present comparisons clearly | Explain what the evidence means |
+| Develop the full engineering evaluation | Finish with a clear conclusion |
 
-- Provide the detailed method and evidence
-- Explain decisions and assumptions
-- Present comparisons clearly
-- Develop the full engineering evaluation
+> [!TIP]
+> Do not repeat the report word-for-word. Let each format do a different job.
 
-**Screencast - max 6 minutes**  
-
-- Frame the problem briefly
-- Show only the strongest evidence
-- Explain what the evidence means
-- Finish with a clear conclusion
-
-**Do not repeat the report word-for-word. Let each format do a different job.**
+---
 
 ## Final Checklist Before You Submit
 
-- Is the problem and purpose of the investigation clear?
-- Have I justified the important decisions I made?
-- Are my experiments fair, controlled and repeatable?
-- Does each piece of evidence support a specific claim?
-- Have I explained what the results mean, not just what happened?
-- Have I identified limitations and trade-offs honestly?
-- Do the report and screencast complement each other without unnecessary repetition?
+- [ ] Is the problem and purpose of the investigation clear?
+- [ ] Have I justified the important decisions I made?
+- [ ] Are my experiments fair, controlled and repeatable?
+- [ ] Does each piece of evidence support a specific claim?
+- [ ] Have I explained what the results mean, not just what happened?
+- [ ] Have I identified limitations and trade-offs honestly?
+- [ ] Do the report and screencast complement each other without unnecessary repetition?
 
 **Design it. Test it. Measure it. Explain it. Evaluate it.**
-
----

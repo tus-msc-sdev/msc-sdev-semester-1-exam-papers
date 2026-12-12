@@ -20,26 +20,7 @@
 
 ---
 
-Container Design & Deployment - CA2
-
-| File             | [![pdf] CA2_Container_Design_Orchestration_Investigation][o-link] | [![moodle]][m-link] |
-|------------------|-------------------------------------------------------------------|---------------------|
-| **Author**       | python-docx                                                       |                     |
-| **Created**      | Nov 3, 2026 - 18:35:16                                            |                     |
-| **Modification** | Nov 3, 2026 - 18:35:16                                            |                     |
-|                  |                                                                   |                     |
-
-<!-- Reusable icon and file link references -->
-
-[moodle]: ../../.icons/moodle-16.png
-[pdf]: ../../.icons/pdf-16.png
-
-[m-link]: <https://moodle.midlands.tus.ie/mod/assign/view.php?id=982172>
-[o-link]: <../original/042-ca2-container-design-orchestration-investigation-m-a982172.pdf>
-
----
-
-Assignment 2: Container Design, Multi-Container Deployment & Orchestration Investigation
+**Assignment 2: Container Design, Multi-Container Deployment & Orchestration Investigation**
 
 |                       |                                                                     |
 |-----------------------|---------------------------------------------------------------------|
@@ -47,7 +28,8 @@ Assignment 2: Container Design, Multi-Container Deployment & Orchestration Inves
 | **Core technologies** | Docker / Docker Compose and Kubernetes                              |
 | **Deliverables**      | Technical report + engineering evidence screencast (max 12 minutes) |
 
-***Engineering Question: How effectively does your containerised deployment support repeatability, scalability, resilience and safe change, and what limitations remain?***
+> [!NOTE]
+> **Engineering Question: How effectively does your containerised deployment support repeatability, scalability, resilience and safe change, and what limitations remain?**
 
 ## 1. Assignment Purpose
 
@@ -87,7 +69,7 @@ You are required to design a reproducible multi-container deployment, establish 
 
 ### A. Container & Application Design
 
-Design the containerised application before orchestrating it. The report should explain the design rather than simply reproduce Docker files and commands.
+Design the containerised application before orchestrating it. The report should explain the design rather than simply reproduce Dockerfiles and commands.
 
 - Define what belongs in each image and what remains external.
 - Use appropriate image versioning and a repeatable build process.
@@ -105,7 +87,8 @@ Create a reproducible Docker Compose deployment that describes the application t
 - Verify service-to-service communication and persistence behaviour.
 - Record selected baseline observations such as startup behaviour, service availability, response behaviour and container resource usage where useful.
 
-***Baseline question: What problems does Compose solve for this application, and what operational problems remain?***
+> [!IMPORTANT]
+> **Baseline question: What problems does Compose solve for this application, and what operational problems remain?**
 
 ### C. Design the Kubernetes Deployment
 
@@ -166,17 +149,18 @@ The purpose is not to prove that a monitoring product was installed. A dedicated
 
 The report should be concise, evidence-led and organised around the engineering investigation rather than around installation steps or screenshots.
 
-| #  | Section                   | Focus                                                                            |
-|----|---------------------------|----------------------------------------------------------------------------------|
-| 1. | Problem & Architecture    | Operational requirements, architecture and major design decisions.               |
-| 2. | Container Design          | Images, configuration, networking, persistent state and security decisions.      |
-| 3. | Compose Baseline          | Application topology, reproducibility and observed baseline behaviour.           |
-| 4. | Experimental Method       | Workload, measurements, assumptions, controlled variables and experiment design. |
-| 5. | Results & Evidence        | Repeatability, scaling, failure/recovery and safe-change evidence.               |
-| 6. | Engineering Evaluation    | Answer the engineering question; explain strengths, limitations and trade-offs.  |
-| 7. | Production Recommendation | Identify and justify one realistic next improvement.                             |
+| Section | Focus |
+|---|---|
+| 1. Problem & Architecture | Operational requirements, architecture and major design decisions. |
+| 2. Container Design | Images, configuration, networking, persistent state and security decisions. |
+| 3. Compose Baseline | Application topology, reproducibility and observed baseline behaviour. |
+| 4. Experimental Method | Workload, measurements, assumptions, controlled variables and experiment design. |
+| 5. Results & Evidence | Repeatability, scaling, failure/recovery and safe-change evidence. |
+| 6. Engineering Evaluation | Answer the engineering question; explain strengths, limitations and trade-offs. |
+| 7. Production Recommendation | Identify and justify one realistic next improvement. |
 
-***Do not structure the report as a screenshot-by-screenshot record of configuration. Screenshots, graphs, logs and code extracts should be included only when they support a technical claim.***
+> [!WARNING]
+> **Do not structure the report as a screenshot-by-screenshot record of configuration. Screenshots, graphs, logs and code extracts should be included only when they support a technical claim.**
 
 ### B. Engineering Evidence Screencast - Maximum 12 Minutes
 
@@ -191,7 +175,7 @@ The screencast should be a concise engineering briefing using selected evidence.
 | 7:00-9:00    | Application update / rollback or recovery evidence.                                            |
 | 9:00-12:00   | Critical evaluation: what Kubernetes solved, what limitations remain and the next improvement. |
 
-***The report and screencast are assessed together. Students are not awarded additional marks for repeating the same material in both deliverables.***
+The report and screencast are assessed together. Students are not awarded additional marks for repeating the same material in both deliverables.
 
 ## 7. Evidence Expectations
 
@@ -234,6 +218,7 @@ The report and screencast are assessed together as evidence of one engineering i
 - Submitted evidence must come from your own deployment and experiments.
 - Unexpected or negative results can receive strong marks when the experimental method is sound and the result is interpreted critically.
 
-***Investigation sequence: DESIGN -> BASELINE -> EXPERIMENT -> FAIL -> CHANGE -> OBSERVE -> COMPARE -> EVALUATE***
+> [!TIP]
+> **Investigation sequence: DESIGN -> BASELINE -> EXPERIMENT -> FAIL -> CHANGE -> OBSERVE -> COMPARE -> EVALUATE**
 
-The objective is not to demonstrate every Kubernetes feature. The objective is to use evidence to explain whether the deployment meets its operational requirements and where it still falls short.
+**The objective is not to demonstrate every Kubernetes feature. The objective is to use evidence to explain whether the deployment meets its operational requirements and where it still falls short.**

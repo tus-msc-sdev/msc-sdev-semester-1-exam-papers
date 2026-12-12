@@ -20,127 +20,194 @@
 
 ---
 
-## Masters of Science in Software Design - Cloud Native
+Masters of Science in Software Design – Cloud Native
 
-Container Design and Deployment Dr. Mary Giblin (Mary.Giblin@tus.ie)
+Container Design and Deployment  
+Dr. Mary Giblin (<Mary.Giblin@tus.ie>)
+
+---
 
 ## Kubernetes Scaling, Updates and Resilience
 
 Capacity, safe change, failure response and evidence
 
-## Key question
+| ❓ **Key question** | 🧵 **Course thread** | 🔎 **Evidence mindset** |
+|---|---|---|
+| What must the platform manage when containers become a system? | Images + state + networking now become orchestrated workloads. | Observe behaviour, not just configuration. |
 
-What must the platform manage when containers become a system?
-
-## Course thread
-
-Images + state + networking now become orchestrated workloads.
-
-## Evidence mindset
-
-Observe behaviour, not just configuration.
+---
 
 ## Scaling: Capacity and Resilience
 
 Replicas serve two related but different goals
 
-## Capacity
+| 📈 **Capacity** | 🛡️ **Resilience** |
+|---|---|
+| More replicas can serve more concurrent work — if the bottleneck is that tier. | More than one replica can allow service to continue after one Pod fails. |
 
-More replicas can serve more concurrent work - if the bottleneck is that tier.
+**Evidence must show what actually improved.**
 
-## Resilience
+---
 
-More than one replica can allow service to continue after one Pod fails.
+## Manual Scaling
 
-Evidence must show what actually improved.
+Change the desired number of replicas
 
-## Manual Scaling Change the desired number of replicas
+```mermaid
+flowchart LR
+    B["🔢 <b>Before</b><br/>Product replicas: 1"]
+    A[/"⌨️ <b>Action</b><br/>kubectl scale deploy/product --replicas=3"/]
+    subgraph AF["✅ After — 3 Product Pods behind one Service"]
+        direction LR
+        S{{"🌐 Service"}}
+        P1(["🛒 Product"])
+        P2(["🛒 Product"])
+        P3(["🛒 Product"])
+        S --> P1 & P2 & P3
+    end
+    B ==> A ==> AF
 
-![Image](images/lecture-7-4kubernetes-scaling-m-r987580/image-001.png)
+    classDef b fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:2px
+    classDef a fill:#dbeafe,stroke:#2563eb,color:#1e3a8a,stroke-width:2px
+    classDef s fill:#ffffff,stroke:#16a34a,color:#14532d,stroke-width:2px
+    classDef p fill:#bbf7d0,stroke:#16a34a,color:#14532d
+    class B b
+    class A a
+    class S s
+    class P1,P2,P3 p
+    style AF fill:#dcfce7,stroke:#16a34a,stroke-width:2px
+```
 
-Do not stop at "it scaled". Ask what happened to latency, throughput and errors.
+```bash
+kubectl scale deploy/product --replicas=3
+```
+
+> [!TIP]
+> Do not stop at "it scaled". Ask what happened to latency, throughput and errors.
+
+---
 
 ## Autoscaling Needs Metrics
 
 HPA changes replicas based on observed pressure
 
-![Image](images/lecture-7-4kubernetes-scaling-m-r987580/image-002.png)
+```mermaid
+flowchart LR
+    M["📊 <b>Metric</b><br/>CPU, memory or custom metric"]
+    P{{"🎯 <b>Policy</b><br/>Target value and replica limits"}}
+    A(["↕️ <b>Action</b><br/>Increase or reduce replicas"])
+    M ==> P ==> A
 
-Autoscaling is only as meaningful as the metric selected.
+    classDef m fill:#dbeafe,stroke:#2563eb,color:#1e3a8a,stroke-width:2px
+    classDef p fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:2px
+    classDef a fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px
+    class M m
+    class P p
+    class A a
+```
+
+**Autoscaling is only as meaningful as the metric selected.**
+
+---
 
 ## Rolling Updates
 
 Change the running version without replacing everything at once
 
-![Image](images/lecture-7-4kubernetes-scaling-m-r987580/image-003.png)
+```mermaid
+flowchart LR
+    V1["🔷 <b>v1 Pods</b><br/>serve traffic"]
+    V2["🆕 <b>Create v2</b><br/>new Pods start"]
+    R["🚦 <b>Readiness</b><br/>only ready Pods<br/>receive traffic"]
+    X["🗑️ <b>Retire v1</b><br/>old Pods removed"]
+    V1 ==> V2 ==> R ==> X
 
-A rollout is a controlled change experiment.
+    classDef v1 fill:#dbeafe,stroke:#2563eb,color:#1e3a8a,stroke-width:2px
+    classDef v2 fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:2px
+    classDef r fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px
+    classDef x fill:#fee2e2,stroke:#dc2626,color:#7f1d1d,stroke-width:2px
+    class V1 v1
+    class V2 v2
+    class R r
+    class X x
+```
+
+**A rollout is a controlled change experiment.**
+
+---
 
 ## Rollback: Recovery From a Bad Change
 
 Rollback depends on deployment history and observable failure
 
-![Image](images/lecture-7-4kubernetes-scaling-m-r987580/image-004.png)
+```mermaid
+flowchart LR
+    G(["✅ <b>Good version</b><br/>product:v1<br/>healthy"])
+    B(["❌ <b>Bad rollout</b><br/>product:v2<br/>readiness fails"])
+    R(["⏪ <b>Rollback</b><br/>return to stable<br/>revision"])
+    G ==> B ==> R
 
+    classDef g fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px
+    classDef b fill:#fee2e2,stroke:#dc2626,color:#7f1d1d,stroke-width:2px
+    classDef r fill:#dbeafe,stroke:#2563eb,color:#1e3a8a,stroke-width:2px
+    class G g
+    class B b
+    class R r
+```
+
+```bash
 kubectl rollout undo deployment/product
+```
+
+---
 
 ## Failure Experiment
 
 Kill work while requests are running and record behaviour
 
-## Workload active
+```mermaid
+flowchart LR
+    W["🔁 <b>Workload active</b><br/>Client sends<br/>repeated requests"]
+    F["💥 <b>Failure introduced</b><br/>Delete one Product Pod"]
+    P["☸️ <b>Observe platform</b><br/>Replacement Pod,<br/>events, readiness"]
+    C["💻 <b>Observe client</b><br/>Errors?<br/>latency?<br/>recovery time?"]
+    W ==> F ==> P ==> C
 
-Client sends repeated requests
+    classDef w fill:#dbeafe,stroke:#2563eb,color:#1e3a8a,stroke-width:2px
+    classDef f fill:#fee2e2,stroke:#dc2626,color:#7f1d1d,stroke-width:2px
+    classDef p fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:2px
+    classDef c fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px
+    class W w
+    class F f
+    class P p
+    class C c
+```
 
-![Image](images/lecture-7-4kubernetes-scaling-m-r987580/image-005.png)
-
-1
-
-## Failure introduced
-
-Delete one Product Pod
-
-1
-
-## Observe platform
-
-Replacement Pod, events, readiness
-
-![Image](images/lecture-7-4kubernetes-scaling-m-r987580/image-006.png)
-
-1
-
-## Observe client
-
-Errors? latency? recovery time?
+---
 
 ## Cost and Sustainability in Scaling
 
 More replicas are not free
 
-## Over-provisioning
+| 💸 **Over-provisioning** | 📏 **Right-sizing** | 🧹 **Cleanup** |
+|---|---|---|
+| Unused replicas consume resources and cost. | Requests and limits should reflect measured need. | Old images, unused volumes and test clusters also matter. |
 
-Unused replicas consume resources and cost.
+**Operational efficiency is part of engineering quality.**
 
-## Right-sizing
+---
 
-Requests and limits should reflect measured need.
+## What Kubernetes Solves — and What It Cannot
 
-## Cleanup
+| ✅ **Kubernetes helps with** | 🛠️ **You still design** |
+|---|---|
+| Replica maintenance | Application health endpoints |
+| Traffic to ready Pods | State and backups |
+| Controlled rollouts | Security and secrets |
+| Failure detection | Capacity tests |
+| Scheduling decisions | Dependency resilience |
 
-Old images, unused volumes and test clusters also matter.
-
-Operational efficiency is part of engineering quality.
-
-## What Kubernetes Solves - and What It Cannot
-
-## Kubernetes helps with
-
-Replica maintenance Traffic to ready Pods Controlled rollouts Failure detection Scheduling decisions
-
-## You still design
-
-Application health endpoints State and backups Security and secrets Capacity tests Dependency resilience
+---
 
 ## Lecture 7.4 Takeaways
 

@@ -20,15 +20,14 @@
 
 ---
 
-Software Design – Cloud Native
-
-Container Design and Deployment Dr. Mary Giblin (Mary.Giblin@tus.ie)
+Container Design and Deployment  
+Dr. Mary Giblin (<Mary.Giblin@tus.ie>)
 
 ---
 
-Tutorial 5.4 Container Networking in Practice
+## Tutorial 5.4 Container Networking in Practice
 
-![image](images/tutorial-5-4-container-m-r969631/page02-1.jpeg)
+![Banner: "Container Design and Deployment" over stacked shipping containers and a crane](images/tutorial-5-4-container-m-r969631/page02-1.jpeg)
 
 ---
 
@@ -36,19 +35,14 @@ Tutorial 5.4 Container Networking in Practice
 
 How containers find each other before Compose automates the topology
 
-Key question: how does one container reach another container, and why does localhost often fail?
+> [!IMPORTANT]
+> **Key question:** how does one container reach another container, and why does localhost often fail?
 
-**We will use**
-
-Docker CLI a user-defined bridge network small test containers
-
-**We will prepare for**
-
-Product → Coupon communication database connection names Docker Compose
-
-**We will show that**
-
-each container has its own network context service names are better than container IPs published ports are for external clients
+| 🎯 **We will show that** | 🧰 **We will use** | ➡️ **We will prepare for** |
+|---|---|---|
+| each container has its own network context | Docker CLI | Product → Coupon communication |
+| service names are better than container IPs | a user-defined bridge network | database connection names |
+| published ports are for external clients | small test containers | Docker Compose |
 
 ---
 
@@ -56,43 +50,44 @@ each container has its own network context service names are better than contain
 
 Lecture 5.4 introduced the minimal networking ideas. This tutorial makes them observable.
 
-**Evidence to collect**
-
-What network is the container attached to? Can another container reach it by name? Which ports are exposed outside Docker?
-
 **Commands we will use**
 
-```
-dockernetwork create app-network
-dockerrun ... --network app-network
-dockernetwork inspect app-network
+```bash
+docker network create app-network
+docker run ... --network app-network
+docker network inspect app-network
 ```
 
-The aim is not to memorise commands; it is to understand the communication boundary.
+**Evidence to collect**
+
+- What network is the container attached to?
+- Can another container reach it by name?
+- Which ports are exposed outside Docker?
+
+**The aim is not to memorise commands; it is to understand the communication boundary.**
 
 ---
 
 ## The Localhost Trap
 
-Inside a container, localhost means “this container” — not the laptop and not another container.
+```mermaid
+flowchart LR
+    P(["🛒 Product<br/>container"]) ==> C(["🎟️ Coupon<br/>container"]) ==> D[("🗄️ Database<br/>or host")]
+
+    classDef p fill:#dbeafe,stroke:#2563eb,color:#1e3a8a,stroke-width:2px
+    classDef c fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px
+    classDef d fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:2px
+    class P p
+    class C c
+    class D d
+```
+
+**Inside a container, localhost means “this container” — not the laptop and not another container.**
 
 **Common failure**
 
-```
-jdbc:mysql://localhost:3306/servicedb
-```
-
-```
-# usually wrong from inside Product/Coupon
-```
-
-```mermaid
-flowchart LR
-    n0["Product container"]
-    n1["Coupon container"]
-    n2["Database<br/>or host"]
-    n0 --> n1
-    n1 --> n2
+```text
+jdbc:mysql://localhost:3306/servicedb   # usually wrong from inside Product/Coupon
 ```
 
 ---
@@ -103,15 +98,13 @@ Remove old test containers and networks so the demonstration is repeatable.
 
 **Windows cmd-friendly cleanup**
 
-```
-dockerrm-f app1 app2 coupon-demo product-demo 2>NUL
-dockernetwork rmapp-network 2>NUL
-```
+```bat
+docker rm -f app1 app2 coupon-demo product-demo 2>NUL
+docker network rm app-network 2>NUL
 
-```
 # PowerShell alternative for errors:
-# dockerrm-f app1 app2 coupon-demo product-demo
-# dockernetwork rmapp-network
+# docker rm -f app1 app2 coupon-demo product-demo
+# docker network rm app-network
 ```
 
 ---
@@ -120,35 +113,38 @@ dockernetwork rmapp-network 2>NUL
 
 **Create and list**
 
-```
+```bash
 docker network create app-network
 docker network ls
 ```
 
-**Why user-defined?**
-
-containers can discover each other by name better than relying on IP addresses clear boundary for this application
-
-**Compose will later create this kind of network for us automatically.**
+> [!TIP]
+> **Why user-defined?**
+>
+> - containers can discover each other by name
+> - better than relying on IP addresses
+> - clear boundary for this application
 
 ```mermaid
 flowchart LR
-    n0["app-network"]
-    n1["future services"]
-    n0 --> n1
+    N{{"🌉 app-network"}} ==> F(["🧩 future services"])
+
+    classDef n fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:2px
+    classDef f fill:#dbeafe,stroke:#2563eb,color:#1e3a8a,stroke-width:2px,stroke-dasharray: 5 4
+    class N n
+    class F f
 ```
 
-![image](images/tutorial-5-4-container-m-r969631/page07-1.png)
-
-Terminal text in the image (OCR, check against the picture):
-
-```
+```console
 C:\Users\mary>docker network create app-network
 49f988131c3bfbae146915046a28793025a47579255b5493834543d28371f1a3
+
 C:\Users\mary>docker network ls
-NETWORK ID NAME DRIVER SCOPE
-49+988131c3b app-network bridge local
+NETWORK ID     NAME          DRIVER    SCOPE
+49f988131c3b   app-network   bridge    local
 ```
+
+**Compose will later create this kind of network for us automatically.**
 
 ---
 
@@ -156,79 +152,97 @@ NETWORK ID NAME DRIVER SCOPE
 
 **Start a simple HTTP service**
 
-```
-dockerrun -d --name coupon-demo \
---network app-network \
-nginx
-```
+```bash
+docker run -d --name coupon-demo \
+  --network app-network \
+  nginx
 
-**Notice**
-
-no -p option is used the service is not published to your laptop it can still be reached inside the Docker network
-
-```
-dockerps
+docker ps
 ```
 
-**coupon-demo**
+> [!NOTE]
+> **Notice**
+>
+> - no `-p` option is used
+> - the service is not published to your laptop
+> - it can still be reached inside the Docker network
 
-**laptop browser nginx:80**
+```mermaid
+flowchart LR
+    subgraph NET["🌉 app-network"]
+        C(["🎟️ <b>coupon-demo</b><br/>nginx:80"])
+    end
+    L["💻 <b>laptop browser</b><br/>not connected"]
+    L x-.-x C
 
-**not connected**
+    classDef c fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px
+    classDef l fill:#fee2e2,stroke:#dc2626,color:#7f1d1d,stroke-width:2px
+    class C c
+    class L l
+    style NET fill:#f5f3ff,stroke:#7c3aed,stroke-width:2px,stroke-dasharray: 6 4
+```
+
+```console
+C:\Users\mary>docker ps
+CONTAINER ID   IMAGE   COMMAND                  CREATED         STATUS         PORTS    NAMES
+8b4a25c165cb   nginx   "/docker-entrypoint.…"   6 seconds ago   Up 6 seconds   80/tcp   coupon-demo
+```
 
 **A service can be reachable internally without being exposed externally.**
-
-![image](images/tutorial-5-4-container-m-r969631/page08-1.png)
-
-Terminal text in the image (OCR, check against the picture):
-
-```
-C:\users\mary>docker ps
-CONTAINER ID IMAGE COMMAND CREATED STATUS PORTS NAMES
-8b4a25c165cb nginx "/docker-entrypoint.. 6 seconds ago Up 6 seconds 80/tcp coupon-demo
-```
 
 ---
 
 ## Test Name-Based Communication
 
-```
-dockerrun --rm--network app-network \
-curlimages/curl \
-http://coupon-demo
-```
+**Temporary client container**
 
-```
-# expected: nginxwelcome HTML
-```
+```bash
+docker run --rm --network app-network \
+  curlimages/curl \
+  http://coupon-demo
 
-**Use service names, not changing container IP addresses.**
+# expected: nginx welcome HTML
+```
 
 ```mermaid
 flowchart LR
-    n0["Temporary client container"]
-    n1["What this proves<br/>Docker DNS can resolve coupon-demo containers on the same network can communicate no container IP was hard-coded"]
-    n0 --> n1
+    subgraph NET["🌉 app-network"]
+        direction LR
+        T(["🧪 temporary<br/>curlimages/curl"]) == "http://coupon-demo" ==> C(["🎟️ coupon-demo<br/>nginx:80"])
+    end
+
+    classDef t fill:#dbeafe,stroke:#2563eb,color:#1e3a8a,stroke-width:2px
+    classDef c fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px
+    class T t
+    class C c
+    style NET fill:#f5f3ff,stroke:#7c3aed,stroke-width:2px,stroke-dasharray: 6 4
 ```
 
-![image](images/tutorial-5-4-container-m-r969631/page09-1.png)
+> [!TIP]
+> **What this proves**
+>
+> - Docker DNS can resolve coupon-demo
+> - containers on the same network can communicate
+> - no container IP was hard-coded
 
-Terminal text in the image (OCR, check against the picture):
-
-```
+```console
+C:\Users\mary>docker run --rm --network app-network curlimages/curl http://coupon-demo
+…
 Digest: sha256:58adaa4e8dca9c988bae2aba4ab3434a0bb2da16bbe3f92dec39ec7785166777
 Status: Downloaded newer image for curlimages/curl:latest
-% Total %Received% Xferd Average Speed Time Time Time Current
-Dload Upload Total Spent Left Speed
-100 896100 896 38929
-<!DoCTYPE html>
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   896  100   896    0     0  38929      0 --:--:-- --:--:-- --:--:--     0
+<!DOCTYPE html>
 <html>
 <head>
 <title>Welcome to nginx!</title>
 <style>
-html color scheme light dark; }
-body width:35em; margin:0 auto;
+html { color-scheme: light dark; }
+body { width: 35em; margin: 0 auto;
 ```
+
+**Use service names, not changing container IP addresses.**
 
 ---
 
@@ -236,31 +250,29 @@ body width:35em; margin:0 auto;
 
 **Run from a client container**
 
-```
-dockerrun --rm--network app-network \
-curlimages/curl \
-http://localhost
-```
+```bash
+docker run --rm --network app-network \
+  curlimages/curl \
+  http://localhost
 
-**Why it fails**
-
-localhost points to the temporary client container nginx is running in coupon-demo the correct name is coupon-demo
-
-```
 # expected: connection refused / failed
 ```
 
-This is the same reason jdbc:mysql://localhost:3306 often fails inside an application container.
+> [!WARNING]
+> **Why it fails**
+>
+> - localhost points to the temporary client container
+> - nginx is running in coupon-demo
+> - the correct name is coupon-demo
 
-![image](images/tutorial-5-4-container-m-r969631/page10-1.png)
-
-Terminal text in the image (OCR, check against the picture):
-
-```
+```console
 C:\Users\mary>docker run --rm --network app-network curlimages/curl http://localhost
-curl:(7) Failed to connect to localhost:80 after 0 ms: Could not connect to server
-What'snext:
+curl: (7) Failed to connect to localhost:80 after 0 ms: Could not connect to server
+
+What's next:
 ```
+
+**This is the same reason `jdbc:mysql://localhost:3306` often fails inside an application container.**
 
 ---
 
@@ -268,40 +280,39 @@ What'snext:
 
 **External access**
 
-```
-dockerrun -d --name product-demo \
---network app-network \
--p 8080:80 \
-nginx
-```
+```bash
+docker run -d --name product-demo \
+  --network app-network \
+  -p 8080:80 \
+  nginx
 
-**Meaning of -p**
-
-8080 is the host/laptop port 80 is the container port external clients use the host port
-
-```
 # browser: http://localhost:8080
 ```
 
+| Meaning of `-p 8080:80` | |
+|---|---|
+| `8080` | the host/laptop port |
+| `80` | the container port |
+| | external clients use the host port |
+
 ```mermaid
 flowchart LR
-    n0["Browser localhost:8080"]
-    n1["Docker host<br/>8080 → 80"]
-    n2["product-demo<br/>nginx:80"]
-    n0 --> n1
-    n1 --> n2
+    B["🌐 <b>Browser</b><br/>localhost:8080"] ==> H{{"🖥️ <b>Docker host</b><br/>8080 → 80"}} ==> P(["🛒 <b>product-demo</b><br/>nginx:80"])
+
+    classDef b fill:#dbeafe,stroke:#2563eb,color:#1e3a8a,stroke-width:2px
+    classDef h fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:2px
+    classDef p fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px
+    class B b
+    class H h
+    class P p
 ```
 
-![image](images/tutorial-5-4-container-m-r969631/page11-1.png)
+```console
+C:\Users\mary>docker run -d --name product-demo --network app-network -p 8080:80 nginx
+d9d1def5e4944371d99295f6714ceb9103d775293f144556e31819c2229d86f4
+```
 
-![image](images/tutorial-5-4-container-m-r969631/page11-2.png)
-
-Text in the image (OCR, check against the picture):
-
-http://localhost:8080
-Welcome to nginx!
-If you see this page, nginx is successfully installed and v
-configuration is required for the web server, reverse prox
+![Browser at http://localhost:8080 showing the "Welcome to nginx!" page](images/tutorial-5-4-container-m-r969631/page11-2.png)
 
 ---
 
@@ -309,78 +320,90 @@ configuration is required for the web server, reverse prox
 
 **Observe membership**
 
-```
-dockernetwork inspect app-network
+```bash
+docker network inspect app-network
 ```
 
 **Look for**
 
-container names internal IP addresses which services share the network
+- container names
+- internal IP addresses
+- which services share the network
 
-The IPs are evidence, but we avoid depending on them. Names are the stable reference.
-
-![image](images/tutorial-5-4-container-m-r969631/page12-1.png)
-
-Terminal text in the image (OCR, check against the picture):
-
-```
+```console
 C:\Users\mary>docker network inspect app-network
-"Name":"app-network",
-"Id":"49f988131c3bfbae146915046a28793025a47579255b5493834543d28371f1a3"
-"Scope": "local"
-"Driver": "bridge",
-"EnableIPv4": true,
-"EnableIPv6": false,
-"IPAM":{
-"Driver":"default"
-"Options":{},
-"Config":[
-"Subnet": "172.22.0.0/16"
-"Gateway": "172.22.0.1"
+[
+    {
+        "Name": "app-network",
+        "Id": "49f988131c3bfbae146915046a28793025a47579255b5493834543d28371f1a3",
+        "Created": "2026-09-28T12:09:51.684530767Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": {},
+            "Config": [
+                {
+                    "Subnet": "172.22.0.0/16",
+                    "Gateway": "172.22.0.1"
+                }
+            ]
+        },
+…
 ```
+
+**The IPs are evidence, but we avoid depending on them. Names are the stable reference.**
 
 ---
 
 ## Apply It to Product and Coupon
 
-**Database**
+```mermaid
+flowchart LR
+    CL["🧑‍💻 <b>Client</b><br/>Browser/Postman"] ==> P(["🛒 <b>Product</b><br/>container"]) ==> C(["🎟️ <b>Coupon</b><br/>container"]) ==> D[("🗄️ <b>Database</b><br/>service")]
 
-**Client Browser/Postman**
-
-**Product container**
-
-**Coupon container**
-
-**service**
+    classDef cl fill:#dbeafe,stroke:#2563eb,color:#1e3a8a,stroke-width:2px
+    classDef p fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px
+    classDef c fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:2px
+    classDef d fill:#fee2e2,stroke:#dc2626,color:#7f1d1d,stroke-width:2px
+    class CL cl
+    class P p
+    class C c
+    class D d
+```
 
 **Container-friendly names**
 
-```
+```properties
 COUPON_URL=http://coupon:9091
 DB_URL=jdbc:mysql://mysql:3306/servicedb
 ```
 
-**Principle**
-
-the application uses service names not localhost not private container IPs
+> [!TIP]
+> **Principle:** the application uses service names — not localhost, not private container IPs.
 
 ---
 
 ## Troubleshooting Network Failures
 
-**1. Process**
+```mermaid
+flowchart LR
+    A["1️⃣ <b>Process</b><br/>is the service running?<br/>docker ps<br/>docker logs"]
+    B["2️⃣ <b>Port</b><br/>is it listening?<br/>container port vs host port<br/>is -p needed?"]
+    C["3️⃣ <b>Name / Network</b><br/>same Docker network?<br/>name resolves?<br/>right endpoint?"]
+    A ==> B ==> C
 
-is the service running? docker ps docker logs
+    classDef a fill:#dbeafe,stroke:#2563eb,color:#1e3a8a,stroke-width:2px
+    classDef b fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:2px
+    classDef c fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px
+    class A a
+    class B b
+    class C c
+```
 
-**2. Port**
-
-is it listening? container port vs host port is -p needed?
-
-**3. Name / Network**
-
-same Docker network? name resolves? right endpoint?
-
-Use the same diagnostic pattern from EC2: process → port → route/name → response.
+**Use the same diagnostic pattern from EC2: process → port → route/name → response.**
 
 ---
 
@@ -388,19 +411,23 @@ Use the same diagnostic pattern from EC2: process → port → route/name → re
 
 **Manual coordination**
 
-```
-dockernetwork create app-network
-dockerrun ... product-demo
-dockerrun ... coupon-demo
-dockerrun ... mysql
+```bash
+docker network create app-network
+docker run ... product-demo
+docker run ... coupon-demo
+docker run ... mysql
+
+# plus env vars, volumes, ports, health checks
 ```
 
-**Compose file describes**
-
-services networks volumes configuration published ports
-
-```
-# plus envvars, volumes, ports, health checks
+```mermaid
+mindmap
+  root((📄 Compose file describes))
+    🧩 services
+    🌉 networks
+    💾 volumes
+    ⚙️ configuration
+    🔌 published ports
 ```
 
 **Compose is not magic — it records the topology we have just built manually.**
@@ -411,13 +438,17 @@ services networks volumes configuration published ports
 
 **Cleanup**
 
-```
-dockerrm-f coupon-demo product-demo
-dockernetwork rmapp-network
+```bash
+docker rm -f coupon-demo product-demo
+docker network rm app-network
 ```
 
-**Key takeaways**
-
-localhost means this container names beat IP addresses publish only external entry points Compose will define the topology
+> [!NOTE]
+> **Key takeaways**
+>
+> - localhost means this container
+> - names beat IP addresses
+> - publish only external entry points
+> - Compose will define the topology
 
 **Next: Multi-container applications with Docker Compose.**

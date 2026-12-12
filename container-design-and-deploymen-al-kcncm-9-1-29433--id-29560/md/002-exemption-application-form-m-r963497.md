@@ -23,7 +23,7 @@
 
 ---
 
-![](images/exemption-application-form-m-r963497/image-001.jpg)
+![TUS logo](images/exemption-application-form-m-r963497/image-001.jpg)
 
 **Exemption Application Form**
 
@@ -42,11 +42,14 @@ Prior to completion of this application form students **must** meet with their H
 | **Academic Year**                                                     |   |
 | **Module for which exemption is requested**                           |   |
 | **Year of Exemption Module**                                          |   |
-| **Reason for Request *(please attach all supporting documentation)*** |   |
+
+| **Reason for Request** *(please attach all supporting documentation)* |
+|---|
+| <br/><br/><br/><br/> |
 
 **Application Deadline:**
 
-Request for exemption of modules will be considered up to **31st October**.
+Request for exemption of modules will be considered up to **31<sup>st</sup> October**.
 
 **Student Declaration:**
 

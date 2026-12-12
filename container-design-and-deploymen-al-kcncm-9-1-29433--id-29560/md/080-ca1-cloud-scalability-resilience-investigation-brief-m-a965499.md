@@ -29,7 +29,8 @@
 | **Primary workload** | Product Service                                                    |
 | **Deliverables**     | Technical report + engineering evidence screencast (max 6 minutes) |
 
-**Engineering Question: To what extent does horizontally scaling the Product Service improve the scalability and resilience of the application, and what limitations remain elsewhere in the architecture?**  
+> [!NOTE]
+> **Engineering Question: To what extent does horizontally scaling the Product Service improve the scalability and resilience of the application, and what limitations remain elsewhere in the architecture?**
 
 ---
 
@@ -141,7 +142,8 @@ Your evaluation should also discuss relevant trade-offs in security, cost, susta
 
 ## 5. Evidence Expectations
 
-**Marks are awarded for the quality of the engineering evidence and its interpretation - not for the number of AWS screenshots included.**
+> [!IMPORTANT]
+> **Marks are awarded for the quality of the engineering evidence and its interpretation - not for the number of AWS screenshots included.**
 
 Screenshots, graphs, configuration extracts and monitoring output should be selected because they support a claim. Every important item of evidence should be accompanied by an explanation of what it shows and why it matters.
 
@@ -185,11 +187,6 @@ The screencast should communicate the engineering argument using selected eviden
 | 0:00-0:45    | Problem and architecture: what was investigated, what was deployed, and the key design rationale.          |
 | 0:45-1:35    | Baseline evidence: how the initial Product deployment behaved under the defined workload.                  |
 | 1:35-2:40    | Scaling evidence: what changed when Product capacity increased and whether application behaviour improved. |
-
----
-
-| Approx. Time | Content                                                                                                                     |
-|--------------|-----------------------------------------------------------------------------------------------------------------------------|
 | 2:40-3:45    | Elasticity evidence: relationship between workload, monitoring metric, scaling activity and useful new capacity.            |
 | 3:45-4:45    | Failure experiment: what happened when a Product instance failed, including target health and recovery.                     |
 | 4:45-6:00    | Engineering conclusion: answer the investigation question, identify remaining limitations and justify the next improvement. |
@@ -221,9 +218,7 @@ The report and screencast are assessed together as evidence of one engineering i
 - A technically working solution without analysis will not receive the same credit as a well-evidenced investigation that explains system behaviour and limitations.
 - A negative or unexpected experimental result is acceptable when the method is sound and the result is interpreted critically.
 
-**Investigation sequence: BASELINE -> HYPOTHESISE -> DESIGN -> EXPERIMENT -> BREAK - > MEASURE -> COMPARE -> EXPLAIN**  
+> [!TIP]
+> **Investigation sequence: BASELINE -> HYPOTHESISE -> DESIGN -> EXPERIMENT -> BREAK -> MEASURE -> COMPARE -> EXPLAIN**
 
 **The objective is not to prove that scaling always works; it is to produce evidence that explains how this system behaves.**
-CA1 - Cloud Scalability & Resilience Investigation
-
----

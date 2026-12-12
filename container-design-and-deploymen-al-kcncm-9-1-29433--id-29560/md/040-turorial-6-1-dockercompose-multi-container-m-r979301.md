@@ -20,50 +20,25 @@
 
 ---
 
-<!-- -->
-
 From individual containers to a reproducible application topology
 
-Build on
-Images, runtime configuration,
-networks and volumes
-
-Create
-A single Compose definition for
-Product, Coupon and data
-
-Prove
-Startup, communication,
-persistence and failure
-behaviour
+| 🧱 **Build on** | 🛠️ **Create** | ✅ **Prove** |
+|---|---|---|
+| Images, runtime configuration, networks and volumes | A single Compose definition for Product, Coupon and data | Startup, communication, persistence and failure behaviour |
 
 ---
 
 ## Learning Outcomes
 
-Describe topology
-Explain Product, Coupon and database
-as cooperating services.
+| Outcome | What it means |
+|---|---|
+| 🗺️ **Describe topology** | Explain Product, Coupon and database as cooperating services. |
+| 📝 **Write Compose YAML** | Define services, environment variables, networks and volumes. |
+| ▶️ **Run the application** | Use docker compose up, ps, logs and down. |
+| 🔎 **Verify behaviour** | Test API calls, persistence and service-to-service communication. |
+| 🧭 **Interpret limits** | Explain what Compose solves and what orchestration still adds. |
 
-Write Compose YAML
-Define services, environment variables,
-networks and volumes.
-
-Run the application
-Use docker compose up, ps, logs and
-down.
-
-Verify behaviour
-Test API calls, persistence and service-to-
-service communication.
-
-Interpret limits
-Explain what Compose solves and what
-orchestration still adds.
-
-Focus: evidence of behaviour, not just “the YAML ran”.
-
-Container Design & Deployment - Tutorial 6.1
+**Focus: evidence of behaviour, not just “the YAML ran”.**
 
 ---
 
@@ -71,28 +46,25 @@ Container Design & Deployment - Tutorial 6.1
 
 Manual coordination becomes fragile once several containers must work together.
 
-Create network
-docker network create
-app-net
+```mermaid
+flowchart LR
+    A["🌉 <b>Create network</b><br/>docker network create<br/>app-net"]
+    B["💾 <b>Create volume</b><br/>docker volume create<br/>coupon-data"]
+    C["🗄️ <b>Run database</b><br/>docker run mysql ..."]
+    D["📦 <b>Run services</b><br/>docker run coupon/product<br/>..."]
+    A ==> B ==> C ==> D
 
-Create volume
-docker volume create
-coupon-data
-
-Run database
-
-Run services
-
-docker run mysql ...
-
-docker run coupon/product
-...
+    classDef blue fill:#dbeafe,stroke:#2563eb,color:#1e3a8a,stroke-width:2px
+    classDef green fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px
+    classDef yellow fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:2px
+    class A,D blue
+    class B green
+    class C yellow
+```
 
 The commands work, but the application definition is scattered across terminals, notes and memory.
 
-Compose captures the application topology in one versioned file.
-
-Container Design & Deployment - Tutorial 6.1
+**Compose captures the application topology in one versioned file.**
 
 ---
 
@@ -100,25 +72,25 @@ Container Design & Deployment - Tutorial 6.1
 
 A local multi-container version of the Product–Coupon system.
 
-Client
+```mermaid
+flowchart LR
+    CL["🧑‍💻 <b>Client</b><br/>Browser / Postman"]
+    P(["🛒 <b>Product</b><br/>published port<br/>external entry point"])
+    C(["🎟️ <b>Coupon</b><br/>internal service<br/>HTTP API"])
+    D[("🗄️ <b>Coupon DB</b><br/>MySQL + volume")]
+    CL ==> P ==> C ==> D
 
-Browser / Postman
+    classDef cl fill:#dbeafe,stroke:#2563eb,color:#1e3a8a,stroke-width:2px
+    classDef p fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px
+    classDef c fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:2px
+    classDef d fill:#fee2e2,stroke:#dc2626,color:#7f1d1d,stroke-width:2px
+    class CL cl
+    class P p
+    class C c
+    class D d
+```
 
-Product
-
-published port
-external entry point
-
-Coupon
-
-internal service
-HTTP API
-
-Coupon DB
-
-MySQL + volume
-
-Compose will declare the services, network, volume and runtime configuration.
+**Compose will declare the services, network, volume and runtime configuration.**
 
 ---
 
@@ -126,35 +98,27 @@ Compose will declare the services, network, volume and runtime configuration.
 
 Keep the folder simple so the Compose file is easy to understand.
 
-Suggested folder structure
+**Suggested folder structure**
 
+```text
 project-folder/
-compose.yaml
-product-service/
+  compose.yaml
+  product-service/
+    Dockerfile
+    target/productservice.jar
+  coupon-service/
+    Dockerfile
+    target/couponservice.jar
+  db-init/
+    schema.sql        # optional
+    data.sql          # optional
+```
 
-Dockerfile
-target/product-service.jar
-
-coupon-service/
-Dockerfile
-target/coupon-service.jar
-
-db-init/
-
-schema.sql        # optional
-data.sql          # optional
-
-Before you start
-
-Make sure Product and Coupon images can each run on their own.
-
-Keep secrets out of images
-Use runtime configuration rather than baking database settings into
-the JAR/image.
-
-Use service names
-
-Within Compose, services reach each other by service name.
+| | |
+|---|---|
+| ✅ **Before you start** | Make sure Product and Coupon images can each run on their own. |
+| 🔐 **Keep secrets out of images** | Use runtime configuration rather than baking database settings into the JAR/image. |
+| 🏷️ **Use service names** | Within Compose, services reach each other by service name. |
 
 ---
 
@@ -162,117 +126,91 @@ Within Compose, services reach each other by service name.
 
 Start with the stateful dependency and its persistent volume.
 
-compose.yaml
+```yaml
+# compose.yaml
 services:
+  docker-mysql:
+    container_name: docker-mysql
+    image: mysql:8.0.32
+    restart: always
+    environment:
+      MYSQL_DATABASE: servicedb
+      MYSQL_ROOT_PASSWORD: test1234
+      MYSQL_ROOT_HOST: '%'
+    volumes:
+      - ./sql:/docker-entrypoint-initdb.d
+      - ./mysql-data:/var/lib/mysql
+    ports:
+      - 6666:3306
+    healthcheck:
+      test: "/usr/bin/mysql --user=root --password=test1234 --execute \"SHOW DATABASES \""
+      interval: 4s
+      timeout: 20s
+      retries: 5
+```
 
-docker-mysql:
+| | |
+|---|---|
+| 📐 **Design point** | The database container is disposable; the database data should not be. |
+| 💾 **Volume** | coupon-data persists MySQL files outside the individual container lifecycle. |
+| ➕ **Optional** | SQL files can be mounted into /docker-entrypoint-initdb.d for first-time setup. |
 
-container_name: docker-mysql
-image: mysql:8.0.32
-restart: always
-environment:
-
-MYSQL_DATABASE: service-db
-MYSQL_ROOT_PASSWORD: test1234
-MYSQL_ROOT_HOST: '%'
-
-volumes:
-
-- ./sql:/docker-entrypoint-initdb.d
-- ./mysql-data:/var/lib/mysql
-
-ports:
-
-- 6666:3306
-
-health-check:
-
-Design point
-
-The database container is disposable; the database data
-should not be.
-
-Volume
-coupon-data persists MySQL files outside the
-individual container lifecycle.
-
-Optional
-
-SQL files can be mounted into /docker-entrypoint-
-initdb.d for first-time setup.
-
-test: "/usr/bin/mysql --user=root --password=test1234 --execute \"SHOW DATABASES \""
-interval: 4s
-timeout: 20s
-retries: 5
+> [!NOTE]
+> The slide's "Volume" note names `coupon-data`, but this Compose file keeps the MySQL files in the `./mysql-data` bind mount — later slides call it that.
 
 ---
 
-## Step 2 — Add Coupon Service and Product Service
+## Step 2 — Add Coupon Service and Product Service (Coupon)
 
 Coupon uses the database service name as its hostname.
 
-Add to services:
+**Add to services:**
 
-coupon-app:
+```yaml
+  coupon-app:
+    container_name: coupon-app
+    image: mgiblin/coupon_app
+    restart: on-failure
+    ports:
+      - 10555:9091
+    environment:
+      WAIT_HOSTS: mysql:3306
+      JAVA_TOOL_OPTIONS: "-XX:-UseContainerSupport"
+    depends_on:
+      - docker-mysql
+```
 
-container_name: coupon-app
-image: m-giblin/coupon_app
-restart: on-failure
-ports:
+> [!IMPORTANT]
+> `docker-mysql` is the service name. It resolves on the Compose network.
 
-- 10555:9091
+> [!CAUTION]
+> **Do not use localhost:** inside Coupon, localhost means the Coupon container itself.
 
-environment:
-
-WAIT_HOSTS: mysql:3306
-JAVA_TOOL_OPTIONS: "-XX:-UseContainerSupport"
-
-depends_on:
-
-- docker-mysql
-
-Important
-
-docker-mysql is the service name. It resolves on
-the Compose network.
-
-Do not use localhost
-
-Inside Coupon, localhost means the Coupon
-container itself.
-
-Published port
-
-9091 is published so you can test Coupon
-directly during the tutorial.
+> [!TIP]
+> **Published port:** 9091 is published so you can test Coupon directly during the tutorial.
 
 ---
 
-## Step 2 — Add Coupon Service and Product Service
+## Step 2 — Add Coupon Service and Product Service (Product)
 
 Coupon uses the database service name as its hostname.
 
-Add to services:
+**Add to services:**
 
-product-app:
-
-container_name: product-app
-image: m-giblin/product_app
-restart: on-failure
-ports:
-
-- 10666:9090
-
-environment:
-
-WAIT_HOSTS: mysql:3306
-JAVA_TOOL_OPTIONS: "-XX:-UseContainerSupport"
-
-depends_on:
-
-- docker-mysql
-- coupon-app
+```yaml
+  product-app:
+    container_name: product-app
+    image: mgiblin/product_app
+    restart: on-failure
+    ports:
+      - 10666:9090
+    environment:
+      WAIT_HOSTS: mysql:3306
+      JAVA_TOOL_OPTIONS: "-XX:-UseContainerSupport"
+    depends_on:
+      - docker-mysql
+      - coupon-app
+```
 
 ---
 
@@ -280,35 +218,25 @@ depends_on:
 
 Bring up the current application and inspect what Compose created.
 
-Commands
-
+```bash
 docker compose up
 
-## or run in the background
-
+# or run in the background
 docker compose up -d
 
-## see containers
-
+# see containers
 docker compose ps
 
-## inspect logs
-
+# inspect logs
 docker compose logs
 docker compose logs coupon-app
+```
 
-Watch for readiness
-
-A container can exist before the application is ready.
-
-Check the network
-
-Compose creates a default application network
-automatically.
-
-Check the volume
-
-The named volume should be visible with docker volume ls.
+| | |
+|---|---|
+| ⏳ **Watch for readiness** | A container can exist before the application is ready. |
+| 🌉 **Check the network** | Compose creates a default application network automatically. |
+| 💾 **Check the volume** | The named volume should be visible with `docker volume ls`. |
 
 ---
 
@@ -316,23 +244,29 @@ The named volume should be visible with docker volume ls.
 
 Verify Coupon through the host port published by Compose.
 
-**Endpoint**  
-<http://localhost:10555/couponapi/coupons>
+```mermaid
+flowchart LR
+    E["🔗 <b>Endpoint</b><br/>http://localhost:10555/couponapi/coupons"]
+    H{{"💻 <b>Host port</b><br/>10555 on your laptop"}}
+    C(["🎟️ <b>Container</b><br/>9091 inside coupon-app"])
+    E ==> H ==> C
 
-**Host port**  
-10555 on your laptop
+    classDef e fill:#dbeafe,stroke:#2563eb,color:#1e3a8a,stroke-width:2px
+    classDef h fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:2px
+    classDef c fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px
+    class E e
+    class H h
+    class C c
+```
 
-**Container**  
-9091 inside coupon-app
+**Evidence to collect**
 
-**Evidence to collect**  
-
-```docker
-curl <http://localhost:10555/couponapi/coupons>
+```bash
+curl http://localhost:10555/couponapi/coupons
 # or use Postman to create and retrieve a coupon
 ```
 
-If this fails, inspect coupon-app and docker-mysql logs before editing the Compose file.
+**If this fails, inspect coupon-app and docker-mysql logs before editing the Compose file.**
 
 ---
 
@@ -340,26 +274,29 @@ If this fails, inspect coupon-app and docker-mysql logs before editing the Compo
 
 Read the supplied YAML as the concrete local architecture.
 
-**Services**  
-product-app  
-coupon-app  
-docker-mysql  
+```mermaid
+flowchart TB
+    S["🧩 <b>Services</b><br/>product-app<br/>coupon-app<br/>docker-mysql"]
+    P["🔌 <b>Published ports</b><br/>10666 → 9090<br/>10555 → 9091<br/>6666 → 3306"]
+    B["📂 <b>Bind mounts</b><br/>./sql → init scripts<br/>./mysql-data → DB files"]
+    R["⚙️ <b>Runtime config</b><br/>WAIT_HOSTS<br/>JAVA_TOOL_OPTIONS<br/>MySQL environment"]
+    U(["▶️ docker compose up"])
+    S --> U
+    P --> U
+    B --> U
+    R --> U
 
-**Published ports**  
-10666 → 9090  
-10555 → 9091  
-6666 → 3306  
-
-**Bind mounts**  
-./sql → init scripts  
-./mysql-data → DB files
-
-**Runtime config**  
-WAIT_HOSTS  
-JAVA_TOOL_OPTIONS  
-MySQL environment  
-
-docker compose up
+    classDef s fill:#dbeafe,stroke:#2563eb,color:#1e3a8a,stroke-width:2px
+    classDef p fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px
+    classDef b fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:2px
+    classDef r fill:#ede9fe,stroke:#7c3aed,color:#4c1d95,stroke-width:2px
+    classDef u fill:#ffffff,stroke:#1e293b,color:#1e293b,stroke-width:3px
+    class S s
+    class P p
+    class B b
+    class R r
+    class U u
+```
 
 **One command creates the three-container application and its default network.**
 
@@ -369,27 +306,32 @@ docker compose up
 
 Prove that MySQL data survives container removal because it is bind-mounted to the host.
 
-1. Create data
-   Create a coupon through localhost:10555.
+```mermaid
+flowchart LR
+    A["1️⃣ <b>Create data</b><br/>Create a coupon through<br/>localhost:10555."]
+    B["2️⃣ <b>Stop runtime</b><br/>docker compose down"]
+    C["3️⃣ <b>Recreate</b><br/>docker compose up -d"]
+    D["4️⃣ <b>Verify</b><br/>Retrieve the same<br/>coupon."]
+    A ==> B ==> C ==> D
 
-2. Stop runtime
-   docker compose down
-
-3. Recreate
-   docker compose up -d
-
-4. Verify
-   Retrieve the same coupon.
-
-Commands
-
-```docker
-docker compose down
-docker compose up -d
-curl <http://localhost:10555/couponapi/coupons>
+    classDef blue fill:#dbeafe,stroke:#2563eb,color:#1e3a8a,stroke-width:2px
+    classDef yellow fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:2px
+    classDef green fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px
+    class A,D blue
+    class B yellow
+    class C green
 ```
 
-**Important: ./mysql-data is a host bind mount; docker compose down -v does not delete that folder.**
+**Commands**
+
+```bash
+docker compose down
+docker compose up -d
+curl http://localhost:10555/couponapi/coupons
+```
+
+> [!IMPORTANT]
+> `./mysql-data` is a host bind mount; `docker compose down -v` does not delete that folder.
 
 ---
 
@@ -397,24 +339,23 @@ curl <http://localhost:10555/couponapi/coupons>
 
 Stop Coupon and observe how Product behaves when a declared dependency is unavailable.
 
-Failure commands
+**Failure commands**
 
+```bash
 docker compose stop coupon-app
 
-\# call Product through localhost:10666  
-\# observe the response and logs
+# call Product through localhost:10666
+# observe the response and logs
 
 docker compose logs product-app
 docker compose start coupon-app
+```
 
-Question 1  
-Does Product remain running when coupon-app is stopped?
-
-Question 2  
-What do the product-app logs show when its dependency is unavailable?
-
-Question 3  
-How does restart: on-failure differ from intentionally stopping a container?
+| | |
+|---|---|
+| ❓ **Question 1** | Does Product remain running when coupon-app is stopped? |
+| ❓ **Question 2** | What do the product-app logs show when its dependency is unavailable? |
+| ❓ **Question 3** | How does `restart: on-failure` differ from intentionally stopping a container? |
 
 **Use the result to distinguish local restart policy from full orchestration and self-healing.**
 
@@ -424,29 +365,22 @@ How does restart: on-failure differ from intentionally stopping a container?
 
 Use the actual service names from this Compose file.
 
-What is running?  
-docker compose ps
+| ❓ What is running? | 📜 What happened? | ▶️ Start it | ⏹️ Stop it |
+|---|---|---|---|
+| `docker compose ps` | `docker compose logs` | `docker compose up -d` | `docker compose down` |
 
-What happened?  
-docker compose logs
+**Investigation commands**
 
-Start it  
-docker compose up -d
-
-Stop it  
-docker compose down
-
-Investigation commands
-
-```docker
+```bash
 docker compose logs coupon-app
 docker compose logs product-app
 docker compose logs docker-mysql
 docker compose exec coupon-app sh
-docker compose exec docker-mysql mysql -u root -p test1234 service-db
+docker compose exec docker-mysql mysql -uroot -ptest1234 servicedb
 ```
 
-**Troubleshooting note: the supplied WAIT_HOSTS value is mysql:3306; the Compose service itself is named docker-mysql.**
+> [!WARNING]
+> **Troubleshooting note:** the supplied WAIT_HOSTS value is `mysql:3306`; the Compose service itself is named `docker-mysql`.
 
 ---
 
@@ -454,21 +388,13 @@ docker compose exec docker-mysql mysql -u root -p test1234 service-db
 
 And what still remains outside a single-host Compose environment.
 
-**This Compose file provides**  
-
-- one definition for Product, Coupon and MySQL
-- host-to-container port mappings
-- a default application network
-- MySQL init scripts and persistent bind-mounted data
-- restart policies and a MySQL health check
-
-**Compose still does not provide**  
-
-- multi-node scheduling
-- cluster-level self-healing
-- automatic horizontal scaling
-- production-grade rolling deployments
-- cross-host service placement
+| ✅ **This Compose file provides** | ❌ **Compose still does not provide** |
+|---|---|
+| one definition for Product, Coupon and MySQL | multi-node scheduling |
+| host-to-container port mappings | cluster-level self-healing |
+| a default application network | automatic horizontal scaling |
+| MySQL init scripts and persistent bind-mounted data | production-grade rolling deployments |
+| restart policies and a MySQL health check | cross-host service placement |
 
 **Compose defines the local topology; an orchestrator maintains desired state across hosts at scale.**
 
@@ -478,21 +404,20 @@ And what still remains outside a single-host Compose environment.
 
 Remove the runtime intentionally while understanding what remains on the host.
 
-Cleanup
+**Cleanup**
 
+```bash
 docker compose down
 
-\# ./mysql-data remains because it is a bind mount
-\# for a completely fresh DB, stop the stack and
-\# rename/delete ./mysql-data only when safe to do so
+# ./mysql-data remains because it is a bind mount
+# for a completely fresh DB, stop the stack and
+# rename/delete ./mysql-data only when safe to do so
+```
 
-Takeaway 1  
-Host ports 10666, 10555 and 6666 map to container ports 9090, 9091 and 3306.
-
-Takeaway 2  
-Product, Coupon and MySQL communicate on the default Compose network.
-
-Takeaway 3  
-MySQL data persists through ./mysql-data, independent of the database container lifecycle.
+| | |
+|---|---|
+| 1️⃣ **Takeaway 1** | Host ports 10666, 10555 and 6666 map to container ports 9090, 9091 and 3306. |
+| 2️⃣ **Takeaway 2** | Product, Coupon and MySQL communicate on the default Compose network. |
+| 3️⃣ **Takeaway 3** | MySQL data persists through ./mysql-data, independent of the database container lifecycle. |
 
 **Next: who maintains desired state when containers or nodes fail?**
