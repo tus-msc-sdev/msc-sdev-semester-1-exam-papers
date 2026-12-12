@@ -1,4 +1,4 @@
-# Masters of Science in
+# Masters of Science in Software Design – Cloud Native
 
 | File             | [![pdf] Lecture#5.2 Designing Container Images][o-link] | [![moodle]][m-link] |
 |------------------|---------------------------------------------------------|---------------------|
@@ -20,19 +20,19 @@
 
 ---
 
-Software Design –Cloud Native
-
-Container Design andDeployment Dr. Mary Giblin (Mary.Giblin@tus.ie)
+Container Design and Deployment  
+Dr. Mary Giblin (<Mary.Giblin@tus.ie>)
 
 ---
 
-Lecture #5.2 Designing Container Images
+## Lecture #5.2 Designing Container Images
 
-What makes an image reliable enough to deploy?
+> [!NOTE]
+> What makes an image reliable enough to deploy?
 
-![image](images/lecture-5-2-designing-m-r968663/page02-1.jpeg)
+![Banner: "Container Design and Deployment" over stacked shipping containers at sunset](images/lecture-5-2-designing-m-r968663/page02-1.jpeg)
 
-![image](images/lecture-5-2-designing-m-r968663/page02-2.jpeg)
+![Docker whales carrying containers](images/lecture-5-2-designing-m-r968663/page02-2.jpeg)
 
 ---
 
@@ -40,27 +40,28 @@ What makes an image reliable enough to deploy?
 
 From concept and runtime practice to image design
 
-Concept
+```mermaid
+flowchart LR
+    A["💡 <b>Concept</b><br/>Why containers exist"]
+    B["🏃 <b>Practice</b><br/>Run and observe containers"]
+    C["🖼️ <b>Image design</b><br/>Build a repeatable artifact"]
+    D["🔗 <b>State + network</b><br/>Persist and connect"]
+    E["🧩 <b>Multi-container</b><br/>Coordinate services"]
+    A --> B --> C --> D --> E
 
-Practice
+    classDef a fill:#dbeafe,stroke:#2563eb,color:#1e3a8a,stroke-width:2px
+    classDef b fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px
+    classDef c fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:4px
+    classDef d fill:#f1f5f9,stroke:#64748b,color:#1e293b,stroke-width:2px
+    classDef e fill:#ede9fe,stroke:#7c3aed,color:#4c1d95,stroke-width:2px
+    class A a
+    class B b
+    class C c
+    class D d
+    class E e
+```
 
-Image design
-
-State + network
-
-Multi-container
-
-Persist and connect
-
-Why containers exist
-
-Run and observe containers
-
-Build a repeatable artifact
-
-Coordinate services
-
-Today we ask: what exactly goes into the image, and what should stay outside?
+**Today we ask: what exactly goes into the image, and what should stay outside?**
 
 ---
 
@@ -68,17 +69,12 @@ Today we ask: what exactly goes into the image, and what should stay outside?
 
 By the end of this session you should be able to:
 
-Explain why image design affects deployment repeatability
-
-Describe how layers and build cache influence rebuilds and distribution
-
-Use a Dockerfile as a reproducible image definition
-
-Distinguish build-time instructions from runtime behaviour
-
-Identify what belongs inside an image and what should remain configuration
-
-Discuss image tags, registries, health checks and common design mistakes
+- Explain why image design affects deployment repeatability
+- Describe how layers and build cache influence rebuilds and distribution
+- Use a Dockerfile as a reproducible image definition
+- Distinguish build-time instructions from runtime behaviour
+- Identify what belongs inside an image and what should remain configuration
+- Discuss image tags, registries, health checks and common design mistakes
 
 ---
 
@@ -86,14 +82,19 @@ Discuss image tags, registries, health checks and common design mistakes
 
 An image is more than a packaging format
 
-A reliable image reduces hidden host assumptions — it does not remove all design work.
-
 ```mermaid
 flowchart LR
-    n0["Image design answers<br/>What runtime, files, startup command, version and assumptions are packaged together?"]
-    n1["Question<br/>Can another environment run exactly what we tested?"]
-    n1 --> n0
+    Q{{"❓ <b>Question</b><br/>Can another environment run<br/>exactly what we tested?"}}
+    A["🖼️ <b>Image design answers</b><br/>What runtime, files, startup command,<br/>version and assumptions are packaged together?"]
+    Q ==> A
+
+    classDef q fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:2px
+    classDef a fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px
+    class Q q
+    class A a
 ```
+
+**A reliable image reduces hidden host assumptions — it does not remove all design work.**
 
 ---
 
@@ -101,14 +102,16 @@ flowchart LR
 
 The image records what the runtime should expect
 
-**Same image, different environment-specific configuration.**
+| 📦 **Inside the contract** | ⚙️ **Outside the contract** |
+|---|---|
+| base runtime | database endpoint |
+| application artifact | credentials/secrets |
+| required files | environment profile |
+| filesystem layout | runtime scale |
+| default command | external services |
+| expected process/port | deployment policy |
 
-```mermaid
-flowchart LR
-    n0["Inside the contract<br/>• base runtime<br/>• application artifact<br/>• required files<br/>• filesystem layout<br/>• default command<br/>• expected process/port"]
-    n1["Outside the contract<br/>• database endpoint<br/>• credentials/secrets<br/>• environment profile<br/>• runtime scale<br/>• external services<br/>• deployment policy"]
-    n0 --> n1
-```
+**Same image, different environment-specific configuration.**
 
 ---
 
@@ -116,18 +119,21 @@ flowchart LR
 
 Package the stable runtime assumptions
 
-Application artifact or compiled output Language/runtime dependencies needed to start the application
+- Application artifact or compiled output
+- Language/runtime dependencies needed to start the application
+- Minimal operating-system user-space tools required at runtime
+- Directory structure and file permissions expected by the process
+- Startup command or entry point
 
-Design principle: include only what is required to run the workload. Minimal operating-system user-space tools required at runtime Directory structure and file permissions expected by the process
+> [!TIP]
+> Design principle: include only what is required to run the workload.
 
-```
+```dockerfile
 FROM eclipse-temurin:17-jre
 WORKDIR /app
 COPY coupon.jar app.jar
 ENTRYPOINT ["java","-jar","app.jar"]
 ```
-
-Startup command or entry point
 
 ---
 
@@ -135,21 +141,17 @@ Startup command or entry point
 
 Keep environment-specific decisions configurable
 
-Secrets and passwords
+- Secrets and passwords
+- Database hostnames and environment-specific service URLs
+- Values that differ between development, test and production
+- Business data that must survive replacement
+- Operational policies such as number of replicas
 
-Why?
+> [!CAUTION]
+> **Why?** If a database password or production URL is baked into the image, changing the environment requires rebuilding the image and risks leaking sensitive values.
 
-Database hostnames and environment-specific service URLs
-
-If a database password or production URL is baked into the image, changing the environment requires rebuilding the image and risks leaking sensitive values.
-
-Values that differ between development, test and production
-
-Business data that must survive replacement
-
-Operational policies such as number of replicas
-
-Image = repeatable package Configuration = runtime decision
+**Image = repeatable package**  
+**Configuration = runtime decision**
 
 ---
 
@@ -157,17 +159,27 @@ Image = repeatable package Configuration = runtime decision
 
 Each instruction contributes to a reusable stack
 
-**Application files**
+```mermaid
+block-beta
+    columns 1
+    AF["📄 Application files"]
+    DP["📚 Dependencies"]
+    RT["☕ Runtime"]
+    BF["🗂️ Base filesystem"]
 
-**Dependencies**
+    classDef af fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:2px
+    classDef dp fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px
+    classDef rt fill:#dbeafe,stroke:#2563eb,color:#1e3a8a,stroke-width:2px
+    classDef bf fill:#ede9fe,stroke:#7c3aed,color:#4c1d95,stroke-width:2px
+    class AF af
+    class DP dp
+    class RT rt
+    class BF bf
+```
 
-**Runtime**
-
-**Base filesystem**
-
-**Lower layers can be shared by many images and containers.**
-
-**Upper layers change more often as the application changes.**
+| ⬇️ Lower layers | ⬆️ Upper layers |
+|---|---|
+| **Lower layers can be shared by many images and containers.** | **Upper layers change more often as the application changes.** |
 
 ---
 
@@ -175,25 +187,13 @@ Each instruction contributes to a reusable stack
 
 Layering affects speed, size and repeatability
 
-**Build cache**
-
-Unchanged layers do not need to be rebuilt
-
-**Distribution**
-
-Only missing layers need to be pulled
-
-**Storage**
-
-Shared files are not duplicated unnecessarily
-
-**Traceability**
-
-Image history records build steps
-
-**Design**
-
-Instruction order changes rebuild behaviour
+| # | Benefit | What it means |
+|---|---|---|
+| 1️⃣ | **Build cache** | Unchanged layers do not need to be rebuilt |
+| 2️⃣ | **Distribution** | Only missing layers need to be pulled |
+| 3️⃣ | **Storage** | Shared files are not duplicated unnecessarily |
+| 4️⃣ | **Traceability** | Image history records build steps |
+| 5️⃣ | **Design** | Instruction order changes rebuild behaviour |
 
 ---
 
@@ -201,25 +201,26 @@ Instruction order changes rebuild behaviour
 
 Put stable work before frequently changing work
 
-```
+```dockerfile
 # Better cache behaviour
 COPY pom.xml .
 RUN mvn dependency:go-offline
-```
 
-```
-# Poor cache behaviour
-COPY . .
-RUN mvn package
 COPY src ./src
 RUN mvn package
 ```
 
-Copying everything too early can invalidate the cache.
+```dockerfile
+# Poor cache behaviour
+COPY . .
+RUN mvn package
+```
 
-Stable dependency steps can be reused across builds.
+| ✅ | ❌ |
+|---|---|
+| Stable dependency steps can be reused across builds. | Copying everything too early can invalidate the cache. |
 
-The design goal is faster, more predictable rebuilds — not just a successful build.
+**The design goal is faster, more predictable rebuilds — not just a successful build.**
 
 ---
 
@@ -227,14 +228,19 @@ The design goal is faster, more predictable rebuilds — not just a successful b
 
 Image construction should be reproducible, not manual
 
-A Dockerfile is the build recipe for the image.
-
 ```mermaid
 flowchart LR
-    n0["Manual container changes<br/>Run container<br/>Install/change files<br/>Commit result<br/>Hope the steps are remembered"]
-    n1["Dockerfile<br/>Declare base image<br/>Copy files<br/>Install dependencies<br/>Define startup behaviour<br/>Rebuild consistently"]
-    n0 --> n1
+    M["🛠️ <b>Manual container changes</b><br/>Run container<br/>Install/change files<br/>Commit result<br/>Hope the steps are remembered"]
+    D[/"📄 <b>Dockerfile</b><br/>Declare base image<br/>Copy files<br/>Install dependencies<br/>Define startup behaviour<br/>Rebuild consistently"/]
+    M ==> D
+
+    classDef m fill:#fee2e2,stroke:#dc2626,color:#7f1d1d,stroke-width:2px
+    classDef d fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px
+    class M m
+    class D d
 ```
+
+**A Dockerfile is the build recipe for the image.**
 
 ---
 
@@ -242,19 +248,13 @@ flowchart LR
 
 Some instructions create the image; others define what happens when it runs
 
-Build-time
+| 🏗️ **Build-time** | ▶️ **Runtime** |
+|---|---|
+| `FROM` · `RUN` · `COPY` · `ADD` · `WORKDIR` | `CMD` · `ENTRYPOINT` · `EXPOSE` · `HEALTHCHECK` |
+| These shape the filesystem and metadata of the image. | These influence how containers created from the image behave. |
 
-Runtime
-
-CMD ENTRYPOINT EXPOSE HEALTHCHECK
-
-FROM RUN COPY ADD WORKDIR
-
-These influence how containers created from the image behave.
-
-These shape the filesystem and metadata of the image.
-
-Question to ask: is this step needed while building the image, or when starting the container?
+> [!TIP]
+> Question to ask: is this step needed while building the image, or when starting the container?
 
 ---
 
@@ -262,22 +262,19 @@ Question to ask: is this step needed while building the image, or when starting 
 
 The base image is inherited risk and capability
 
-Compatibility with the application runtime
+- Compatibility with the application runtime
+- Size and startup implications
+- Patch and vulnerability history
+- Included tools and libraries
+- Support, provenance and trust
 
-Size and startup implications
+> [!WARNING]
+> Do not choose a base image casually: every image inherits its assumptions.
 
-Do not choose a base image casually: every image inherits its assumptions.
-
-Patch and vulnerability history
-
-Included tools and libraries
-
-```
+```dockerfile
 FROM eclipse-temurin:17-jre
 # Java runtime only, not a full build toolchain
 ```
-
-Support, provenance and trust
 
 ---
 
@@ -285,25 +282,23 @@ Support, provenance and trust
 
 The build context can accidentally include too much
 
-```
+```dockerfile
 # Good runtime-focused copy
 COPY target/couponservice.jar app.jar
 ```
 
-```
+```dockerfile
 # Risky: copies local clutter too
 COPY . .
 ```
 
-Use .dockerignore to exclude target folders, credentials, logs, IDE files and temporary content.
+> [!TIP]
+> Use `.dockerignore` to exclude target folders, credentials, logs, IDE files and temporary content.
 
-Smaller image
-
-Less accidental leakage
-
-Faster build context transfer
-
-Clearer runtime contents
+- Smaller image
+- Less accidental leakage
+- Faster build context transfer
+- Clearer runtime contents
 
 ---
 
@@ -311,19 +306,24 @@ Clearer runtime contents
 
 A container should have a clear purpose
 
+```mermaid
+flowchart LR
+    E["🔒 <b>ENTRYPOINT</b><br/>The fixed command the<br/>container exists to run."]
+    C["🔧 <b>CMD</b><br/>Default arguments or command<br/>that can be overridden."]
+    E ==> C
+
+    classDef e fill:#dbeafe,stroke:#2563eb,color:#1e3a8a,stroke-width:2px
+    classDef c fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:2px
+    class E e
+    class C c
 ```
+
+```dockerfile
 ENTRYPOINT ["java","-jar"]
 CMD ["app.jar"]
 ```
 
-A clear startup command makes the container easier to run, inspect and replace.
-
-```mermaid
-flowchart LR
-    n0["ENTRYPOINT<br/>The fixed command the container exists to run."]
-    n1["CMD<br/>Default arguments or command that can be overridden."]
-    n0 --> n1
-```
+**A clear startup command makes the container easier to run, inspect and replace.**
 
 ---
 
@@ -331,14 +331,19 @@ flowchart LR
 
 EXPOSE documents intent; publishing makes a port reachable
 
-**A containerised service still needs explicit network reachability.**
-
 ```mermaid
 flowchart LR
-    n0["Inside the image<br/>EXPOSE 9091<br/>Documents the expected container port."]
-    n1["At runtime<br/>docker run -p 9091:9091 image<br/>Publishes host traffic to the container port."]
-    n0 --> n1
+    I[/"🖼️ <b>Inside the image</b><br/><code>EXPOSE 9091</code><br/>Documents the expected container port."/]
+    R(["🌐 <b>At runtime</b><br/><code>docker run -p 9091:9091 image</code><br/>Publishes host traffic to the container port."])
+    I ==> R
+
+    classDef i fill:#dbeafe,stroke:#2563eb,color:#1e3a8a,stroke-width:2px
+    classDef r fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px
+    class I i
+    class R r
 ```
+
+**A containerised service still needs explicit network reachability.**
 
 ---
 
@@ -346,19 +351,24 @@ flowchart LR
 
 A process can exist while the application is unusable
 
-```
-HEALTHCHECK --interval=30s --timeout=3s \
-CMD curl -f http://localhost:9091/health || exit 1
-```
-
-Health checks are design decisions: too shallow misses failure; too deep may overreact to dependencies.
-
 ```mermaid
 flowchart LR
-    n0["Without health check<br/>Runtime can tell whether the process is running."]
-    n1["With health check<br/>Runtime can also observe whether the application responds."]
-    n0 --> n1
+    W["❤️‍🩹 <b>Without health check</b><br/>Runtime can tell whether<br/>the process is running."]
+    H["💚 <b>With health check</b><br/>Runtime can also observe whether<br/>the application responds."]
+    W ==> H
+
+    classDef w fill:#fee2e2,stroke:#dc2626,color:#7f1d1d,stroke-width:2px
+    classDef h fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px
+    class W w
+    class H h
 ```
+
+```dockerfile
+HEALTHCHECK --interval=30s --timeout=3s \
+  CMD curl -f http://localhost:9091/health || exit 1
+```
+
+**Health checks are design decisions: too shallow misses failure; too deep may overreact to dependencies.**
 
 ---
 
@@ -366,21 +376,14 @@ flowchart LR
 
 Minimal does not mean mysterious
 
-Use a runtime base when build tools are not needed at runtime
+- Use a runtime base when build tools are not needed at runtime
+- Remove unnecessary packages and temporary files
+- Avoid embedding credentials or private files
+- Run as a non-root user where practical
+- Keep base images updated and intentionally chosen
 
-Goal: reduce attack surface
-
-Remove unnecessary packages and temporary files
-
-without making the image impossible to operate or
-
-Avoid embedding credentials or private files
-
-debug.
-
-Run as a non-root user where practical
-
-Keep base images updated and intentionally chosen
+> [!TIP]
+> Goal: reduce attack surface without making the image impossible to operate or debug.
 
 ---
 
@@ -388,22 +391,20 @@ Keep base images updated and intentionally chosen
 
 Tags identify what image we intend to run
 
-```
+```text
 coupon:latest       # ambiguous over time
 coupon:1.0.0        # clearer release identity
 coupon:2026-09-24   # traceable build/date
 registry.example.com/course/coupon:1.0.0
 ```
 
-A tag is not a deployment guarantee by itself —use a versioning convention your team can explain.
+> [!NOTE]
+> A tag is not a deployment guarantee by itself — use a versioning convention your team can explain.
 
-Trace which build was deployed
-
-Rollback to a known image
-
-Avoid accidental changes hidden behind latest
-
-Communicate release intent
+- Trace which build was deployed
+- Rollback to a known image
+- Avoid accidental changes hidden behind latest
+- Communicate release intent
 
 ---
 
@@ -411,20 +412,28 @@ Communicate release intent
 
 A registry makes the tested image available elsewhere
 
-Distribution is part of the software supply chain: trust, provenance and access control matter.
-
 ```mermaid
 flowchart LR
-    n0["Build<br/>Create image from definition"]
-    n1["Tag<br/>Name/version the image"]
-    n2["Push<br/>Upload image layers"]
-    n3["Registry<br/>Store and share"]
-    n4["Pull + Run<br/>Deploy elsewhere"]
-    n0 --> n1
-    n1 --> n2
-    n2 --> n3
-    n3 --> n4
+    B["🔨 <b>Build</b><br/>Create image<br/>from definition"]
+    T["🏷️ <b>Tag</b><br/>Name/version<br/>the image"]
+    P["⬆️ <b>Push</b><br/>Upload image<br/>layers"]
+    R[("🏬 <b>Registry</b><br/>Store and share")]
+    D(["🚀 <b>Pull + Run</b><br/>Deploy<br/>elsewhere"])
+    B ==> T ==> P ==> R ==> D
+
+    classDef b fill:#dbeafe,stroke:#2563eb,color:#1e3a8a,stroke-width:2px
+    classDef t fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:2px
+    classDef p fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px
+    classDef r fill:#ede9fe,stroke:#7c3aed,color:#4c1d95,stroke-width:2px
+    classDef d fill:#cffafe,stroke:#0891b2,color:#164e63,stroke-width:2px
+    class B b
+    class T t
+    class P p
+    class R r
+    class D d
 ```
+
+**Distribution is part of the software supply chain: trust, provenance and access control matter.**
 
 ---
 
@@ -432,17 +441,13 @@ flowchart LR
 
 Use the design questions, not just the commands
 
-**Inside image**
-
-**Runtime config**
-
-**Outside lifecycle**
-
-Java runtime Coupon JAR Working directory Startup command Expected port
-
-Database endpoint Credentials/secrets Spring profile Port mapping Environment values
-
-RDS / database Volumes if needed Backups Network policy Scaling decision
+| 📦 **Inside image** | ⚙️ **Runtime config** | 🌍 **Outside lifecycle** |
+|---|---|---|
+| Java runtime | Database endpoint | RDS / database |
+| Coupon JAR | Credentials/secrets | Volumes if needed |
+| Working directory | Spring profile | Backups |
+| Startup command | Port mapping | Network policy |
+| Expected port | Environment values | Scaling decision |
 
 **Containers package services; architecture connects and protects them.**
 
@@ -452,29 +457,14 @@ RDS / database Volumes if needed Backups Network policy Scaling decision
 
 Most problems come from hidden assumptions
 
-**Baking secrets into images**
-
-**Manual fixes inside containers**
-
-Leaks credentials and blocks reuse
-
-Not repeatable or reviewable
-
-**Using latest everywhere**
-
-**No clear startup command**
-
-Hard to reproduce what actually ran
-
-Harder to operate consistently
-
-**Copying the whole project**
-
-**Ignoring health and observability**
-
-Bloats images and may leak files
-
-Failures become harder to diagnose
+| Mistake | Why it hurts |
+|---|---|
+| 🔑 **Baking secrets into images** | Leaks credentials and blocks reuse |
+| 🛠️ **Manual fixes inside containers** | Not repeatable or reviewable |
+| 🏷️ **Using latest everywhere** | Hard to reproduce what actually ran |
+| ❓ **No clear startup command** | Harder to operate consistently |
+| 📂 **Copying the whole project** | Bloats images and may leak files |
+| 🩺 **Ignoring health and observability** | Failures become harder to diagnose |
 
 ---
 
@@ -482,16 +472,11 @@ Failures become harder to diagnose
 
 Container image design is deployment design
 
-An image is the repeatable artifact used to create containers
+- An image is the repeatable artifact used to create containers
+- Layers affect build speed, transfer and storage efficiency
+- A Dockerfile makes image creation reproducible
+- Runtime configuration and secrets should stay outside the image
+- Tags and registries support traceability and distribution
+- A good image has a clear process, expected port and health behaviour
 
-Layers affect build speed, transfer and storage efficiency
-
-A Dockerfile makes image creation reproducible
-
-Runtime configuration and secrets should stay outside the image
-
-Tags and registries support traceability and distribution
-
-A good image has a clear process, expected port and health behaviour
-
-Next question: how do state and networking change when containers need to cooperate?
+**Next question: how do state and networking change when containers need to cooperate?**

@@ -1,4 +1,4 @@
-# Masters of Science in
+# Masters of Science in Software Design – Cloud Native
 
 | File             | [![pdf] Lecture#5.1_Container Design and Packaging][o-link] | [![moodle]][m-link] |
 |------------------|-------------------------------------------------------------|---------------------|
@@ -20,19 +20,18 @@
 
 ---
 
-Software Design – Cloud Native
-
-Container Design and Deployment Dr. Mary Giblin (Mary.Giblin@tus.ie)
+Container Design and Deployment  
+Dr. Mary Giblin (<Mary.Giblin@tus.ie>)
 
 ---
 
-Lecture #5 Containerised Deployment
+## Lecture #5 Containerised Deployment
 
-![image](images/lecture-5-1-container-design-m-r967951/page02-1.jpeg)
+![Stacks of coloured shipping containers beside a truck at sunset](images/lecture-5-1-container-design-m-r967951/page02-1.jpeg)
 
-![image](images/lecture-5-1-container-design-m-r967951/page02-2.png)
+![Docker logo: a whale carrying containers](images/lecture-5-1-container-design-m-r967951/page02-2.png)
 
-![image](images/lecture-5-1-container-design-m-r967951/page02-3.png)
+![Podman logo: three seals](images/lecture-5-1-container-design-m-r967951/page02-3.png)
 
 ---
 
@@ -53,16 +52,22 @@ By the end of this lecture you should be able to:
 
 We solved “where does it run?” — now we ask “what exactly are we deploying?”
 
-The problem is not just infrastructure — it is repeatable application delivery.
-
 ```mermaid
 flowchart LR
-    n0["BEFORE<br/>Host, OS, runtime and application were prepared directly on EC2."]
-    n1["NOW<br/>Package the application and its runtime<br/>assumptions into a repeatable unit."]
-    n2["WHY<br/>Launch, test and replace application<br/>instances more consistently."]
-    n0 --> n1
-    n1 --> n2
+    B["⏮️ <b>BEFORE</b><br/>Host, OS, runtime and application<br/>were prepared directly on EC2."]
+    N["📦 <b>NOW</b><br/>Package the application and its runtime<br/>assumptions into a repeatable unit."]
+    W["🎯 <b>WHY</b><br/>Launch, test and replace application<br/>instances more consistently."]
+    B ==> N ==> W
+
+    classDef b fill:#dbeafe,stroke:#2563eb,color:#1e3a8a,stroke-width:2px
+    classDef n fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px
+    classDef w fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:2px
+    class B b
+    class N n
+    class W w
 ```
+
+**The problem is not just infrastructure — it is repeatable application delivery.**
 
 ---
 
@@ -70,19 +75,24 @@ flowchart LR
 
 A running service is more than a JAR file
 
-RUNTIME
+```mermaid
+mindmap
+  root((🚀 Running<br/>service))
+    📦 APPLICATION
+      code
+      artifact
+      startup command
+    ☕ RUNTIME
+      language runtime
+      libraries
+      OS user space
+    🌍 ENVIRONMENT
+      configuration
+      network
+      external dependencies
+```
 
-APPLICATION
-
-ENVIRONMENT
-
-language runtime libraries OS user space
-
-configuration network external dependencies
-
-code artifact startup command
-
-A deployment unit must describe the application and the conditions it expects.
+**A deployment unit must describe the application and the conditions it expects.**
 
 ---
 
@@ -91,62 +101,63 @@ A deployment unit must describe the application and the conditions it expects.
 A symptom of hidden environmental assumptions
 
 - Different Java/runtime versions
-
-HIDDEN ASSUMPTION
-
 - Missing operating-system packages or tools
 - Different environment variables or configuration files
 - Different network names, ports or routes
-
-If the deployment depends on something undocumented, it may fail when the environment changes.
-
 - Different assumptions about files and permissions
 
-Containerisation makes more of the runtime environment explicit.
+> [!WARNING]
+> **HIDDEN ASSUMPTION:** If the deployment depends on something undocumented, it may fail when the environment changes.
 
-![image](images/lecture-5-1-container-design-m-r967951/page06-1.jpeg)
+**Containerisation makes more of the runtime environment explicit.**
 
-Text in the image (OCR, check against the picture):
-
-WORKSONMY
-MACHINE
-YOURPROBLEM
-NOW
+![Meme: a girl smiling in front of a burning house, captioned "Works on my machine, your problem now"](images/lecture-5-1-container-design-m-r967951/page06-1.jpeg)
 
 ---
 
 ## Understanding the Challenge
 
+Every software has its own set of pre-requisite dependencies which much be present before the installation. This leads to many sets of challenges depending on the operating system used.
+
 ```mermaid
-flowchart TD
-    A["Download the installer"] --> B["Run the installer"]
-    B --> C["Error message during installation"]
-    C --> D["Troubleshoot the issue"]
-    D --> E["Re-run the installer"]
-    E --> F["Get another error"]
-    F -.->|"and around again"| C
+flowchart TB
+    A["📥 Download the installer"] ==> B["▶️ Run the installer"] ==> C["❌ Error Message During Installation"]
+    C ==> D["🔧 Troubleshoot the Issue"] ==> E["🔁 Re-Run the Installer"] ==> F["❌ Get another error"]
+    F -. "and round again" .-> C
+
+    classDef ok fill:#dbeafe,stroke:#2563eb,color:#1e3a8a,stroke-width:2px
+    classDef err fill:#fee2e2,stroke:#dc2626,color:#7f1d1d,stroke-width:3px
+    classDef fix fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:2px
+    class A,B ok
+    class C,F err
+    class D,E fix
+    linkStyle 5 stroke:#dc2626,stroke-width:2px
 ```
 
 ---
 
-Multiplicity of stacks (each service has its own set of dependencies):
+## The Challenge
 
-| Service | Stack |
-|---|---|
-| Static website | nginx 1.5 + modsecurity + openssl + bootstrap 2 |
-| User DB | postgresql + pgv8 + v8 |
-| Queue | Redis + redis-sentinel |
-| Analytics DB | hadoop + hive + thrift + OpenJDK |
-| Background workers | Python 3.0 + celery + pyredis + libcurl + ffmpeg + libopencv + nodejs + phantomjs |
-| Web frontend | Ruby + Rails + sass + Unicorn |
-| API endpoint | Python 2.7 + Flask + pyredis + celery + psycopg + postgresql-client |
+```mermaid
+block-beta
+    columns 4
+    T1["🧱 <b>Multiplicity of Stacks</b> — Do services and apps interact appropriately?"]:4
+    S1["🌐 Static website<br/>nginx 1.5 + modsecurity<br/>+ openssl + bootstrap 2"] S2["👤 User DB<br/>postgresql + pgv8 + v8"] S3["📬 Queue<br/>Redis + redis-sentinel"] S4["📊 Analytics DB<br/>hadoop + hive + thrift<br/>+ OpenJDK"]
+    S5["⚙️ Background workers<br/>Python 3.0 + celery + pyredis + libcurl<br/>+ ffmpeg + libopencv + nodejs + phantomjs"]:2 S6["🖥️ Web frontend<br/>Ruby + Rails + sass<br/>+ Unicorn"] S7["🔌 API endpoint<br/>Python 2.7 + Flask + pyredis + celery<br/>+ psycopg + postgresql-client"]
+    X["✖ every stack has to work in every environment ✖"]:4
+    H1["💻 Development VM"] H2["🧪 QA server"] H3["☁️ Public Cloud"] H4["🛟 Disaster recovery"]
+    H5["🗄️ Production Cluster"] H6["🏭 Production Servers"] H7["🏢 Customer Data Center"] H8["🧑‍💻 Contributor's laptop"]
+    T2["🖧 <b>Multiplicity of hardware environments</b> — Can I migrate smoothly and quickly?"]:4
 
-Multiplicity of hardware environments: Development VM, QA server, Public Cloud, Disaster recovery, Production Cluster, Production Servers, Customer Data Center, Contributor's laptop.
-
-Two questions follow from the matrix:
-
-- Do services and apps interact appropriately? (stacks)
-- Can I migrate smoothly and quickly? (hardware environments)
+    classDef title fill:#1e3a8a,stroke:#1e3a8a,color:#ffffff
+    classDef s fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef h fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef x fill:#fee2e2,stroke:#dc2626,color:#7f1d1d,stroke-width:3px
+    class T1,T2 title
+    class S1,S2,S3,S4,S5,S6,S7 s
+    class H1,H2,H3,H4,H5,H6,H7,H8 h
+    class X x
+```
 
 ---
 
@@ -154,36 +165,38 @@ Two questions follow from the matrix:
 
 The target is repeatability, not magic
 
-- Portable: can move between environments with fewer surprises
-- Repeatable: can be rebuilt and rerun consistently
-- Versioned: the exact deployment unit can be identified
-- Isolated: reduces interference between applications
-- Disposable: instances can be replaced rather than manually repaired
+- **Portable:** can move between environments with fewer surprises
+- **Repeatable:** can be rebuilt and rerun consistently
+- **Versioned:** the exact deployment unit can be identified
+- **Isolated:** reduces interference between applications
+- **Disposable:** instances can be replaced rather than manually repaired
 
 ---
 
 ## Shipping Solution Intermodal Container
 
 ```mermaid
-flowchart LR
-    G["Multiplicity of goods<br/>cars, crates, barrels, sacks, a piano, servers ..."] <--> C["Standard container<br/>Loaded with virtually any goods, and stays sealed until it reaches final delivery"]
-    C <--> T["Multiplicity of transport<br/>truck, train, crane, ship ...<br/>In between, it can be loaded and unloaded, stacked, transported efficiently over long distances, and transferred from one mode of transport to another"]
+flowchart TB
+    G["📦🚗🛢️🎹 <b>Multiplicity of Goods</b><br/>crates, a car, servers, barrels, sacks, a piano ...<br/><i>Do I worry about how goods interact<br/>(e.g. coffee beans next to spices)?</i>"]
+    C[["🟦 <b>Standard container</b><br/>A standard container that is loaded with virtually any goods,<br/>and stays sealed until it reaches final delivery."]]
+    T["🚚🚆🏗️🚢 <b>Multiplicity of transport</b><br/>truck, train, forklift, crane, ship ...<br/><i>Can I transport quickly and smoothly<br/>(e.g. from boat to train to truck)?</i>"]
+    G <==> C <==> T
+    N["...in between, can be loaded and unloaded, stacked,<br/>transported efficiently over long distances, and<br/>transferred from one mode of transport to another"]
+    C -.- N
+
+    classDef g fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:2px
+    classDef c fill:#2563eb,stroke:#1e3a8a,color:#ffffff,stroke-width:3px
+    classDef t fill:#e5e7eb,stroke:#374151,color:#111827,stroke-width:2px
+    classDef n fill:#1f2937,stroke:#111827,color:#f9fafb
+    class G g
+    class C c
+    class T t
+    class N n
 ```
 
-Two questions the standard container answers:
+![Storage container sizes: 10-foot, 20-foot and 40-foot containers](images/lecture-5-1-container-design-m-r967951/page10-2.jpeg)
 
-- Do I worry about how goods interact (for example coffee beans next to spices)?
-- Can I transport quickly and smoothly (for example from boat to train to truck)?
-
-![image](images/lecture-5-1-container-design-m-r967951/page10-2.jpeg)
-
-Text in the image (OCR, check against the picture):
-
-Storage Container Sizes
-L
-10-foot 20-1oot t0-foot
-
-![image](images/lecture-5-1-container-design-m-r967951/page10-3.jpeg)
+![A container ship loaded with stacked containers](images/lecture-5-1-container-design-m-r967951/page10-3.jpeg)
 
 ---
 
@@ -191,13 +204,9 @@ L
 
 A brief analogy: the value of a common shape
 
-**BEFORE**
-
-**AFTER**
-
-Every workload may need special handling, special instructions and local knowledge.
-
-A standard package can be moved, started and replaced in a predictable way.
+| 🔴 **BEFORE** | 🟢 **AFTER** |
+|---|---|
+| Every workload may need special handling, special instructions and local knowledge. | A standard package can be moved, started and replaced in a predictable way. |
 
 **Standardisation does not remove design work — it makes the design more visible.**
 
@@ -208,27 +217,36 @@ A standard package can be moved, started and replaced in a predictable way.
 A container is an isolated application process with packaged user-space dependencies
 
 - Runs as a process on a host
-
-**CONTAINER MENTAL MODEL**
-
 - Uses a packaged filesystem and dependencies
-- Has isolated views of process, network and filesystem resources Not a miniature server.
+- Has isolated views of process, network and filesystem resources
 - Shares the host kernel rather than booting a separate guest OS
 - Can be started, stopped and replaced quickly
 
-Think: packaged process + isolation boundary.
+> [!TIP]
+> **CONTAINER MENTAL MODEL:** Not a miniature server. Think: packaged process + isolation boundary.
 
 ---
 
-## Docker –A shipping container for code
+## Docker – A shipping container for code
 
 ```mermaid
-flowchart LR
-    S["Multiplicity of stacks<br/>Static website, User DB, Web frontend, Queue, Analytics DB"] <--> D["Docker container<br/>An engine that enables any payload to be encapsulated as a lightweight, portable, self-sufficient container ..."]
-    D <--> H["Multiplicity of hardware environments<br/>Development VM, QA server, Customer Data Center, Public Cloud, Production Cluster, Contributor's laptop<br/>... that can be manipulated using standard operations and run consistently on virtually any hardware platform"]
-```
+flowchart TB
+    S["🧱 <b>Multiplicity of Stacks</b><br/>Static website · User DB · Web frontend · Queue · Analytics DB<br/><i>Do services and apps interact appropriately?</i>"]
+    D[["🐳 <b>Docker container</b><br/>An engine that enables any payload to be encapsulated<br/>as a lightweight, portable, self-sufficient container..."]]
+    H["🖧 <b>Multiplicity of hardware environments</b><br/>Development VM · QA server · Customer Data Center ·<br/>Public Cloud · Production Cluster · Contributor's laptop<br/><i>Can I migrate smoothly and quickly?</i>"]
+    S <==> D <==> H
+    N["...that can be manipulated using standard operations<br/>and run consistently on virtually any hardware platform"]
+    D -.- N
 
-The same two questions: do services and apps interact appropriately, and can I migrate smoothly and quickly?
+    classDef s fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:2px
+    classDef d fill:#2496ed,stroke:#0b5394,color:#ffffff,stroke-width:3px
+    classDef h fill:#e5e7eb,stroke:#374151,color:#111827,stroke-width:2px
+    classDef n fill:#1d4ed8,stroke:#1e3a8a,color:#ffffff
+    class S s
+    class D d
+    class H h
+    class N n
+```
 
 ---
 
@@ -236,47 +254,67 @@ The same two questions: do services and apps interact appropriately, and can I m
 
 They solve some similar problems using different mechanisms
 
-**CONTAINER**
-
-**VIRTUAL MACHINE**
-
-Application Runtime / libraries Packaged user space Shared host kernel
-
-Application Runtime Guest OS + kernel Virtual hardware
-
-**VMs virtualise a machine; containers isolate processes.**
+| 🖥️ **VIRTUAL MACHINE** | 📦 **CONTAINER** |
+|---|---|
+| Application | Application |
+| Runtime | Runtime / libraries |
+| Guest OS + kernel | Packaged user space |
+| Virtual hardware | Shared host kernel |
 
 ```mermaid
-flowchart TB
-    subgraph VMS["Virtual machines"]
-        direction TB
-        V1["App A<br/>Bins/Libs<br/>Guest OS"]
-        V2["App A'<br/>Bins/Libs<br/>Guest OS"]
-        V3["App B<br/>Bins/Libs<br/>Guest OS"]
-        HV["Hypervisor (Type 2)"]
-        HO1["Host OS"]
-        SV1["Server"]
-        V1 --> HV
-        V2 --> HV
-        V3 --> HV
-        HV --> HO1 --> SV1
-    end
-    subgraph CTS["Containers"]
-        direction TB
-        C1["App A<br/>Bins/Libs"]
-        C2["App A'<br/>Bins/Libs"]
-        C3["App B<br/>Bins/Libs"]
-        DK["Docker"]
-        HO2["Host OS"]
-        SV2["Server"]
-        C1 --> DK
-        C2 --> DK
-        C3 --> DK
-        DK --> HO2 --> SV2
-    end
+block-beta
+    columns 3
+    T["🖥️ <b>VM</b>"]:3
+    V1["App A"] V2["App A'"] V3["App B"]
+    L1["Bins/Libs"] L2["Bins/Libs"] L3["Bins/Libs"]
+    G1["Guest OS"] G2["Guest OS"] G3["Guest OS"]
+    HV["Hypervisor (Type 2)"]:3
+    HO["Host OS"]:3
+    SV["Server"]:3
+
+    classDef t fill:#ffffff,stroke:#ffffff,color:#111827
+    classDef app fill:#3b82f6,stroke:#1e40af,color:#ffffff
+    classDef libs fill:#f59e0b,stroke:#b45309,color:#111827
+    classDef guest fill:#7e22ce,stroke:#581c87,color:#ffffff
+    classDef hyp fill:#9ca3af,stroke:#4b5563,color:#111827
+    classDef host fill:#6b21a8,stroke:#3b0764,color:#ffffff
+    classDef server fill:#1f2937,stroke:#111827,color:#ffffff
+    class T t
+    class V1,V2,V3 app
+    class L1,L2,L3 libs
+    class G1,G2,G3 guest
+    class HV hyp
+    class HO host
+    class SV server
 ```
 
-Containers are isolated, but share the OS and, where appropriate, bins/libraries. The result is significantly faster deployment, much less overhead, easier migration and faster restart.
+```mermaid
+block-beta
+    columns 6
+    T["📦 <b>Container</b>"]:6
+    C1["App A"] C2["App A'"] C3["App B"] C4["App B'"] C5["App B'"] C6["App B'"]
+    L1["Bins/Libs"]:2 L2["Bins/Libs"]:4
+    DK["🐳 Docker"]:6
+    HO["Host OS"]:6
+    SV["Server"]:6
+
+    classDef t fill:#ffffff,stroke:#ffffff,color:#111827
+    classDef app fill:#3b82f6,stroke:#1e40af,color:#ffffff
+    classDef libs fill:#f59e0b,stroke:#b45309,color:#111827
+    classDef docker fill:#16a34a,stroke:#14532d,color:#ffffff
+    classDef host fill:#6b21a8,stroke:#3b0764,color:#ffffff
+    classDef server fill:#1f2937,stroke:#111827,color:#ffffff
+    class T t
+    class C1,C2,C3,C4,C5,C6 app
+    class L1,L2 libs
+    class DK docker
+    class HO host
+    class SV server
+```
+
+Containers are isolated, but share OS and, where appropriate, bins/libraries ...result is significantly faster deployment, much less overhead, easier migration, faster restart
+
+**VMs virtualise a machine; containers isolate processes.**
 
 ---
 
@@ -284,32 +322,35 @@ Containers are isolated, but share the OS and, where appropriate, bins/libraries
 
 Isolation is a set of boundaries, not a force field
 
-PROCESS
-
-FILESYSTEM
-
-NETWORK
-
-What files and directories does it see?
-
-What ports and addresses does it use?
-
-What processes can this workload see and manage?
-
-RESOURCES
-
-CPU and memory limits can shape how much capacity a container consumes.
+```mermaid
+mindmap
+  root((🔒 Isolation))
+    ⚙️ PROCESS
+      What processes can this workload see and manage?
+    📁 FILESYSTEM
+      What files and directories does it see?
+    🌐 NETWORK
+      What ports and addresses does it use?
+    📏 RESOURCES
+      CPU and memory limits can shape how much capacity a container consumes.
+```
 
 ```mermaid
-flowchart TB
-    A["App A"] --> DK
-    B["App B"] --> DK
-    C["App C"] --> DK
-    D["App D"] --> DK
-    E["App E"] --> DK
-    F["App F"] --> DK
-    DK["Docker"] --> HOS["Host operating system"]
-    HOS --> INF["Infrastructure"]
+block-beta
+    columns 6
+    A["App A"] B["App B"] C["App C"] D["App D"] E["App E"] F["App F"]
+    DK["🐳 Docker"]:6
+    HOS["Host Operating System"]:6
+    INF["Infrastructure"]:6
+
+    classDef app fill:#3b82f6,stroke:#1e40af,color:#ffffff
+    classDef docker fill:#2563eb,stroke:#1e3a8a,color:#ffffff
+    classDef host fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef infra fill:#14b8a6,stroke:#0f766e,color:#ffffff
+    class A,B,C,D,E,F app
+    class DK docker
+    class HOS host
+    class INF infra
 ```
 
 ---
@@ -325,11 +366,18 @@ They do not carry a complete operating system kernel per application
 - The host kernel remains part of the trust boundary
 
 ```mermaid
-flowchart BT
-    K["Linux kernel"]
-    C1["Container<br/>NGINX + Java<br/>Ubuntu userland"] --> K
-    C2["Container<br/>Python<br/>CentOS userland"] --> K
-    C3["Container<br/>MySQL<br/>Red Hat userland"] --> K
+block-beta
+    columns 3
+    C1["📦 <b>Container</b><br/>📁 files<br/>NGINX+ · Apache Tomcat · Java"] C2["📦 <b>Container</b><br/>📁 files<br/>🐍 python"] C3["📦 <b>Container</b><br/>🐬 MySQL"]
+    U1["🟠 ubuntu"] U2["🟣 CentOS"] U3["🔴 Red Hat"]
+    K["🐧 Linux Kernel"]:3
+
+    classDef c fill:#fef9c3,stroke:#ca8a04,color:#713f12,stroke-width:2px
+    classDef u fill:#ffffff,stroke:#1e3a8a,color:#1e3a8a,stroke-width:3px
+    classDef k fill:#bbf7d0,stroke:#16a34a,color:#14532d,stroke-width:3px
+    class C1,C2,C3 c
+    class U1,U2,U3 u
+    class K k
 ```
 
 Each container carries its own userland (Ubuntu, CentOS, Red Hat), but all of them share the one Linux kernel.
@@ -338,23 +386,64 @@ Each container carries its own userland (Ubuntu, CentOS, Red Hat), but all of th
 
 ## Why are Docker Containers Lightweight?
 
-| | Virtual machines | Containers |
+| | 🖥️ VMs | 📦 Containers |
 |---|---|---|
-| What is copied | Every app, every copy of an app and every slight modification of the app requires a new virtual server (App + Bins/Libs + Guest OS) | Original app: no OS to take up space or resources, or require a restart |
-| A copy of the app | A whole new VM | No OS. Can share bins/libs |
-| A modified app | A whole new VM | Copy-on-write lets us save only the differences between container A and container A' |
+| **Original App** | App A + Bins/Libs + Guest OS | App A + Bins/Libs (No OS to take up space, resources, or require restart) |
+| **Copy of App** | Another App A + Bins/Libs + Guest OS | No OS. Can Share bins/libs |
+| **Modified App** | App A' + Bins/Libs + Guest OS | Copy on write capabilities allow us to only save the diffs Between container A and container A' |
+
+Every app, every copy of an app, and every slight modification of the app requires a new virtual server.
 
 ---
 
 ## Containers vs VMs
 
-Memory example, 16 GB of total memory:
+```mermaid
+flowchart LR
+    subgraph DOCKER["🐳 In case of Docker"]
+        direction LR
+        TD[("Total Memory<br/>16 GB")]
+        M1[("Memory<br/>Allotted: 4 GB")] --> A1["4 GB · App 1"]
+        M2[("Memory<br/>Allotted: 3 GB")] --> A2["3 GB · App 2"]
+        M3[("Memory<br/>Allotted: 10 GB")] --> A3["2 GB · App 3"]
+        TD --> M1
+        TD --> M2
+        TD --> M3
+    end
+    subgraph VM["🖥️ In case of Virtual Machines"]
+        direction LR
+        TV[("Total Memory<br/>16 GB")]
+        V1["VM 1 · 6 GB<br/>🟦 4 GB used · 🟥 2 GB wasted"]
+        V2["VM 2 · 4 GB<br/>🟦 3 GB used · 🟥 1 GB wasted"]
+        V3["VM 3 · 6 GB<br/>🟦 2 GB used · 🟥 4 GB wasted"]
+        TV --> V1
+        TV --> V2
+        TV --> V3
+    end
+    DOCKER ~~~ VM
 
-| | Containers (Docker) | Virtual machines |
+    classDef total fill:#0c4a6e,stroke:#082f49,color:#ffffff,stroke-width:2px
+    classDef allot fill:#0e7490,stroke:#164e63,color:#ffffff
+    classDef used fill:#0ea5e9,stroke:#0369a1,color:#ffffff
+    classDef vm fill:#fee2e2,stroke:#dc2626,color:#7f1d1d,stroke-width:2px
+    class TD,TV total
+    class M1,M2,M3 allot
+    class A1,A2,A3 used
+    class V1,V2,V3 vm
+    style DOCKER fill:#f0f9ff,stroke:#0ea5e9
+    style VM fill:#fff7ed,stroke:#ea580c
+```
+
+| | 🐳 Docker | 🖥️ Virtual Machines |
 |---|---|---|
-| Allocation | App 1: 4 GB, App 2: 3 GB, App 3: 2 GB | VM 1: 6 GB (4 GB + 2 GB), VM 2: 4 GB (3 GB + 1 GB), VM 3: 6 GB (2 GB + 4 GB) |
-| Memory used | 9 GB | 9 GB |
-| What is left | Only 9 GB of memory is utilised, so 7 GB can be allotted to a new container | 7 GB of memory is wasted: it is blocked and cannot be allotted to a new VM |
+| 🟦 Memory Used | 9 GB | 9 GB |
+| 🟥 Memory wasted | — | 7 GB |
+| Result | Only 9 GB memory utilized; 7 GB can be allotted to a new Container | 7 GB of memory is blocked and cannot be allotted to a new VM |
+
+The slide also compares the two on **Size**, **Startup** and **Integration**.
+
+> [!NOTE]
+> The slide labels App 3's memory "Allotted: 10 GB" while App 3 uses 2 GB; 4 + 3 + 2 = 9 GB matches the "Memory Used: 9 GB" total, so 2 GB is probably what was meant.
 
 ---
 
@@ -362,20 +451,32 @@ Memory example, 16 GB of total memory:
 
 Separate the template from the instance
 
-Build images; run containers.
-
 ```mermaid
 flowchart LR
-    n0["IMAGE<br/>Immutable package<br/>Application + dependencies<br/>Versioned artifact"]
-    n1["CONTAINER<br/>Running instance<br/>Has runtime state<br/>Can be stopped/replaced"]
-    n0 --> n1
+    I[/"🖼️ <b>IMAGE</b><br/>Immutable package<br/>Application + dependencies<br/>Versioned artifact"/]
+    C(["▶️ <b>CONTAINER</b><br/>Running instance<br/>Has runtime state<br/>Can be stopped/replaced"])
+    I ==> C
+
+    classDef i fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:2px
+    classDef c fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px
+    class I i
+    class C c
 ```
 
 ```mermaid
 flowchart LR
-    SRC["Source code, built in an IDE (Eclipse)"] -->|build| IMG["Docker image<br/>Java, Apache Tomcat, NGINX ..."]
-    IMG -->|run| CON["Docker container<br/>Java, Apache Tomcat, NGINX, application files, environment variables"]
+    SRC["🌑 <b>eclipse</b><br/>source code"] -- "Build" --> IMG[/"🖼️ <b>Docker Image</b><br/>Apache Tomcat · NGINX+<br/>Java · 📁"/]
+    IMG ==> CON(["📦 <b>Docker Container</b><br/>Java · Apache Tomcat · NGINX+<br/>📁 JAR · Environment Variables"])
+
+    classDef src fill:#ede9fe,stroke:#7c3aed,color:#4c1d95,stroke-width:2px
+    classDef img fill:#cffafe,stroke:#0891b2,color:#164e63,stroke-width:2px
+    classDef con fill:#fef08a,stroke:#111827,color:#111827,stroke-width:3px
+    class SRC src
+    class IMG img
+    class CON con
 ```
+
+**Build images; run containers.**
 
 ---
 
@@ -383,18 +484,25 @@ flowchart LR
 
 The lifecycle is a chain of transformations
 
-Each step should be repeatable and observable.
-
 ```mermaid
 flowchart LR
-    n0["SOURCE<br/>SOURCE code + tests"]
-    n1["ARTIFACT<br/>ARTIFACT<br/>JAR / app output"]
-    n2["IMAGE<br/>IMAGE packaged runtime"]
-    n3["CONTAINER<br/>CONTAINER running instance"]
-    n0 --> n1
-    n1 --> n2
-    n2 --> n3
+    S["📝 <b>SOURCE</b><br/>code + tests"]
+    A["☕ <b>ARTIFACT</b><br/>JAR / app output"]
+    I[/"🖼️ <b>IMAGE</b><br/>packaged runtime"/]
+    C(["▶️ <b>CONTAINER</b><br/>running instance"])
+    S ==> A ==> I ==> C
+
+    classDef s fill:#dbeafe,stroke:#2563eb,color:#1e3a8a,stroke-width:2px
+    classDef a fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px
+    classDef i fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:2px
+    classDef c fill:#d1fae5,stroke:#059669,color:#064e3b,stroke-width:2px
+    class S s
+    class A a
+    class I i
+    class C c
 ```
+
+**Each step should be repeatable and observable.**
 
 ---
 
@@ -403,16 +511,13 @@ flowchart LR
 An image records what the runtime should expect
 
 - Base runtime and required dependencies
-
-NOT EVERYTHING BELONGS INSIDE
-
 - Application artifact and filesystem layout
 - Default command or entry point
 - Expected port and process behaviour
-
-Database endpoints, credentials and environment- specific settings should remain configurable outside the image.
-
 - Versioned package that can be stored and reused
+
+> [!CAUTION]
+> **NOT EVERYTHING BELONGS INSIDE:** Database endpoints, credentials and environment-specific settings should remain configurable outside the image.
 
 ---
 
@@ -433,13 +538,11 @@ Smaller, clearer and more predictable is usually better
 
 Treat running instances as replaceable
 
-**REPLACEABLE INSTANCE**
-
-**MANUAL REPAIR**
-
-SSH in Change files Hope it keeps working
-
-Stop failed container Start a new one Same image, same contract
+| 🔴 **MANUAL REPAIR** | 🟢 **REPLACEABLE INSTANCE** |
+|---|---|
+| SSH in | Stop failed container |
+| Change files | Start a new one |
+| Hope it keeps working | Same image, same contract |
 
 **Repeatability matters more than rescuing a single instance.**
 
@@ -461,15 +564,17 @@ Important data should outlive a container instance
 
 Separate the lifecycle of compute from the lifecycle of data
 
-**APPLICATION CONTAINER**
+```mermaid
+flowchart LR
+    A(["📦 <b>APPLICATION CONTAINER</b><br/>Runs code<br/>Can be replaced<br/>Scales horizontally"])
+    P[("💾 <b>PERSISTENT DATA</b><br/>Database<br/>Volume<br/>Object storage")]
+    A ==> P
 
-**PERSISTENT DATA**
-
-Runs code Can be replaced Scales horizontally
-
-**→**
-
-Database Volume Object storage
+    classDef a fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px
+    classDef p fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:3px
+    class A a
+    class P p
+```
 
 **The container should not be the system of record.**
 
@@ -491,17 +596,23 @@ Services communicate through explicit interfaces
 
 Same image, different environments
 
-CONFIG IMAGE
+```mermaid
+flowchart LR
+    I[/"🖼️ <b>IMAGE</b><br/>Same application package"/]
+    C{{"⚙️ <b>CONFIG</b><br/>Environment-specific values<br/>Profiles<br/>Service URLs"}}
+    R(["▶️ <b>RUNTIME</b><br/>Container starts with<br/>supplied settings"])
+    I ==> R
+    C ==> R
 
-RUNTIME
+    classDef i fill:#dbeafe,stroke:#2563eb,color:#1e3a8a,stroke-width:2px
+    classDef c fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:2px
+    classDef r fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px
+    class I i
+    class C c
+    class R r
+```
 
-Same application package
-
-Container starts with supplied settings
-
-Environment-specific values Profiles Service URLs
-
-Do not hide environment-specific decisions inside the image.
+**Do not hide environment-specific decisions inside the image.**
 
 ---
 
@@ -521,45 +632,75 @@ Containers reduce some risks and introduce others
 
 Containerisation is useful because it changes the deployment boundary
 
-BENEFITS
+| ✅ **BENEFITS** | ⚠️ **TRADE-OFFS** |
+|---|---|
+| Portability | New concepts |
+| Consistency | Image security |
+| Fast startup | Networking complexity |
+| Efficient density | State management |
+| Repeatable delivery | Operational discipline |
 
-TRADE-OFFS
-
-Portability Consistency Fast startup Efficient density Repeatable delivery
-
-New concepts Image security Networking complexity State management Operational discipline
-
-Use containers because they solve a deployment problem — not because they are fashionable.
+**Use containers because they solve a deployment problem — not because they are fashionable.**
 
 ---
 
 ## Basic Docker functions
 
+- Images can be tagged with, for example, different version numbers
+- Images can be pushed to a repository or saved to a file system
+- Images can be pulled from the repository
+- Images can be used to run containers
+- Changes made to containers can be “committed” to images
+
 ```mermaid
 flowchart LR
-    DF["Dockerfile"] -->|build| IM["Images"]
-    IM -->|tag| IM
-    IM -->|push| RG["Docker registry"]
-    RG -->|pull| IM
-    IM -->|save| BK["backup.tar"]
-    BK -->|load| IM
-    IM -->|run| CT["Containers"]
-    CT -->|commit| IM
-    CT -->|"stop, start, restart"| CT
-```
+    DF[/"📄 Dockerfile"/]
+    subgraph PC["💻 My computer"]
+        direction LR
+        subgraph LOCAL["Local Docker instance"]
+            direction TB
+            IM[["🖼️ Images"]]
+            CT[["⚙️ Containers"]]
+        end
+        BK[("💾 backup.tar")]
+    end
+    RG[("🐳 Docker registry")]
+    DF == "build" ==> IM
+    IM -- "tag" --> IM
+    IM == "push" ==> RG
+    RG == "pull" ==> IM
+    IM -- "save" --> BK
+    BK -- "load" --> IM
+    IM == "run" ==> CT
+    CT -. "commit" .-> IM
+    CT -- "stop / start / restart" --> CT
 
-All of this happens within the local Docker instance on your computer.
+    classDef df fill:#ffffff,stroke:#1e3a8a,color:#1e3a8a,stroke-width:2px
+    classDef im fill:#4b5563,stroke:#111827,color:#ffffff,stroke-width:2px
+    classDef ct fill:#4b5563,stroke:#111827,color:#ffffff,stroke-width:2px
+    classDef bk fill:#dbeafe,stroke:#1e3a8a,color:#1e3a8a,stroke-width:2px
+    classDef rg fill:#2496ed,stroke:#0b5394,color:#ffffff,stroke-width:2px
+    class DF df
+    class IM im
+    class CT ct
+    class BK bk
+    class RG rg
+    style PC fill:#f3f4f6,stroke:#6b7280,stroke-dasharray: 5 5
+    style LOCAL fill:#e5e7eb,stroke:#6b7280,stroke-dasharray: 5 5
+```
 
 ---
 
 ## Practical Vocabulary
 
-- Image: packaged, versioned deployment artifact
-- Container: running instance of an image
-- Image definition / Dockerfile: instructions to build the image
-- Registry: place to store and retrieve images
-- Volume: persistent or shared data location
-- Network: communication boundary between containers and services
+| Term | Meaning |
+|---|---|
+| 🖼️ **Image** | packaged, versioned deployment artifact |
+| ▶️ **Container** | running instance of an image |
+| 📄 **Image definition / Dockerfile** | instructions to build the image |
+| 🏬 **Registry** | place to store and retrieve images |
+| 💾 **Volume** | persistent or shared data location |
+| 🌐 **Network** | communication boundary between containers and services |
 
 ---
 
@@ -567,19 +708,24 @@ All of this happens within the local Docker instance on your computer.
 
 Containerisation changes the packaging boundary, not the architecture by itself
 
-PRODUCT
+```mermaid
+flowchart LR
+    P["🛒 <b>PRODUCT</b><br/>Own process<br/>Own image<br/>Own configuration"]
+    C["🎟️ <b>COUPON</b><br/>Separate process<br/>Separate image<br/>Separate API"]
+    D[("🗄️ <b>DATA</b><br/>External database<br/>Persistent state<br/>Managed separately")]
+    P -- "API" --> C
+    P --> D
+    C --> D
 
-COUPON
+    classDef p fill:#dbeafe,stroke:#2563eb,color:#1e3a8a,stroke-width:2px
+    classDef c fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px
+    classDef d fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:2px
+    class P p
+    class C c
+    class D d
+```
 
-DATA
-
-Own process Own image Own configuration
-
-Separate process Separate image Separate API
-
-External database Persistent state Managed separately
-
-Containers package services; architecture connects them.
+**Containers package services; architecture connects them.**
 
 ---
 
@@ -594,4 +740,4 @@ Containerisation is a design choice, not just a command set
 - Configuration, networking and security still require deliberate design
 - Next: running multiple cooperating services
 
-Question to carry forward: what assumptions about the host have we removed, and which still remain?
+**Question to carry forward: what assumptions about the host have we removed, and which still remain?**

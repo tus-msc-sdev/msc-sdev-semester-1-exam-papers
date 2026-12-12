@@ -1,4 +1,4 @@
-# Masters of Science in
+# Masters of Science in Software Design – Cloud Native
 
 | File             | [![pdf] Lecture#6 Multi-Container-Applications][o-link] | [![moodle]][m-link] |
 |------------------|---------------------------------------------------------|---------------------|

@@ -29,7 +29,9 @@ Dr. Mary Giblin (<Mary.Giblin@tus.ie>)
 
 Driving question: ***What does a microservice need to run, communicate and be verified in a cloud environment?***
 
-Learning Outcomes
+---
+
+## Learning Outcomes
 
 - Explain the role of a microservice within a cloud-native application.
 - Interpret HTTP requests and responses sufficiently to test and troubleshoot a deployed API.
@@ -38,43 +40,62 @@ Learning Outcomes
 - Verify and diagnose a deployment using curl, Postman, logs and process/network inspection.
 - Explain how an AMI supports repeatable deployment of additional instances.
 
-Basic Web Communication
+---
 
-- The web is a two-tiered architecture. 
-1. A web browser displays information content, 
-1. A Web server that transfers information to the client.
+## Basic Web Communication
 
-   ![](images/lecture-3-deploying-and-m-r964214/image-001.jpeg)
+- The web is a two-tiered architecture.
+  1. A web browser displays information content,
+  2. A Web server that transfers information to the client.
+  3. This back and forth communication is via HTTP Requests and HTTP Responses
 
-3. This back and forth communication is via HTTP Requests and HTTP Responses
+```mermaid
+flowchart LR
+    B["🖥️ <b>Web browser</b><br/>(user's computer,<br/>or client)"]
+    N(("☁️ Network"))
+    S["🗄️ <b>Web server</b>"]
+    B -- "Request for Web page" --> N -- "Request for Web page" --> S
+    S -. "Web page HTML file" .-> N -. "Web page HTML file" .-> B
 
-From Lecture #2: The Host Is Ready![](Aspose.Words.f7008779-6d85-414f-8a4b-226689177501.003.png)
+    classDef browser fill:#dbeafe,stroke:#2563eb,color:#1e3a8a,stroke-width:2px
+    classDef net fill:#e5e7eb,stroke:#6b7280,color:#111827,stroke-width:2px
+    classDef server fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px
+    class B browser
+    class N net
+    class S server
+    linkStyle 0,1 stroke:#2563eb,stroke-width:2px
+    linkStyle 2,3 stroke:#16a34a,stroke-width:2px
+```
+
+---
+
+## From Lecture #2: The Host Is Ready
 
 We provisioned and verified Linux compute. What comes next?
 
-**PROVISION OPERATE VERIFY**
+```mermaid
+flowchart LR
+    P["🚀 <b>PROVISION</b><br/>EC2<br/>Linux<br/>Network access<br/>Security Group"]
+    O["🛠️ <b>OPERATE</b><br/>SSH<br/>Packages<br/>Processes<br/>Services"]
+    V["✅ <b>VERIFY</b><br/>ss<br/>curl<br/>logs<br/>evidence"]
+    P ==> O ==> V
 
-EC2 SSH ss
-
-Linux Packages curl Network access Processes logs Security Group Services evidence
+    classDef p fill:#dbeafe,stroke:#2563eb,color:#1e3a8a,stroke-width:2px
+    classDef o fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px
+    classDef v fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:2px
+    class P p
+    class O o
+    class V v
+```
 
 **Now we place an application onto that compute environment.**
 
-5
+---
 
-What Are We Deploying?![](Aspose.Words.f7008779-6d85-414f-8a4b-226689177501.004.png)
+## What Are We Deploying?
 
-**PROVIDED WORKLOAD**
-
-Java microservice Maven-built JAR
-
-REST API
-
-JSON messages
-
-TCP port
-
-Database/config dependencies
+> [!NOTE]
+> **PROVIDED WORKLOAD:** Java microservice · Maven-built JAR · REST API · JSON messages · TCP port · Database/config dependencies
 
 **You are not being asked to develop this service.**
 
@@ -82,487 +103,589 @@ Treat it as a workload you have been asked to deploy, expose, verify and trouble
 
 **Deployment engineering starts with understanding the workload requirements.**
 
-What Is a Microservice?![](Aspose.Words.f7008779-6d85-414f-8a4b-226689177501.005.png)
+---
 
-Enough definition to understand the deployment target.
+## What Is a Microservice?
 
-**FOCUSED**
+*Enough definition to understand the deployment target.*
 
-Implements a focused business capability.
-
-**INDEPENDENTLY DEPLOYABLE**
-
-Can be packaged and released without redeploying an entire monolith.
-
-**COMMUNICATES**
-
-Uses a defined interface— commonly an API—to interact with clients or other services.
+| 🎯 **FOCUSED** | 📦 **INDEPENDENTLY DEPLOYABLE** | 🔌 **COMMUNICATES** |
+|---|---|---|
+| Implements a focused business capability. | Can be packaged and released without redeploying an entire monolith. | Uses a defined interface—commonly an API—to interact with clients or other services. |
 
 **Small does not mean simple: deployment introduces runtime, network and operational dependencies**
 
-**.**
+---
 
-The Name “REST”
+## The Name “REST”
 
-![](images/lecture-3-deploying-and-m-r964214/image-002.png)
+> The name “Representational State Transfer” is intended to evoke an image of how a well-designed Web application behaves: a network of Web pages forms a virtual state machine, allowing a user to progress through the application by selecting a link or submitting a short data-entry form, with each action resulting in a transition to the next state of the application by transferring a representation of that state to the user.
+>
+> — *Fielding & Taylor 2002*
 
-What is a RESTful Web Service?
+---
 
-–REST-based Web services are resource-
+## What is a RESTful Web Service?
 
-centric services.
+- REST-based Web services are <u>resource-centric</u> services.
+  - Endpoints (URIs) represent resources
+  - Endpoints are accessible by standard HTTP
+  - Endpoints can be represented in a variety of formats(e.g. XML, JSON, HTML, plain text)
 
-–Endpoints (URIs) represent resources –Endpoints are accessible by standard HTTP –Endpoints can be represented in a variety of 
+---
 
-formats(e.g. XML, JSON, HTML, plain text)
-
-JSON
+## JSON
 
 - JSON is a lightweight, text-based format for representing and exchanging structured data
 - Data encoded with JSON can be read into a variable which creates an object.
 - *www.**json**.org*
 
-  JSON - Syntax
+---
+
+## JSON - Syntax
 
 - Data is represented in name/value pairs
-- Curly braces hold objects and each name is followed by ':‘ (colon), the name/value pairs are separated by , (comma).
+- Curly braces hold objects and each name is followed by ':' (colon), the name/value pairs are separated by , (comma).
 
-  JSON - Example
+---
 
-![](images/lecture-3-deploying-and-m-r964214/image-003.png)
+## JSON - Example
 
-JSON – Collections of Objects
+```json
+{
+"book":  [
+{
+"id":"01",
+"language": "Java",
+"edition": "third",
+"author": "Herbert Schildt"
+},
+{
+"id":"07",
+"language": "C++",
+"edition": "second"
+"author": "E.Balagurusamy"
+}]
+}
+```
 
-- Array
+> [!NOTE]
+> As on the slide, `"edition": "second"` has no comma after it, so this example is not valid JSON.
 
-![](images/lecture-3-deploying-and-m-r964214/image-004.png)
+---
 
-Monolith vs Microservice — Deployment View![](Aspose.Words.f7008779-6d85-414f-8a4b-226689177501.009.png)
+## JSON – Collections of Objects
 
-**MONOLITH**
+- Array: the value of `"book"` is an array (`[ ... ]`) holding two book objects, the same document as the example above.
 
-One deployable unit
+---
 
-Shared runtime/process boundary Changes often released together Operationally simpler topology
+## Monolith vs Microservice — Deployment View
 
-**MICROSERVICES**
-
-Multiple deployable units Independent processes/endpoints Can scale/release independently More distributed-system complexity
+| 🧱 **MONOLITH** | 🧩 **MICROSERVICES** |
+|---|---|
+| One deployable unit | Multiple deployable units |
+| Shared runtime/process boundary | Independent processes/endpoints |
+| Changes often released together | Can scale/release independently |
+| Operationally simpler topology | More distributed-system complexity |
 
 **Architecture changes what we have to deploy, connect, observe and secure.**
 
-How Do We Communicate With the Service?![](Aspose.Words.f7008779-6d85-414f-8a4b-226689177501.010.png)
+---
 
-**CLIENT HTTP MICROSERVICE** Browser Request → REST endpoint Postman ← Response Business capability curl
+## How Do We Communicate With the Service?
+
+```mermaid
+flowchart LR
+    C["💻 <b>CLIENT</b><br/>Browser<br/>Postman<br/>curl"]
+    H{{"<b>HTTP</b><br/>Request →<br/>← Response"}}
+    M["⚙️ <b>MICROSERVICE</b><br/>REST endpoint<br/>Business capability"]
+    C --> H --> M
+
+    classDef c fill:#dbeafe,stroke:#2563eb,color:#1e3a8a,stroke-width:2px
+    classDef h fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:2px
+    classDef m fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px
+    class C c
+    class H h
+    class M m
+```
 
 **An endpoint gives us a concrete place to test whether deployment is working.**
 
-1
+---
 
-6
+## HTTP — Only What We Need
 
-HTTP — Only What We Need![](Aspose.Words.f7008779-6d85-414f-8a4b-226689177501.011.png)
-
-
-**GET**
-
-Retrieve a resource
-
-Useful for checking whether an endpoint responds.
-
-**POST** Send/create data
-
-Useful for exercising application behaviour.
-
-**2xx**
-
-Request succeeded
-
-Evidence that the service handled the request.
-
-**4xx / 5xx**
-
-Client/request issue or server/application issue.
-
+| | Meaning | Why it matters |
+|---|---|---|
+| 🔵 **GET** | Retrieve a resource | Useful for checking whether an endpoint responds. |
+| 🟢 **POST** | Send/create data | Useful for exercising application behaviour. |
+| 🟡 **2xx** | Request succeeded | Evidence that the service handled the request. |
+| 🔴 **4xx / 5xx** | Client/request issue or server/application issue. | |
 
 **Status codes are diagnostic evidence—not just API theory.**
 
+---
 
-HTTP Status Codes as Diagnostic Evidence![](Aspose.Words.f7008779-6d85-414f-8a4b-226689177501.012.png)
+## HTTP Status Codes as Diagnostic Evidence
 
 - **200 / 201**: the service received and successfully handled the request.
 - **400-series**: the service is reachable, but the request, authentication or requested resource may be the issue.
 - **500-series**: the request reached the service, but the application failed while processing it.
 - **Timeout / connection refused**: investigate process, port, binding and network before blaming the API logic.
 
-**Different symptoms point us toward different layers of the system.** 1
+**Different symptoms point us toward different layers of the system.**
 
-9
+---
 
-JSON — The Data We Send and Receive![](Aspose.Words.f7008779-6d85-414f-8a4b-226689177501.013.png)
+## JSON — The Data We Send and Receive
 
-For deployment, you only need to 
-
-{ recognise the structure well enough to 
-
-"code": "SAVE20", send a request and interpret the "discount": 20 response.
-
+```json
+{
+  "code": "SAVE20",
+  "discount": 20
 }
+```
+
+For deployment, you only need to recognise the structure well enough to send a request and interpret the response.
 
 **JSON is the payload; HTTP is the transport; the deployment must make both reachable.**
 
-11 11
+---
 
-REST Architecture with use case
+## REST Architecture with use case
 
-![](images/lecture-3-deploying-and-m-r964214/image-005.png)
+### Product and Coupon Microservices (REST Architecture)
 
+```mermaid
+flowchart LR
+    C["💻 <b>Client</b><br/>Browser<br/>Postman<br/>curl"]
+    PS["<b>Product Service</b><br/>(REST API)<br/>──────────<br/>GET /products · <i>Get product details</i><br/>POST /products · <i>Create product</i><br/>GET /products/{id} · <i>Get product by id</i><br/>..."]
+    CS["<b>Coupon Service</b><br/>(REST API)<br/>──────────<br/>GET /coupons · <i>List coupons</i><br/>POST /coupons · <i>Create coupon</i><br/>GET /coupons/{id} · <i>Get coupon by id</i><br/>..."]
+    PDB[("Product Database<br/>(e.g. MySQL)")]
+    CDB[("Coupon Database<br/>(e.g. MySQL)")]
+    C <-- "HTTP Request (GET / POST) JSON<br/>HTTP Response (JSON)" --> PS
+    PS <-- "HTTP Request (GET / POST) JSON<br/>HTTP Response (JSON)" --> CS
+    PS -- "Reads / Writes<br/>product data" --> PDB
+    CS -- "Reads / Writes<br/>coupon data" --> CDB
 
-Deployment Specification![](Aspose.Words.f7008779-6d85-414f-8a4b-226689177501.015.png)
+    classDef client fill:#dbeafe,stroke:#2563eb,color:#1e3a8a,stroke-width:2px
+    classDef prod fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px
+    classDef coup fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:2px
+    classDef pdb fill:#ede9fe,stroke:#7c3aed,color:#4c1d95,stroke-width:2px
+    classDef cdb fill:#fed7aa,stroke:#ea580c,color:#7c2d12,stroke-width:2px
+    class C client
+    class PS prod
+    class CS coup
+    class PDB pdb
+    class CDB cdb
+```
 
-Requirement Example value
+**Product accesses Coupon using its REST API. Each service is independently deployable and has its own database.**
 
-Artifact couponservice.jar Runtime Java 17+
+---
 
-Interface REST / JSON
+## Deployment Specification
 
-Port TCP 8080
-
-Database MySQL
-
-Configuration Properties / environment Verification Known GET/POST requests
+| Requirement   | Example value            |
+|---------------|--------------------------|
+| Artifact      | couponservice.jar        |
+| Runtime       | Java 17+                 |
+| Interface     | REST / JSON              |
+| Port          | TCP 8080                 |
+| Database      | MySQL                    |
+| Configuration | Properties / environment |
+| Verification  | Known GET/POST requests  |
 
 **Before deployment, convert application knowledge into operational requirements.**
 
-2 0
+---
 
-What Does This Microservice Need to Run?![](Aspose.Words.f7008779-6d85-414f-8a4b-226689177501.016.png)
+## What Does This Microservice Need to Run?
 
-**APPLICATION**
+```mermaid
+flowchart TB
+    A["📦 <b>APPLICATION</b> — JAR"]
+    R["☕ <b>RUNTIME</b> — Java"]
+    C["⚙️ <b>CONFIGURATION</b> — properties / environment"]
+    D["🗄️ <b>DATA</b> — database"]
+    O["🐧 <b>OS</b> — Linux process + files"]
+    N["🌐 <b>NETWORK</b> — port + access rules"]
+    A --- R --- C --- D --- O --- N
 
-JAR
-
-**RUNTIME**
-
-Java
-
-**CONFIGURATION**
-
-properties / environment
-
-**DATA**
-
-database
-
-**OS**
-
-Linux process + files
-
-**NETWORK**
-
-port + access rules
+    classDef a fill:#dbeafe,stroke:#2563eb,color:#1e3a8a,stroke-width:2px
+    classDef r fill:#ffedd5,stroke:#ea580c,color:#7c2d12,stroke-width:2px
+    classDef c fill:#e0e7ff,stroke:#4f46e5,color:#312e81,stroke-width:2px
+    classDef d fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:2px
+    classDef o fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px
+    classDef n fill:#ffe4e6,stroke:#e11d48,color:#881337,stroke-width:2px
+    class A a
+    class R r
+    class C c
+    class D d
+    class O o
+    class N n
+```
 
 **A JAR file alone is not a deployment.**
 
-Build Artifact: Maven → JAR![](Aspose.Words.f7008779-6d85-414f-8a4b-226689177501.017.png)
+---
 
-**SOURCE MAVEN JAR**
+## Build Artifact: Maven → JAR
 
-Build + 
+```mermaid
+flowchart LR
+    S["📁 <b>SOURCE</b><br/>Provided project"]
+    M["🔨 <b>MAVEN</b><br/>Build +<br/>dependencies"]
+    J["📦 <b>JAR</b><br/>Deployable artifact"]
+    S ==> M ==> J
 
-Provided project Deployable artifact
-
-dependencies
+    classDef s fill:#dbeafe,stroke:#2563eb,color:#1e3a8a,stroke-width:2px
+    classDef m fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px
+    classDef j fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:2px
+    class S s
+    class M m
+    class J j
+```
 
 **The artifact is what we deploy. The source code is not the operational unit.**
 
-2 2
+---
 
-Configuration Is Part of Deployment![](Aspose.Words.f7008779-6d85-414f-8a4b-226689177501.018.png)
+## Configuration Is Part of Deployment
 
-
-**APPLICATION**
-
-Which port?
-
-Which profile? Which service URL?
-
-**DATABASE**
-
-Host
-
-Port Credentials Schema
-
-**ENVIRONMENT**
-
-Development ≠ test ≠ production
-
-Avoid hard-coding deployment-specific values.
-
+| ⚙️ **APPLICATION** | 🗄️ **DATABASE** | 🌍 **ENVIRONMENT** |
+|---|---|---|
+| Which port?<br/>Which profile?<br/>Which service URL? | Host<br/>Port<br/>Credentials<br/>Schema | Development ≠ test ≠ production<br/>Avoid hard-coding deployment-specific values. |
 
 **Same artifact; different environment-specific configuration.**
 
+---
 
-Database Dependency![](Aspose.Words.f7008779-6d85-414f-8a4b-226689177501.019.png)
+## Database Dependency
 
-4 4
+```mermaid
+flowchart LR
+    M["⚙️ <b>MICROSERVICE</b><br/>Java process<br/>TCP 8080"]
+    N{{"🌐 <b>NETWORK</b><br/>Can the service reach<br/>the database?"}}
+    D[("🐬 <b>MYSQL</b><br/>Host + port<br/>credentials")]
+    M ==> N ==> D
 
-**MICROSERVICE**
-
-Java process TCP 8080
-
-**NETWORK**
-
-Can the service reach the database?
-
-**MYSQL**
-
-Host + port credentials
-
-
+    classDef m fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px
+    classDef n fill:#dbeafe,stroke:#2563eb,color:#1e3a8a,stroke-width:2px
+    classDef d fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:2px
+    class M m
+    class N n
+    class D d
+```
 
 **A healthy process can still be an unhealthy application if a dependency is unavailable.**
 
-Deployment Architecture — First Version![](Aspose.Words.f7008779-6d85-414f-8a4b-226689177501.020.png)
+---
 
-**EC2 INSTANCE**
+## Deployment Architecture — First Version
 
-**CLIENT DATABASE**
+```mermaid
+flowchart LR
+    C["💻 <b>CLIENT</b><br/>Postman / curl"]
+    subgraph EC2["🟧 EC2 INSTANCE"]
+        direction TB
+        L["Linux"] --- J["Java runtime"] --- P["Microservice process<br/>TCP 8080"]
+    end
+    D[("🗄️ <b>DATABASE</b><br/>MySQL/Amazon RDS<br/>application data")]
+    C ==> EC2 ==> D
 
-Linux
-
-Java runtime MySQL/Amazon RDS Postman / curl ap
-
-Microservice process plication data
-
-TCP 8080
+    classDef c fill:#dbeafe,stroke:#2563eb,color:#1e3a8a,stroke-width:2px
+    classDef layer fill:#ffedd5,stroke:#ea580c,color:#7c2d12
+    classDef d fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:2px
+    class C c
+    class L,J,P layer
+    class D d
+    style EC2 fill:#fff7ed,stroke:#ea580c,stroke-width:2px
+```
 
 **Simple first deployment: one host, one application process, explicit dependencies.**
 
-Artifact Storage with Amazon S3![](Aspose.Words.f7008779-6d85-414f-8a4b-226689177501.021.png)
+---
 
-**BUILD S3 BUCKET EC2**
+## Artifact Storage with Amazon S3
 
-Store deployment  Retrieve artifact
+```mermaid
+flowchart LR
+    B["🔨 <b>BUILD</b><br/>Create JAR"]
+    S[("🪣 <b>S3 BUCKET</b><br/>Store deployment artifact")]
+    E["🟧 <b>EC2</b><br/>Retrieve artifact<br/>and run it"]
+    B ==> S ==> E
 
-Create JAR
-
-artifact and run it
+    classDef b fill:#dbeafe,stroke:#2563eb,color:#1e3a8a,stroke-width:2px
+    classDef s fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px
+    classDef e fill:#ffedd5,stroke:#ea580c,color:#7c2d12,stroke-width:2px
+    class B b
+    class S s
+    class E e
+```
 
 **S3 is object storage; it is not the filesystem on which the application runs.**
 
-Private S3 + IAM Role![](images/lecture-3-deploying-and-m-r964214/image-006.png)
+---
+
+## Private S3 + IAM Role
 
 How should EC2 retrieve the artifact?
 
-7 7
+```mermaid
+flowchart LR
+    E["🟧 EC2"]
+    A["⚠️ <b>OPTION A</b><br/>Make the object public<br/><i>Easy, but broadens exposure.</i>"]
+    B["🔑 <b>OPTION B</b><br/>Give EC2 an IAM role<br/>with only required S3 access."]
+    S[("🔒 Private S3 bucket")]
+    E -.-> A -.-> S
+    E ==> B ==> S
+    P["✅ <b>PRINCIPLE</b><br/>Keep the bucket private.<br/>Grant identity-based access<br/>only where needed."]
+    B --- P
 
-**OPTION A**
-
-Make the object public
-
-Easy, but broadens exposure.
-
-**OPTION B**
-
-Give EC2 an IAM role with only required S3 access.
-
-**PRINCIPLE**
-
-Keep the bucket private. Grant identity-based access only where needed.
-
-
+    classDef e fill:#ffedd5,stroke:#ea580c,color:#7c2d12,stroke-width:2px
+    classDef a fill:#fee2e2,stroke:#dc2626,color:#7f1d1d,stroke-width:2px
+    classDef b fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px
+    classDef s fill:#dbeafe,stroke:#2563eb,color:#1e3a8a,stroke-width:2px
+    classDef p fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:2px
+    class E e
+    class A a
+    class B b
+    class S s
+    class P p
+```
 
 **Least privilege applies to cloud identities as well as network rules.**
 
-Deploy the JAR to EC2![](images/lecture-3-deploying-and-m-r964214/image-006.png)
+---
 
-**Example deployment sequence**
+## Deploy the JAR to EC2
 
-aws s3 cp s3://<bucket>/couponservice.jar . java -version
+Example deployment sequence
 
+```bash
+aws s3 cp s3://<bucket>/couponservice.jar .
+java -version
 java -jar couponservice.jar
+```
 
 **Deployment is a sequence of assumptions we can verify.**
 
-Run the Application — Foreground vs Service![](images/lecture-3-deploying-and-m-r964214/image-006.png)
+---
 
-9 9
+## Run the Application — Foreground vs Service
 
-**FOREGROUND**
-
-java -jar app.jar
-
-Useful for first-run testing and seeing console output.
-
-Stops when the session/process ends.
-
-**MANAGED SERVICE**
-
-systemd / service manager
-
-Suitable for a long-running host workload. Status and logs become easier to inspect.
-
-
+| ▶️ **FOREGROUND** | 🔁 **MANAGED SERVICE** |
+|---|---|
+| `java -jar app.jar` | systemd / service manager |
+| Useful for first-run testing and seeing console output. | Suitable for a long-running host workload. |
+| Stops when the session/process ends. | Status and logs become easier to inspect. |
 
 **A deployment is not reliable merely because it started once.**
 
+---
 
+## Is the Process Running?
 
-Is the Process Running?![](images/lecture-3-deploying-and-m-r964214/image-006.png)
-
-3 0
-
+```bash
 ps
+systemctl status <service>
+journalctl -u <service>
+```
 
-systemctl status <service> journalctl -u <service>
-
-**Evidence questions**
+Evidence questions
 
 - Did it start?
 - Did it crash?
 - What error was recorded?
 
-` `0
-
 **Status tells us what happened; logs help explain why.**
 
-4 0
+---
 
-Is the Port Listening?![](images/lecture-3-deploying-and-m-r964214/image-006.png)
+## Is the Port Listening?
 
-1 1
+```bash
+ss -lntp
+```
 
-**ss -lntp**
-
-**EXPECTED**
-
-0\.0.0.0:8080
-
-or appropriate interface
-
-**WARNING**
-
-127\.0.0.1:8080 means localhost only
-
-
+| ✅ **EXPECTED** | ⚠️ **WARNING** |
+|---|---|
+| `0.0.0.0:8080` or appropriate interface | `127.0.0.1:8080` means localhost only |
 
 **A running process is not necessarily reachable on the expected network interface.**
 
-Test Locally with curl![](images/lecture-3-deploying-and-m-r964214/image-006.png)
+---
 
+## Test Locally with curl
+
+```bash
 curl http://localhost:8080/<endpoint>
+```
 
-**LOCAL TEST FAILS LOCAL TEST WORKS**
+```mermaid
+flowchart LR
+    T{{"curl localhost"}}
+    F["❌ <b>LOCAL TEST FAILS</b><br/>Stay inside the host:<br/>process, logs, port,<br/>configuration."]
+    W["✅ <b>LOCAL TEST WORKS</b><br/>Move outward:<br/>binding, Security Group,<br/>route, address."]
+    T -- "fails" --> F
+    T -- "works" --> W
 
-Stay inside the host: process, logs, port,  Move outward: binding, Security configuration. Group, route, address.
+    classDef t fill:#dbeafe,stroke:#2563eb,color:#1e3a8a,stroke-width:2px
+    classDef f fill:#fee2e2,stroke:#dc2626,color:#7f1d1d,stroke-width:2px
+    classDef w fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px
+    class T t
+    class F f
+    class W w
+```
 
 **Local curl is a powerful fault-boundary test.**
 
-Test Remotely with Postman![](images/lecture-3-deploying-and-m-r964214/image-006.png)
+---
 
-**POSTMAN PUBLIC ENDPOINT MICROSERVICE**
+## Test Remotely with Postman
 
-Send known EC2 address HTTP status GET / POST request + TCP port + JSON response
+```mermaid
+flowchart LR
+    P["🧪 <b>POSTMAN</b><br/>Send known<br/>GET / POST request"]
+    E["🌐 <b>PUBLIC ENDPOINT</b><br/>EC2 address<br/>+ TCP port"]
+    M["⚙️ <b>MICROSERVICE</b><br/>HTTP status<br/>+ JSON response"]
+    P ==> E ==> M
+
+    classDef p fill:#ffedd5,stroke:#ea580c,color:#7c2d12,stroke-width:2px
+    classDef e fill:#dbeafe,stroke:#2563eb,color:#1e3a8a,stroke-width:2px
+    classDef m fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px
+    class P p
+    class E e
+    class M m
+```
 
 **Postman verifies the deployment from the client’s perspective.**
 
-Deployment Verification Challenge![](images/lecture-3-deploying-and-m-r964214/image-006.png)
+---
 
-4 4
+## Deployment Verification Challenge
 
-**TEST 1 — CREATE** Can you create a coupon?
-
-Record request, status code and response.
-
-**TEST 2 — RETRIEVE** Can you retrieve the coupon?
-
-Confirm persistence and endpoint behaviour.
-
-**TEST 3 — DEPENDENCY**
-
-Can the product flow use the coupon?
-
-What does failure tell you about dependencies?
-
-
+| Test | Question | Evidence |
+|---|---|---|
+| **TEST 1 — CREATE** | Can you create a coupon? | Record request, status code and response. |
+| **TEST 2 — RETRIEVE** | Can you retrieve the coupon? | Confirm persistence and endpoint behaviour. |
+| **TEST 3 — DEPENDENCY** | Can the product flow use the coupon? | What does failure tell you about dependencies? |
 
 **A successful deployment is demonstrated with evidence, not assumed.**
 
-Something Does Not Work — Diagnose It![](images/lecture-3-deploying-and-m-r964214/image-006.png)
+---
 
-**1 Instance reachable?**
+## Something Does Not Work — Diagnose It
 
-**2 Process running?**
+```mermaid
+flowchart TB
+    S1["<b>1</b> · Instance reachable?"]
+    S2["<b>2</b> · Process running?"]
+    S3["<b>3</b> · Expected port listening?"]
+    S4["<b>4</b> · curl works locally?"]
+    S5["<b>5</b> · Dependency reachable?"]
+    S6["<b>6</b> · AWS rules permit remote access?"]
+    S1 --> S2 --> S3 --> S4 --> S5 --> S6
 
-**3 Expected port listening?**
+    classDef a fill:#dbeafe,stroke:#2563eb,color:#1e3a8a,stroke-width:2px
+    classDef b fill:#e0e7ff,stroke:#4f46e5,color:#312e81,stroke-width:2px
+    classDef c fill:#ede9fe,stroke:#7c3aed,color:#4c1d95,stroke-width:2px
+    classDef d fill:#fae8ff,stroke:#c026d3,color:#701a75,stroke-width:2px
+    classDef e fill:#ffe4e6,stroke:#e11d48,color:#881337,stroke-width:2px
+    classDef f fill:#ffedd5,stroke:#ea580c,color:#7c2d12,stroke-width:2px
+    class S1 a
+    class S2 b
+    class S3 c
+    class S4 d
+    class S5 e
+    class S6 f
+```
 
-**4 curl works locally?**
+---
 
-**5 Dependency reachable?**
+## From Manual Deployment to Repeatability
 
-**6 AWS rules permit remote access?**
+```mermaid
+flowchart LR
+    M["✋ <b>1. MANUAL</b><br/>SSH<br/>install<br/>configure"]
+    S["📜 <b>2. SCRIPT</b><br/>Repeatable<br/>commands"]
+    I["💿 <b>3. IMAGE</b><br/>Capture a<br/>known state"]
+    X["📈 <b>4. SCALE</b><br/>Launch<br/>more"]
+    M ==> S ==> I ==> X
 
-From Manual Deployment to Repeatability![](images/lecture-3-deploying-and-m-r964214/image-006.png)
-
-**1. MANUAL 2. SCRIPT 3. IMAGE 4. SCALE**
-
-SSH
-
-Repeatable Capture a Launch
-
-install
-
-commands known state more
-
-configure
+    classDef m fill:#fee2e2,stroke:#dc2626,color:#7f1d1d,stroke-width:2px
+    classDef s fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:2px
+    classDef i fill:#dbeafe,stroke:#2563eb,color:#1e3a8a,stroke-width:2px
+    classDef x fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px
+    class M m
+    class S s
+    class I i
+    class X x
+```
 
 **If deployment cannot be repeated reliably, scaling will amplify inconsistency.**
 
-Create an AMI — A Repeatable Starting Point![](images/lecture-3-deploying-and-m-r964214/image-006.png)
+---
 
-7 7
+## Create an AMI — A Repeatable Starting Point
 
-**CONFIGURED EC2**
+```mermaid
+flowchart LR
+    C["🟧 <b>CONFIGURED EC2</b><br/>Linux<br/>Runtime<br/>Application setup"]
+    A["💿 <b>CREATE AMI</b><br/>Capture a reusable<br/>machine image"]
+    N1["🟧 <b>NEW INSTANCES</b><br/>Launch additional<br/>consistent hosts"]
+    C ==> A ==> N1
 
-Linux
-
-Runtime Application setup
-
-**CREATE AMI**
-
-Capture a reusable machine image
-
-**NEW INSTANCES**
-
-Launch additional consistent hosts
-
-
+    classDef c fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px
+    classDef a fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:2px
+    classDef n fill:#dbeafe,stroke:#2563eb,color:#1e3a8a,stroke-width:2px
+    class C c
+    class A a
+    class N1 n
+```
 
 **AMI → EC2 instance now; later, container image → container.**
 
-Next: One Instance Is Not Enough![](images/lecture-3-deploying-and-m-r964214/image-006.png)
+---
+
+## Next: One Instance Is Not Enough
 
 **Our microservice is running successfully on one EC2 instance.**
 
-8 8
-
-**LOAD**
-
-What happens when demand increases?
-
-**FAILURE**
-
-What happens when the instance fails?
-
-**RESPONSE**
-
-How can traffic be distributed and capacity added?
-
-
+| 📈 **LOAD** | 💥 **FAILURE** | 🔀 **RESPONSE** |
+|---|---|---|
+| What happens when demand increases? | What happens when the instance fails? | How can traffic be distributed and capacity added? |
 
 **Lecture #4 — Designing for Scalability and Resilience**
 
+---
 
+## Application
 
-Application
+```mermaid
+flowchart LR
+    CL["Client"]
+    subgraph MS1["MS1"]
+        PS["Product Service"]
+        PDB[("DB")]
+        PS --> PDB
+    end
+    subgraph MS2["MS2"]
+        CS["CouponService"]
+        CDB[("DB")]
+        CS --> CDB
+    end
+    CL --> PS
+    PS -- "COUPONCODE" --> CS
+
+    classDef client fill:#f6ad14,stroke:#b45309,color:#ffffff,stroke-width:2px
+    classDef prod fill:#1690f0,stroke:#1e40af,color:#ffffff,stroke-width:2px
+    classDef coup fill:#58d130,stroke:#3f6212,color:#ffffff,stroke-width:2px
+    class CL client
+    class PS,PDB prod
+    class CS,CDB coup
+    style MS1 fill:#eff6ff,stroke:#1690f0
+    style MS2 fill:#f0fdf4,stroke:#58d130
+```

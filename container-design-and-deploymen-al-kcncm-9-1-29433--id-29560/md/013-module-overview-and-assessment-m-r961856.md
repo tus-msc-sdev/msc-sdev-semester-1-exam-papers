@@ -20,7 +20,6 @@
 
 ---
 
-<!-- -->
 
 **Container Design and Deployment**  
 
@@ -59,7 +58,52 @@ Dr. Mary Giblin (<Mary.Giblin@tus.ie>)
 
 ## How will we learn?
 
-![How will we learn](images/module-overview-and-assessment-m-r961856/image-001.png)
+### From Deployment to Engineering
+
+> [!NOTE]
+> **This module is not just about learning tools and commands.** You will design, build, test and evaluate real-world containerised systems.
+
+```mermaid
+flowchart LR
+    subgraph CYCLE["Real-world problems · Practical solutions · Critical thinking"]
+        direction LR
+        D(["💡 <b>DESIGN</b><br/>Choose an appropriate<br/>architecture and technologies."])
+        B(["⚙️ <b>BUILD</b><br/>Implement and<br/>deploy it."])
+        T(["📋 <b>TEST</b><br/>Apply load and<br/>controlled failure."])
+        O(["📊 <b>OBSERVE</b><br/>Collect and<br/>analyse evidence."])
+        E(["🔍 <b>EVALUATE</b><br/>Identify limitations<br/>and trade-offs."])
+        J(["📄 <b>JUSTIFY</b><br/>Defend your<br/>engineering decisions."])
+        D ==> B ==> T ==> O ==> E ==> J
+        J -. "and round again" .-> D
+    end
+
+    classDef design fill:#bbf7d0,stroke:#16a34a,color:#14532d,stroke-width:2px
+    classDef build fill:#bfdbfe,stroke:#2563eb,color:#1e3a8a,stroke-width:2px
+    classDef test fill:#fed7aa,stroke:#ea580c,color:#7c2d12,stroke-width:2px
+    classDef observe fill:#e9d5ff,stroke:#9333ea,color:#581c87,stroke-width:2px
+    classDef evaluate fill:#fef08a,stroke:#ca8a04,color:#713f12,stroke-width:2px
+    classDef justify fill:#fecdd3,stroke:#e11d48,color:#881337,stroke-width:2px
+    class D design
+    class B build
+    class T test
+    class O observe
+    class E evaluate
+    class J justify
+    style CYCLE fill:#f0f9ff,stroke:#0284c7,stroke-width:2px,color:#0c4a6e
+    linkStyle 0,1,2,3,4 stroke:#0f172a,stroke-width:3px
+    linkStyle 5 stroke:#0284c7,stroke-width:2px
+```
+
+| Step     | What you do                                                                                  |
+|----------|----------------------------------------------------------------------------------------------|
+| Design   | Consider requirements, constraints and trade-offs. Justify your design decisions.            |
+| Build    | Use contemporary tools and best practices. Focus on quality, security and maintainability.  |
+| Test     | Experiment with real scenarios: scaling, failure, and recovery.                              |
+| Observe  | Use monitoring, logs and metrics to understand system behaviour.                             |
+| Evaluate | Assess performance, cost, security, sustainability and operational complexity.               |
+| Justify  | Communicate your findings clearly. Make evidence-based recommendations.                      |
+
+**Learn. Experiment. Make decisions. Evaluate. Think like a cloud engineer.** From theory to practice. From tools to solutions.
 
 ---
 
